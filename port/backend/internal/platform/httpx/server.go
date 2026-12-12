@@ -28,7 +28,8 @@ type Options struct {
 
 // New gives the HTTP handler: the full middleware stack, with the routes
 // that build adds (build may be nil). It gives an http.Handler and not the
-// router, so no caller can add a middleware after the chain is built.
+// router, so no caller can add a middleware after the chain is built. build
+// may use the router only while New runs; it must not keep it.
 //
 // The order (outermost first) copies app/middlewares/MiddlewareBuilder.php,
 // where the highest priority is innermost:
@@ -61,7 +62,9 @@ func New(opt Options, build func(chi.Router)) http.Handler {
 	// skips its middlewares; With builds the chain, so a backend with no
 	// route (all modules off) still answers through the stack.
 	mux.With()
-	return mux
+	// Return only the ServeHTTP method, so callers cannot add routes or
+	// middlewares to the router after setup.
+	return http.HandlerFunc(mux.ServeHTTP)
 }
 
 // Server timeouts. Writes have no total limit, so that long downloads and

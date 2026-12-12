@@ -21,6 +21,8 @@ services:
     volumes:
       # The repo root (two levels up from port/ref) is the Apache document root.
       - ../..:/var/www/html
+      # Uploads go to port/ref/state/files, not to media/files of the checkout.
+      - ./state/files:/var/www/html/media/files
       - composer-cache:/home/mautic/.composer
       - npm-cache:/home/mautic/.npm
     environment:

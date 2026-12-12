@@ -6,6 +6,10 @@ set -euo pipefail
 # Caddy v2.11.9, alpine variant. Tag and digest are pinned.
 CADDY_IMAGE="${CADDY_IMAGE:-caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0}"
 NAME="${MAUTIC_PROXY_NAME:-mautic-proxy}"
+# Optional. start writes the new container ID to this file (it must not
+# exist). Docker writes it when it creates the container, so the ID is known
+# also when the container then fails to start.
+CIDFILE="${MAUTIC_PROXY_CIDFILE:-}"
 # The directory that has Caddyfile and routes.caddy. test.sh points it at a temp copy.
 CONF_DIR="${MAUTIC_PROXY_CONF_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
 CONFIG=/etc/caddy/Caddyfile
@@ -26,7 +30,9 @@ oneshot() {
 case "${1:-}" in
     start)
         oneshot caddy validate --config "${CONFIG}" --adapter caddyfile
-        docker run -d --name "${NAME}" --network host "${env_args[@]}" \
+        cid_args=()
+        [[ -n "${CIDFILE}" ]] && cid_args=(--cidfile "${CIDFILE}")
+        docker run -d --name "${NAME}" "${cid_args[@]}" --network host "${env_args[@]}" \
             -v "${CONF_DIR}:/etc/caddy:ro" "${CADDY_IMAGE}" \
             caddy run --config "${CONFIG}" --adapter caddyfile
         ;;

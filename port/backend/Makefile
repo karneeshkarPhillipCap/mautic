@@ -13,7 +13,7 @@ help:
 	@echo "test      go test -race ./..."
 	@echo "lint      gofmt check, go vet, and staticcheck when it is installed"
 	@echo "run       build, then serve on $(ADDR) with the Mautic root $(ROOT)"
-	@echo "run-ref   run, with the port/ref DB on 127.0.0.1:13306 (local.php has the Docker-only host db)"
+	@echo "run-ref   run, with the port/ref DB on 127.0.0.1:13306 (local.php has the Docker-only host db; uploads in port/ref/state/files)"
 	@echo "module    make a module: make module NAME=x [KIND=plugins]"
 	@echo "generate  go generate ./... (PHP command list from port/inventory)"
 
@@ -32,7 +32,7 @@ run: build
 	$(BIN) --root $(ROOT) serve --addr $(ADDR)
 
 run-ref: build
-	MAUTIC_DB_HOST=127.0.0.1 MAUTIC_DB_PORT=13306 $(BIN) --root $(ROOT) serve --addr $(ADDR)
+	MAUTIC_DB_HOST=127.0.0.1 MAUTIC_DB_PORT=13306 MAUTIC_UPLOAD_DIR=$(abspath ../ref/state/files) $(BIN) --root $(ROOT) serve --addr $(ADDR)
 
 module:
 	@test -n "$(NAME)" || { echo "usage: make module NAME=x [KIND=plugins]"; exit 1; }

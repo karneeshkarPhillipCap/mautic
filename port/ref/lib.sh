@@ -5,6 +5,13 @@ set -euo pipefail
 REF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "${REF_DIR}/../.." && pwd)"
 SNAPSHOT_DIR="${REF_DIR}/snapshots"
+# The uploads of the reference instance. docker-compose.yml mounts this dir
+# over media/files in the web container, so the env never writes or deletes
+# the media/files of the checkout. Create it before compose does (compose
+# would create it as root), with the deny-all .htaccess of media/files.
+FILES_DIR="${REF_DIR}/state/files"
+mkdir -p "${FILES_DIR}"
+[[ -f "${FILES_DIR}/.htaccess" ]] || cp "${REPO_DIR}/media/files/.htaccess" "${FILES_DIR}/.htaccess"
 
 export REF_UID="${REF_UID:-$(id -u)}"
 export REF_GID="${REF_GID:-$(id -g)}"
@@ -32,26 +39,20 @@ console() { web php bin/console --no-interaction "$@"; }
 
 db_root() { dc exec -T db mariadb -uroot -p"${DB_ROOT_PASS}" "$@"; }
 
-# require_ref_checkout stops a script that would overwrite or delete the
-# state of another local setup (for example DDEV) in the same checkout.
-# The reference env shares the local config, the .env files and media/files
-# with the checkout. Mautic itself reports the settings that it uses
-# (docker/effective-config.php), so a legacy app/config/local.php,
-# paths_local.php, a .env.<env> file or a MAUTIC_* variable cannot hide
-# another setup. REF_FORCE_CONFIG=1 skips the check. Needs the web container.
+# require_ref_checkout stops a script that would overwrite config/local.php
+# of another local setup (for example DDEV) in the same checkout. The
+# reference env shares config/ and the .env files with the checkout.
+# docker/check-config.php reads the settings that Mautic uses, without a
+# kernel boot, so a broken cache or a wrong DB password does not stop it.
+# REF_FORCE_CONFIG=1 skips the check. Needs the web container.
 require_ref_checkout() {
     [[ "${REF_FORCE_CONFIG:-0}" != "1" ]] || return 0
-    local f cfg
+    local f
     for f in "${REPO_DIR}"/.env.local "${REPO_DIR}"/.env.local.php "${REPO_DIR}"/.env.*.local; do
         [[ ! -e "${f}" ]] || die "${f#"${REPO_DIR}"/} exists and would change the reference env. Move it away or set REF_FORCE_CONFIG=1."
     done
-    cfg="$(web php port/ref/docker/effective-config.php)" || die "cannot read the effective Mautic config"
-    if ! jq -e --arg n "${DB_NAME}" --arg u "${DB_USER}" '
-        .local_config == "/var/www/html/config/local.php"
-        and (.db_host | IN("db", "")) and (.db_name | IN($n, "")) and (.db_user | IN($u, ""))
-        and (.upload_dir | IN("/var/www/html/media/files", ""))' <<<"${cfg}" >/dev/null; then
-        die "the checkout config is not the reference config: ${cfg}. It may belong to another setup. Set REF_FORCE_CONFIG=1 to replace it."
-    fi
+    web php port/ref/docker/check-config.php "${DB_NAME}" "${DB_USER}" \
+        || die "the checkout config is not the reference config (see above). It may belong to another setup. Set REF_FORCE_CONFIG=1 to replace it."
 }
 
 wait_for_web() {

@@ -13,6 +13,12 @@ if (!is_array($updates)) {
     exit(1);
 }
 
+// A symlink would send the write to a file of another setup.
+if (is_link($file) || is_link(dirname($file))) {
+    fwrite(STDERR, "$file or its dir is a symlink. Refusing to write through it.\n");
+    exit(1);
+}
+
 $parameters = [];
 if (file_exists($file)) {
     include $file;

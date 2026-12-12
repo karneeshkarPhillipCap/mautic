@@ -322,9 +322,16 @@ func attributeRoutes(r *repo.Repo, res *Result) []Route {
 				// The parameter defaults match on the raw path, so {page?}
 				// does not get one (AttributeClassLoader lines 200-214).
 				explicitReq := toMap(r.Eval(php.FindArg(a.Args, "requirements", 2), ctx))
-				explicitDef := toMap(r.Eval(php.FindArg(a.Args, "defaults", -1), ctx))
+				explicitDef := toMap(r.Eval(php.FindArg(a.Args, "defaults", 4), ctx))
 				if explicitDef == nil {
 					explicitDef = map[string]any{}
+				}
+				// The Route attribute constructor puts locale, format and
+				// stateless into the defaults as _locale, _format, _stateless.
+				for k, pos := range map[string]int{"locale": 10, "format": 11, "stateless": 13} {
+					if v, ok := r.ArgVal(a.Args, k, pos, ctx); ok && v != nil {
+						explicitDef["_"+k] = v
+					}
 				}
 				paramDefaults(r, m, ctx, &rt, explicitDef)
 				rt.Defaults = map[string]any{}
@@ -337,25 +344,32 @@ func attributeRoutes(r *repo.Repo, res *Result) []Route {
 					maps.Copy(rt.Requirements, explicitReq)
 				}
 				rt.Defaults["_controller"] = rt.Controller
-				if mv, ok := r.ArgVal(a.Args, "methods", -1, ctx); ok {
+				if mv, ok := r.ArgVal(a.Args, "methods", 6, ctx); ok {
 					rt.Methods = repo.Strings(mv)
 				}
-				for _, k := range []string{"condition", "host", "schemes", "priority", "format", "locale", "options", "stateless", "env"} {
-					if v, ok := r.ArgVal(a.Args, k, -1, ctx); ok {
+				for _, k := range routeExtraArgs {
+					if v, ok := r.ArgVal(a.Args, k.name, k.pos, ctx); ok {
 						if rt.Extra == nil {
 							rt.Extra = map[string]any{}
 						}
-						rt.Extra[k] = v
+						rt.Extra[k.name] = v
 					}
-				}
-				if v, ok := r.ArgVal(a.Args, "format", -1, ctx); ok {
-					rt.Defaults["_format"] = v
 				}
 				out = append(out, rt)
 			}
 		}
 	}
 	return out
+}
+
+// routeExtraArgs are the other Route attribute constructor arguments, with
+// their positions (vendor/symfony/routing/Attribute/Route.php).
+var routeExtraArgs = []struct {
+	name string
+	pos  int
+}{
+	{"options", 3}, {"host", 5}, {"schemes", 7}, {"condition", 8}, {"priority", 9},
+	{"locale", 10}, {"format", 11}, {"utf8", 12}, {"stateless", 13}, {"env", 14},
 }
 
 // paramDefaults copies AttributeClassLoader::addRoute (vendor/symfony/routing/
@@ -527,6 +541,21 @@ func apiPlatformRoutes(r *repo.Repo, res *Result) []Route {
 				if !ok {
 					continue
 				}
+				// cascadeFromResource: an operation value that is null takes
+				// the resource value (WithResourceTrait::copyFrom).
+				inherited := func(name string) (repo.Value, bool) {
+					if v, ok := r.ArgVal(n.Args, name, -1, ctx); ok && v != nil {
+						return v, true
+					}
+					if v, ok := r.ArgVal(a.Args, name, -1, ctx); ok && v != nil {
+						return v, true
+					}
+					return nil, false
+				}
+				if _, ok := inherited("routeName"); ok {
+					// ApiLoader skips an operation with a routeName.
+					continue
+				}
 				opName := shortName(n.Class)
 				op, known := apiOps[opName]
 				if !known {
@@ -557,7 +586,12 @@ func apiPlatformRoutes(r *repo.Repo, res *Result) []Route {
 					uri += "{._format}"
 				}
 				rt.Path = "/api/v2" + strings.ReplaceAll(uri, "{._format}", ".{_format}")
+				// MainControllerResourceMetadataCollectionFactory sets the main
+				// controller only when the operation has no controller.
 				rt.Controller = "api_platform.symfony.main_controller"
+				if cv, ok := inherited("controller"); ok {
+					rt.Controller = repo.StrOr(cv)
+				}
 				rt.Name = "_api_" + uri + "_" + strings.ToLower(op.method)
 				if op.collection && op.method == "GET" {
 					rt.Name += "_collection"
@@ -566,11 +600,11 @@ func apiPlatformRoutes(r *repo.Repo, res *Result) []Route {
 				// ApiLoader: _stateless is Operation::getStateless() (null
 				// unless set), and "_format" => null makes the suffix optional.
 				var stateless any
-				if sv, ok := r.ArgVal(n.Args, "stateless", -1, ctx); ok {
+				if sv, ok := inherited("stateless"); ok {
 					stateless = sv
 				}
 				rt.Defaults = map[string]any{"_controller": rt.Controller, "_stateless": stateless, "_api_resource_class": c.FQCN, "_api_operation_name": rt.Name}
-				if dv, ok := r.ArgVal(n.Args, "defaults", -1, ctx); ok {
+				if dv, ok := inherited("defaults"); ok {
 					for k, v := range toMap(dv) {
 						if _, set := rt.Defaults[k]; !set {
 							rt.Defaults[k] = v

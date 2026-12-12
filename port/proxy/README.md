@@ -14,6 +14,7 @@ All other requests go to PHP Mautic.
 | PHP upstream | `127.0.0.1:18500` | `MAUTIC_PHP_UPSTREAM` |
 | Go upstream | `127.0.0.1:18600` | `MAUTIC_GO_UPSTREAM` |
 | Container name | `mautic-proxy` | `MAUTIC_PROXY_NAME` |
+| Container ID file (written by `start`, optional) | none | `MAUTIC_PROXY_CIDFILE` |
 
 Caddy reads the variables at start.
 A reload does not read them again.

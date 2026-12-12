@@ -1,6 +1,9 @@
 # DB and media dumps made by snapshot.sh. They can hold large data, so keep them out of git.
 snapshots/
 
+# The uploads of the reference instance (mounted over media/files).
+state/
+
 # Local overrides for docker compose (REF_UID, REF_GID).
 .env
 

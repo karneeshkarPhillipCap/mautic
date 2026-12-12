@@ -40,8 +40,8 @@ Run all commands from `port/ref/`.
 ```bash
 ./up.sh                 # build, start, install dependencies, install Mautic, run each cron job once
 ./seed.sh               # create the reference data through the REST API (run once on a fresh install)
-./snapshot.sh seed-v1   # dump the DB to snapshots/seed-v1.sql.gz (and media/files to seed-v1.media.tar.gz)
-./restore.sh seed-v1    # drop the DB and load snapshots/seed-v1.sql.gz
+./snapshot.sh seed-v1   # dump the DB to snapshots/seed-v1.sql.gz (and the uploads to seed-v1.media.tar.gz)
+./restore.sh seed-v1    # drop the DB and load snapshots/seed-v1.sql.gz (and the uploads)
 ```
 
 `up.sh` is idempotent.
@@ -101,14 +101,15 @@ These rows fill serialized array columns (filters, properties, canvas settings),
 | `docker/php.ini` | PHP settings (memory, timezone UTC, opcache) |
 | `docker/apache.conf` | document root options, `Authorization` header for basic auth |
 | `docker/set-config.php` | merges settings into `config/local.php` |
-| `docker/effective-config.php` | prints the local config, DB and upload settings that Mautic uses (for the checkout guard) |
+| `docker/check-config.php` | checks that the settings that Mautic uses are the reference ones (for the checkout guard) |
 | `lib.sh` | shared settings and helpers for the scripts |
 | `snapshots/` | DB dumps, ignored by git through `.gitignore` here |
+| `state/files/` | the uploads of the reference instance, mounted over `media/files` in the web container, ignored by git |
 
 ## Files that the install writes in the repo
 
 `up.sh` writes these paths in the repo.
-Git already ignores all of them through the repo `.gitignore`: `vendor/`, `node_modules/`, `plugins/GrapesJsBuilderBundle/node_modules/`, `plugins/GrapesJsBuilderBundle/Assets/library/js/dist/`, `config/local.php`, `var/cache/`, `var/logs/`, `var/tmp/`, `var/sass/`, `var/dart-sass/`, `media/files/*`, `media/images/*`, `media/libraries/ckeditor/`, `media/js/app.js`, `media/css/app.css`, `media/css/libraries.css`, `assets/build/`, `bundles/`, `app/bundles/CoreBundle/Assets/pictograms/`.
+Git already ignores all of them through the repo `.gitignore`: `vendor/`, `node_modules/`, `plugins/GrapesJsBuilderBundle/node_modules/`, `plugins/GrapesJsBuilderBundle/Assets/library/js/dist/`, `config/local.php`, `var/cache/`, `var/logs/`, `var/tmp/`, `var/sass/`, `var/dart-sass/`, `media/images/*`, `media/libraries/ckeditor/`, `media/js/app.js`, `media/css/app.css`, `media/css/libraries.css`, `assets/build/`, `bundles/`, `app/bundles/CoreBundle/Assets/pictograms/`.
 See `.gitignore` in this directory for paths that the repo `.gitignore` does not cover.
 
 ## Notes
@@ -119,10 +120,14 @@ See `.gitignore` in this directory for paths that the repo `.gitignore` does not
 - The DB and the PHP process both use UTC.
 - `up.sh` downloads the Dart Sass binary itself, with retries and a pinned SHA-256, into `var/dart-sass/`. The bundle's own download has no retry and failed on a GitHub idle timeout.
 - The first `GET /s/dashboard` after install answers 302 to itself while Mautic creates the default widgets. The next request answers 200.
-- The env shares `config/local.php`, `media/files` and the `.env*` files with the checkout.
-  `up.sh` and `restore.sh` stop when a `.env.local`, `.env.local.php` or `.env.*.local` file exists, for example from DDEV.
-  They also stop when the settings that Mautic uses are not the reference ones: local config `config/local.php`, db `db`/`mautic`/`mautic`, uploads in `media/files`.
-  `docker/effective-config.php` reads these settings the way Mautic does, so a legacy `app/config/local.php`, a `paths_local.php`, a `.env.<env>` file or a `MAUTIC_*` variable cannot hide another setup.
+- Uploads go to `state/files/`, which `docker-compose.yml` mounts over `media/files`.
+  `restore.sh` clears and fills only `state/files/` and the DB volume, so it never deletes the uploads of the checkout.
+  `make run-ref` in `port/backend` points the Go backend at the same dir.
+- The env shares `config/local.php` and the `.env*` files with the checkout.
+  `up.sh` stops before it writes `config/local.php` when a `.env.local`, `.env.local.php` or `.env.*.local` file exists, for example from DDEV.
+  It also stops when `docker/check-config.php` finds a config of another setup: a `paths_local.php`, a legacy `app/config/local.php`, a `parameters_local.php`, a symlinked `config/` or `config/local.php`, or a DB or upload setting (from the local config, `MAUTIC_CONFIG_PARAMETERS` or a `MAUTIC_*` variable) that is not `db`/`mautic`/`mautic` with uploads in `media/files`.
+  The check reads the config without a kernel boot, so a broken cache or a wrong DB password does not stop it.
+  `docker/set-config.php` also refuses to write through a symlink.
   `REF_FORCE_CONFIG=1` skips this check.
 - Snapshots are deterministic. A dump taken right after `./restore.sh seed-v1` is byte-identical to `seed-v1.sql.gz`.
 
