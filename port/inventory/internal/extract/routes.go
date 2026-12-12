@@ -519,6 +519,22 @@ var apiOps = map[string]struct {
 	"Put": {"PUT", false}, "Patch": {"PATCH", false}, "Delete": {"DELETE", false},
 }
 
+// apiOperationPos and apiResourcePos are the constructor positions of the
+// arguments that apiPlatformRoutes reads (vendor/api-platform/core/src/
+// Metadata: the HTTP operation classes share one constructor order). A key
+// that is missing reads the argument only by name.
+var apiOperationPos = map[string]int{"uriTemplate": 0, "routeName": 7, "defaults": 8, "stateless": 11, "controller": 18, "security": 45}
+
+var apiResourcePos = map[string]int{"shortName": 1, "operations": 4, "defaults": 10, "stateless": 13, "controller": 20, "normalizationContext": 26, "denormalizationContext": 27}
+
+// argPos gives the position of name in m, or -1 (by name only).
+func argPos(m map[string]int, name string) int {
+	if p, ok := m[name]; ok {
+		return p
+	}
+	return -1
+}
+
 // apiPlatformRoutes reads #[ApiResource] operations. routing.php adds the prefix /api/v2/.
 func apiPlatformRoutes(r *repo.Repo, res *Result) []Route {
 	var out []Route
@@ -526,12 +542,12 @@ func apiPlatformRoutes(r *repo.Repo, res *Result) []Route {
 		for _, a := range findAttrs(c.Attrs, "ApiPlatform\\Metadata\\ApiResource", "ApiResource") {
 			ctx := repo.Ctx{File: c.File, Class: c}
 			short := shortName(c.FQCN)
-			if sv, ok := r.ArgVal(a.Args, "shortName", -1, ctx); ok {
+			if sv, ok := r.ArgVal(a.Args, "shortName", argPos(apiResourcePos, "shortName"), ctx); ok {
 				short = repo.StrOr(sv)
 			}
-			norm := r.Eval(php.FindArg(a.Args, "normalizationContext", -1), ctx)
-			denorm := r.Eval(php.FindArg(a.Args, "denormalizationContext", -1), ctx)
-			opsExpr, _ := php.FindArg(a.Args, "operations", -1).(*php.ArrayLit)
+			norm := r.Eval(php.FindArg(a.Args, "normalizationContext", argPos(apiResourcePos, "normalizationContext")), ctx)
+			denorm := r.Eval(php.FindArg(a.Args, "denormalizationContext", argPos(apiResourcePos, "denormalizationContext")), ctx)
+			opsExpr, _ := php.FindArg(a.Args, "operations", argPos(apiResourcePos, "operations")).(*php.ArrayLit)
 			if opsExpr == nil {
 				res.Gaps = append(res.Gaps, Gap{"routes", Source{c.File.Path, a.Line}, "ApiResource without a literal operations list; default operations not listed"})
 				continue
@@ -544,15 +560,15 @@ func apiPlatformRoutes(r *repo.Repo, res *Result) []Route {
 				// cascadeFromResource: an operation value that is null takes
 				// the resource value (WithResourceTrait::copyFrom).
 				inherited := func(name string) (repo.Value, bool) {
-					if v, ok := r.ArgVal(n.Args, name, -1, ctx); ok && v != nil {
+					if v, ok := r.ArgVal(n.Args, name, argPos(apiOperationPos, name), ctx); ok && v != nil {
 						return v, true
 					}
-					if v, ok := r.ArgVal(a.Args, name, -1, ctx); ok && v != nil {
+					if v, ok := r.ArgVal(a.Args, name, argPos(apiResourcePos, name), ctx); ok && v != nil {
 						return v, true
 					}
 					return nil, false
 				}
-				if _, ok := inherited("routeName"); ok {
+				if v, ok := r.ArgVal(n.Args, "routeName", argPos(apiOperationPos, "routeName"), ctx); ok && v != nil {
 					// ApiLoader skips an operation with a routeName.
 					continue
 				}
@@ -565,7 +581,7 @@ func apiPlatformRoutes(r *repo.Repo, res *Result) []Route {
 				rt := Route{Group: "api_platform", Origin: "api_resource", Bundle: bundleOf(r, c.File.Path), Source: Source{c.File.Path, n.Line()}}
 				rt.Methods = []string{op.method}
 				uri := ""
-				if uv, ok := r.ArgVal(n.Args, "uriTemplate", -1, ctx); ok {
+				if uv, ok := r.ArgVal(n.Args, "uriTemplate", argPos(apiOperationPos, "uriTemplate"), ctx); ok {
 					uri = repo.StrOr(uv)
 				} else {
 					seg := pathSegment(short, "_")
@@ -615,7 +631,7 @@ func apiPlatformRoutes(r *repo.Repo, res *Result) []Route {
 					rt.Defaults["_format"] = nil
 				}
 				extra := map[string]any{}
-				if sv, ok := r.ArgVal(n.Args, "security", -1, ctx); ok {
+				if sv, ok := r.ArgVal(n.Args, "security", argPos(apiOperationPos, "security"), ctx); ok {
 					extra["security"] = sv
 				}
 				if norm != nil {

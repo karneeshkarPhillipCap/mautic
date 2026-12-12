@@ -10,7 +10,16 @@ SNAPSHOT_DIR="${REF_DIR}/snapshots"
 # the media/files of the checkout. Create it before compose does (compose
 # would create it as root), with the deny-all .htaccess of media/files.
 FILES_DIR="${REF_DIR}/state/files"
-mkdir -p "${FILES_DIR}"
+if [[ ! -d "${FILES_DIR}" ]]; then
+    mkdir -p "${FILES_DIR}"
+    # Before this dir existed, the env wrote its uploads to media/files of the
+    # checkout, and the reference DB can point to them. Copy them (never move),
+    # so those assets keep working.
+    if find "${REPO_DIR}/media/files" -mindepth 1 ! -name .htaccess -print -quit | grep -q .; then
+        cp -a "${REPO_DIR}/media/files/." "${FILES_DIR}/"
+        printf 'Copied media/files of the checkout to %s (one time).\n' "${FILES_DIR}" >&2
+    fi
+fi
 [[ -f "${FILES_DIR}/.htaccess" ]] || cp "${REPO_DIR}/media/files/.htaccess" "${FILES_DIR}/.htaccess"
 
 export REF_UID="${REF_UID:-$(id -u)}"
@@ -27,6 +36,25 @@ DB_USER="mautic"
 DB_PASS="mautic"
 DB_ROOT_PASS="root"
 
+# The settings that make a config the reference config. require_ref_checkout
+# refuses a config that sets one of them to another value. up.sh writes the
+# DB values; the paths are the Mautic defaults. The DB password is not on the
+# list, so up.sh can repair a wrong password in the reference config.
+REF_IDENTITY="$(cat <<JSON
+{
+  "db_host": "db",
+  "db_port": 3306,
+  "db_name": "${DB_NAME}",
+  "db_user": "${DB_USER}",
+  "db_table_prefix": "",
+  "upload_dir": "/var/www/html/media/files",
+  "cache_path": "/var/www/html/var/cache",
+  "log_path": "/var/www/html/var/logs",
+  "tmp_path": "/var/www/html/var/tmp"
+}
+JSON
+)"
+
 log() { printf '\n==> %s\n' "$*"; }
 die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 
@@ -39,9 +67,10 @@ console() { web php bin/console --no-interaction "$@"; }
 
 db_root() { dc exec -T db mariadb -uroot -p"${DB_ROOT_PASS}" "$@"; }
 
-# require_ref_checkout stops a script that would overwrite config/local.php
-# of another local setup (for example DDEV) in the same checkout. The
-# reference env shares config/ and the .env files with the checkout.
+# require_ref_checkout stops a script that would overwrite config/local.php,
+# or clear the cache, of another local setup (for example DDEV) in the same
+# checkout. The reference env shares config/, var/ and the .env files with
+# the checkout.
 # docker/check-config.php reads the settings that Mautic uses, without a
 # kernel boot, so a broken cache or a wrong DB password does not stop it.
 # REF_FORCE_CONFIG=1 skips the check. Needs the web container.
@@ -51,7 +80,7 @@ require_ref_checkout() {
     for f in "${REPO_DIR}"/.env.local "${REPO_DIR}"/.env.local.php "${REPO_DIR}"/.env.*.local; do
         [[ ! -e "${f}" ]] || die "${f#"${REPO_DIR}"/} exists and would change the reference env. Move it away or set REF_FORCE_CONFIG=1."
     done
-    web php port/ref/docker/check-config.php "${DB_NAME}" "${DB_USER}" \
+    web php port/ref/docker/check-config.php "${REF_IDENTITY}" \
         || die "the checkout config is not the reference config (see above). It may belong to another setup. Set REF_FORCE_CONFIG=1 to replace it."
 }
 

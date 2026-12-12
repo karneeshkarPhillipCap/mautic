@@ -2,7 +2,8 @@
 # Restores port/ref/snapshots/<name>.sql.gz into the Mautic database.
 # Usage: ./restore.sh <name>
 # The current database and the uploads (state/files) are cleared first. The uploads are restored from <name>.media.tar.gz when it exists.
-# It changes only state that the reference env owns: the DB volume and state/files.
+# It changes the DB volume and state/files, which the reference env owns, and clears the Mautic cache
+# with the checkout config, so it stops first when that config belongs to another setup.
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
@@ -15,6 +16,7 @@ media_in="${SNAPSHOT_DIR}/${name}.media.tar.gz"
 [[ ! -f "${media_in}" ]] || tar -tzf "${media_in}" >/dev/null
 
 dc up -d --wait web
+require_ref_checkout
 
 log "Drop and recreate database ${DB_NAME}"
 db_root -e "DROP DATABASE IF EXISTS \`${DB_NAME}\`; CREATE DATABASE \`${DB_NAME}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; GRANT ALL ON \`${DB_NAME}\`.* TO '${DB_USER}'@'%'; FLUSH PRIVILEGES;"
