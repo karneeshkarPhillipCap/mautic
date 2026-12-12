@@ -20,7 +20,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/focus_items_get_collection",
-        "_api_resource_class": "MauticPlugin\\MauticFocusBundle\\Entity\\Focus"
+        "_api_resource_class": "MauticPlugin\\MauticFocusBundle\\Entity\\Focus",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -49,7 +52,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/focus_items/{id}_get",
-        "_api_resource_class": "MauticPlugin\\MauticFocusBundle\\Entity\\Focus"
+        "_api_resource_class": "MauticPlugin\\MauticFocusBundle\\Entity\\Focus",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -78,7 +84,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/focus_items_post",
-        "_api_resource_class": "MauticPlugin\\MauticFocusBundle\\Entity\\Focus"
+        "_api_resource_class": "MauticPlugin\\MauticFocusBundle\\Entity\\Focus",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -113,7 +122,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/focus_items/{id}_put",
-        "_api_resource_class": "MauticPlugin\\MauticFocusBundle\\Entity\\Focus"
+        "_api_resource_class": "MauticPlugin\\MauticFocusBundle\\Entity\\Focus",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -148,7 +160,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/focus_items/{id}_patch",
-        "_api_resource_class": "MauticPlugin\\MauticFocusBundle\\Entity\\Focus"
+        "_api_resource_class": "MauticPlugin\\MauticFocusBundle\\Entity\\Focus",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -183,7 +198,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/focus_items/{id}_delete",
-        "_api_resource_class": "MauticPlugin\\MauticFocusBundle\\Entity\\Focus"
+        "_api_resource_class": "MauticPlugin\\MauticFocusBundle\\Entity\\Focus",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -212,7 +230,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/assets{._format}_get_collection",
-        "_api_resource_class": "Mautic\\AssetBundle\\Entity\\Asset"
+        "_api_resource_class": "Mautic\\AssetBundle\\Entity\\Asset",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -246,7 +267,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/assets{._format}_post",
-        "_api_resource_class": "Mautic\\AssetBundle\\Entity\\Asset"
+        "_api_resource_class": "Mautic\\AssetBundle\\Entity\\Asset",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -286,7 +310,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/assets/{id}{._format}_get",
-        "_api_resource_class": "Mautic\\AssetBundle\\Entity\\Asset"
+        "_api_resource_class": "Mautic\\AssetBundle\\Entity\\Asset",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -320,7 +347,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/assets/{id}{._format}_put",
-        "_api_resource_class": "Mautic\\AssetBundle\\Entity\\Asset"
+        "_api_resource_class": "Mautic\\AssetBundle\\Entity\\Asset",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -360,7 +390,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/assets/{id}{._format}_patch",
-        "_api_resource_class": "Mautic\\AssetBundle\\Entity\\Asset"
+        "_api_resource_class": "Mautic\\AssetBundle\\Entity\\Asset",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -400,7 +433,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/assets/{id}{._format}_delete",
-        "_api_resource_class": "Mautic\\AssetBundle\\Entity\\Asset"
+        "_api_resource_class": "Mautic\\AssetBundle\\Entity\\Asset",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -434,7 +470,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/downloads{._format}_get_collection",
-        "_api_resource_class": "Mautic\\AssetBundle\\Entity\\Download"
+        "_api_resource_class": "Mautic\\AssetBundle\\Entity\\Download",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -470,7 +509,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/downloads/{id}{._format}_get",
-        "_api_resource_class": "Mautic\\AssetBundle\\Entity\\Download"
+        "_api_resource_class": "Mautic\\AssetBundle\\Entity\\Download",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -506,7 +548,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/campaigns{._format}_get_collection",
-        "_api_resource_class": "Mautic\\CampaignBundle\\Entity\\Campaign"
+        "_api_resource_class": "Mautic\\CampaignBundle\\Entity\\Campaign",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -545,7 +590,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/campaigns{._format}_post",
-        "_api_resource_class": "Mautic\\CampaignBundle\\Entity\\Campaign"
+        "_api_resource_class": "Mautic\\CampaignBundle\\Entity\\Campaign",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -590,7 +638,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/campaigns/{id}{._format}_get",
-        "_api_resource_class": "Mautic\\CampaignBundle\\Entity\\Campaign"
+        "_api_resource_class": "Mautic\\CampaignBundle\\Entity\\Campaign",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -629,7 +680,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/campaigns/{id}{._format}_put",
-        "_api_resource_class": "Mautic\\CampaignBundle\\Entity\\Campaign"
+        "_api_resource_class": "Mautic\\CampaignBundle\\Entity\\Campaign",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -674,7 +728,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/campaigns/{id}{._format}_patch",
-        "_api_resource_class": "Mautic\\CampaignBundle\\Entity\\Campaign"
+        "_api_resource_class": "Mautic\\CampaignBundle\\Entity\\Campaign",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -719,7 +776,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/campaigns/{id}{._format}_delete",
-        "_api_resource_class": "Mautic\\CampaignBundle\\Entity\\Campaign"
+        "_api_resource_class": "Mautic\\CampaignBundle\\Entity\\Campaign",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -758,7 +818,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/events{._format}_get_collection",
-        "_api_resource_class": "Mautic\\CampaignBundle\\Entity\\Event"
+        "_api_resource_class": "Mautic\\CampaignBundle\\Entity\\Event",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -789,7 +852,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/events{._format}_post",
-        "_api_resource_class": "Mautic\\CampaignBundle\\Entity\\Event"
+        "_api_resource_class": "Mautic\\CampaignBundle\\Entity\\Event",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -826,7 +892,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/events/{id}{._format}_get",
-        "_api_resource_class": "Mautic\\CampaignBundle\\Entity\\Event"
+        "_api_resource_class": "Mautic\\CampaignBundle\\Entity\\Event",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -857,7 +926,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/events/{id}{._format}_put",
-        "_api_resource_class": "Mautic\\CampaignBundle\\Entity\\Event"
+        "_api_resource_class": "Mautic\\CampaignBundle\\Entity\\Event",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -894,7 +966,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/events/{id}{._format}_patch",
-        "_api_resource_class": "Mautic\\CampaignBundle\\Entity\\Event"
+        "_api_resource_class": "Mautic\\CampaignBundle\\Entity\\Event",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -931,7 +1006,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/events/{id}{._format}_delete",
-        "_api_resource_class": "Mautic\\CampaignBundle\\Entity\\Event"
+        "_api_resource_class": "Mautic\\CampaignBundle\\Entity\\Event",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -962,7 +1040,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/categories{._format}_get_collection",
-        "_api_resource_class": "Mautic\\CategoryBundle\\Entity\\Category"
+        "_api_resource_class": "Mautic\\CategoryBundle\\Entity\\Category",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -992,7 +1073,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/categories{._format}_post",
-        "_api_resource_class": "Mautic\\CategoryBundle\\Entity\\Category"
+        "_api_resource_class": "Mautic\\CategoryBundle\\Entity\\Category",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -1029,7 +1113,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/categories/{id}{._format}_get",
-        "_api_resource_class": "Mautic\\CategoryBundle\\Entity\\Category"
+        "_api_resource_class": "Mautic\\CategoryBundle\\Entity\\Category",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -1060,7 +1147,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/categories/{id}{._format}_put",
-        "_api_resource_class": "Mautic\\CategoryBundle\\Entity\\Category"
+        "_api_resource_class": "Mautic\\CategoryBundle\\Entity\\Category",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -1097,7 +1187,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/categories/{id}{._format}_patch",
-        "_api_resource_class": "Mautic\\CategoryBundle\\Entity\\Category"
+        "_api_resource_class": "Mautic\\CategoryBundle\\Entity\\Category",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -1134,7 +1227,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/categories/{id}{._format}_delete",
-        "_api_resource_class": "Mautic\\CategoryBundle\\Entity\\Category"
+        "_api_resource_class": "Mautic\\CategoryBundle\\Entity\\Category",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -1165,7 +1261,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/channels{._format}_get_collection",
-        "_api_resource_class": "Mautic\\ChannelBundle\\Entity\\Channel"
+        "_api_resource_class": "Mautic\\ChannelBundle\\Entity\\Channel",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -1199,7 +1298,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/channels{._format}_post",
-        "_api_resource_class": "Mautic\\ChannelBundle\\Entity\\Channel"
+        "_api_resource_class": "Mautic\\ChannelBundle\\Entity\\Channel",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -1239,7 +1341,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/channels/{id}{._format}_get",
-        "_api_resource_class": "Mautic\\ChannelBundle\\Entity\\Channel"
+        "_api_resource_class": "Mautic\\ChannelBundle\\Entity\\Channel",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -1273,7 +1378,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/channels/{id}{._format}_put",
-        "_api_resource_class": "Mautic\\ChannelBundle\\Entity\\Channel"
+        "_api_resource_class": "Mautic\\ChannelBundle\\Entity\\Channel",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -1313,7 +1421,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/channels/{id}{._format}_patch",
-        "_api_resource_class": "Mautic\\ChannelBundle\\Entity\\Channel"
+        "_api_resource_class": "Mautic\\ChannelBundle\\Entity\\Channel",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -1353,7 +1464,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/channels/{id}{._format}_delete",
-        "_api_resource_class": "Mautic\\ChannelBundle\\Entity\\Channel"
+        "_api_resource_class": "Mautic\\ChannelBundle\\Entity\\Channel",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -1387,7 +1501,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/messages{._format}_get_collection",
-        "_api_resource_class": "Mautic\\ChannelBundle\\Entity\\Message"
+        "_api_resource_class": "Mautic\\ChannelBundle\\Entity\\Message",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -1422,7 +1539,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/messages{._format}_post",
-        "_api_resource_class": "Mautic\\ChannelBundle\\Entity\\Message"
+        "_api_resource_class": "Mautic\\ChannelBundle\\Entity\\Message",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -1463,7 +1583,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/messages/{id}{._format}_get",
-        "_api_resource_class": "Mautic\\ChannelBundle\\Entity\\Message"
+        "_api_resource_class": "Mautic\\ChannelBundle\\Entity\\Message",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -1498,7 +1621,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/messages/{id}{._format}_put",
-        "_api_resource_class": "Mautic\\ChannelBundle\\Entity\\Message"
+        "_api_resource_class": "Mautic\\ChannelBundle\\Entity\\Message",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -1539,7 +1665,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/messages/{id}{._format}_patch",
-        "_api_resource_class": "Mautic\\ChannelBundle\\Entity\\Message"
+        "_api_resource_class": "Mautic\\ChannelBundle\\Entity\\Message",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -1580,7 +1709,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/messages/{id}{._format}_delete",
-        "_api_resource_class": "Mautic\\ChannelBundle\\Entity\\Message"
+        "_api_resource_class": "Mautic\\ChannelBundle\\Entity\\Message",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -1615,7 +1747,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/ip_addresses{._format}_get_collection",
-        "_api_resource_class": "Mautic\\CoreBundle\\Entity\\IpAddress"
+        "_api_resource_class": "Mautic\\CoreBundle\\Entity\\IpAddress",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -1646,7 +1781,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/ip_addresses/{id}{._format}_get",
-        "_api_resource_class": "Mautic\\CoreBundle\\Entity\\IpAddress"
+        "_api_resource_class": "Mautic\\CoreBundle\\Entity\\IpAddress",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -1677,7 +1815,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/dynamic_contents{._format}_get_collection",
-        "_api_resource_class": "Mautic\\DynamicContentBundle\\Entity\\DynamicContent"
+        "_api_resource_class": "Mautic\\DynamicContentBundle\\Entity\\DynamicContent",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -1712,7 +1853,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/dynamic_contents{._format}_post",
-        "_api_resource_class": "Mautic\\DynamicContentBundle\\Entity\\DynamicContent"
+        "_api_resource_class": "Mautic\\DynamicContentBundle\\Entity\\DynamicContent",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -1753,7 +1897,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/dynamic_contents/{id}{._format}_get",
-        "_api_resource_class": "Mautic\\DynamicContentBundle\\Entity\\DynamicContent"
+        "_api_resource_class": "Mautic\\DynamicContentBundle\\Entity\\DynamicContent",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -1788,7 +1935,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/dynamic_contents/{id}{._format}_put",
-        "_api_resource_class": "Mautic\\DynamicContentBundle\\Entity\\DynamicContent"
+        "_api_resource_class": "Mautic\\DynamicContentBundle\\Entity\\DynamicContent",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -1829,7 +1979,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/dynamic_contents/{id}{._format}_patch",
-        "_api_resource_class": "Mautic\\DynamicContentBundle\\Entity\\DynamicContent"
+        "_api_resource_class": "Mautic\\DynamicContentBundle\\Entity\\DynamicContent",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -1870,7 +2023,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/dynamic_contents/{id}{._format}_delete",
-        "_api_resource_class": "Mautic\\DynamicContentBundle\\Entity\\DynamicContent"
+        "_api_resource_class": "Mautic\\DynamicContentBundle\\Entity\\DynamicContent",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -1905,7 +2061,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/emails{._format}_get_collection",
-        "_api_resource_class": "Mautic\\EmailBundle\\Entity\\Email"
+        "_api_resource_class": "Mautic\\EmailBundle\\Entity\\Email",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -1950,7 +2109,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/emails{._format}_post",
-        "_api_resource_class": "Mautic\\EmailBundle\\Entity\\Email"
+        "_api_resource_class": "Mautic\\EmailBundle\\Entity\\Email",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -2001,7 +2163,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/emails/{id}{._format}_get",
-        "_api_resource_class": "Mautic\\EmailBundle\\Entity\\Email"
+        "_api_resource_class": "Mautic\\EmailBundle\\Entity\\Email",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -2046,7 +2211,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/emails/{id}{._format}_put",
-        "_api_resource_class": "Mautic\\EmailBundle\\Entity\\Email"
+        "_api_resource_class": "Mautic\\EmailBundle\\Entity\\Email",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -2097,7 +2265,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/emails/{id}{._format}_patch",
-        "_api_resource_class": "Mautic\\EmailBundle\\Entity\\Email"
+        "_api_resource_class": "Mautic\\EmailBundle\\Entity\\Email",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -2148,7 +2319,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/emails/{id}{._format}_delete",
-        "_api_resource_class": "Mautic\\EmailBundle\\Entity\\Email"
+        "_api_resource_class": "Mautic\\EmailBundle\\Entity\\Email",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -2193,7 +2367,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/actions{._format}_get_collection",
-        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Action"
+        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Action",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -2224,7 +2401,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/actions{._format}_post",
-        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Action"
+        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Action",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -2261,7 +2441,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/actions/{id}{._format}_get",
-        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Action"
+        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Action",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -2292,7 +2475,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/actions/{id}{._format}_put",
-        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Action"
+        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Action",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -2329,7 +2515,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/actions/{id}{._format}_patch",
-        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Action"
+        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Action",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -2366,7 +2555,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/actions/{id}{._format}_delete",
-        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Action"
+        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Action",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -2397,7 +2589,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/fields{._format}_get_collection",
-        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Field"
+        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Field",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -2428,7 +2623,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/fields{._format}_post",
-        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Field"
+        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Field",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -2465,7 +2663,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/fields/{id}{._format}_get",
-        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Field"
+        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Field",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -2496,7 +2697,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/fields/{id}{._format}_put",
-        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Field"
+        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Field",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -2533,7 +2737,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/fields/{id}{._format}_patch",
-        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Field"
+        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Field",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -2570,7 +2777,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/fields/{id}{._format}_delete",
-        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Field"
+        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Field",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -2601,7 +2811,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/forms{._format}_get_collection",
-        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Form"
+        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Form",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -2637,7 +2850,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/forms{._format}_post",
-        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Form"
+        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Form",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -2679,7 +2895,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/forms/{id}{._format}_get",
-        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Form"
+        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Form",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -2715,7 +2934,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/forms/{id}{._format}_put",
-        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Form"
+        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Form",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -2757,7 +2979,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/forms/{id}{._format}_patch",
-        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Form"
+        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Form",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -2799,7 +3024,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/forms/{id}{._format}_delete",
-        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Form"
+        "_api_resource_class": "Mautic\\FormBundle\\Entity\\Form",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -2835,7 +3063,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/companies_get_collection",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Company"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Company",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -2864,7 +3095,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/companies_post",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Company"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Company",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -2899,7 +3133,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/companies/{id}_get",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Company"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Company",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -2928,7 +3165,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/companies/{id}_put",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Company"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Company",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -2963,7 +3203,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/companies/{id}_patch",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Company"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Company",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -2998,7 +3241,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/companies/{id}_delete",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Company"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Company",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -3027,7 +3273,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/contacts_get_collection",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Lead"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Lead",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -3061,7 +3310,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/contacts_post",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Lead"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Lead",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -3101,7 +3353,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/contacts/{id}_get",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Lead"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Lead",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -3135,7 +3390,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/contacts/{id}_put",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Lead"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Lead",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -3175,7 +3433,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/contacts/{id}_patch",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Lead"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Lead",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -3215,7 +3476,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/contacts/{id}_delete",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Lead"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Lead",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -3249,7 +3513,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/contactcategories_get_collection",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadCategory"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadCategory",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -3281,7 +3548,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/contactcategories_post",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadCategory"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadCategory",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -3319,7 +3589,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/contactcategories/{id}_get",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadCategory"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadCategory",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -3351,7 +3624,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/contactcategories/{id}_put",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadCategory"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadCategory",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -3389,7 +3665,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/contactcategories/{id}_patch",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadCategory"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadCategory",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -3427,7 +3706,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/contactcategories/{id}_delete",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadCategory"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadCategory",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -3459,7 +3741,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/lead_fields{._format}_get_collection",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadField"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadField",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -3490,7 +3775,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/lead_fields{._format}_post",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadField"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadField",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -3527,7 +3815,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/lead_fields/{id}{._format}_get",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadField"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadField",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -3558,7 +3849,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/lead_fields/{id}{._format}_put",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadField"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadField",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -3595,7 +3889,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/lead_fields/{id}{._format}_patch",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadField"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadField",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -3632,7 +3929,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/lead_fields/{id}{._format}_delete",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadField"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadField",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -3663,7 +3963,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/segments_get_collection",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadList"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadList",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -3695,7 +3998,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/segments_post",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadList"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadList",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -3733,7 +4039,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/segments/{id}_get",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadList"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadList",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -3765,7 +4074,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/segments/{id}_put",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadList"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadList",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -3803,7 +4115,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/segments/{id}_patch",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadList"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadList",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -3841,7 +4156,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/segments/{id}_delete",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadList"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadList",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -3873,7 +4191,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/tags{._format}_get_collection",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Tag"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Tag",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -3904,7 +4225,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/tags{._format}_post",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Tag"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Tag",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -3941,7 +4265,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/tags/{id}{._format}_get",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Tag"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Tag",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -3972,7 +4299,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/tags/{id}{._format}_put",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Tag"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Tag",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -4009,7 +4339,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/tags/{id}{._format}_patch",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Tag"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Tag",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -4046,7 +4379,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/tags/{id}{._format}_delete",
-        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Tag"
+        "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Tag",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -4077,7 +4413,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/notifications{._format}_get_collection",
-        "_api_resource_class": "Mautic\\NotificationBundle\\Entity\\Notification"
+        "_api_resource_class": "Mautic\\NotificationBundle\\Entity\\Notification",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -4111,7 +4450,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/notifications{._format}_post",
-        "_api_resource_class": "Mautic\\NotificationBundle\\Entity\\Notification"
+        "_api_resource_class": "Mautic\\NotificationBundle\\Entity\\Notification",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -4151,7 +4493,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/notifications/{id}{._format}_get",
-        "_api_resource_class": "Mautic\\NotificationBundle\\Entity\\Notification"
+        "_api_resource_class": "Mautic\\NotificationBundle\\Entity\\Notification",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -4185,7 +4530,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/notifications/{id}{._format}_put",
-        "_api_resource_class": "Mautic\\NotificationBundle\\Entity\\Notification"
+        "_api_resource_class": "Mautic\\NotificationBundle\\Entity\\Notification",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -4225,7 +4573,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/notifications/{id}{._format}_patch",
-        "_api_resource_class": "Mautic\\NotificationBundle\\Entity\\Notification"
+        "_api_resource_class": "Mautic\\NotificationBundle\\Entity\\Notification",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -4265,7 +4616,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/notifications/{id}{._format}_delete",
-        "_api_resource_class": "Mautic\\NotificationBundle\\Entity\\Notification"
+        "_api_resource_class": "Mautic\\NotificationBundle\\Entity\\Notification",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -4299,7 +4653,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/pages{._format}_get_collection",
-        "_api_resource_class": "Mautic\\PageBundle\\Entity\\Page"
+        "_api_resource_class": "Mautic\\PageBundle\\Entity\\Page",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -4334,7 +4691,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/pages{._format}_post",
-        "_api_resource_class": "Mautic\\PageBundle\\Entity\\Page"
+        "_api_resource_class": "Mautic\\PageBundle\\Entity\\Page",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -4375,7 +4735,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/pages/{id}{._format}_get",
-        "_api_resource_class": "Mautic\\PageBundle\\Entity\\Page"
+        "_api_resource_class": "Mautic\\PageBundle\\Entity\\Page",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -4410,7 +4773,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/pages/{id}{._format}_put",
-        "_api_resource_class": "Mautic\\PageBundle\\Entity\\Page"
+        "_api_resource_class": "Mautic\\PageBundle\\Entity\\Page",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -4451,7 +4817,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/pages/{id}{._format}_patch",
-        "_api_resource_class": "Mautic\\PageBundle\\Entity\\Page"
+        "_api_resource_class": "Mautic\\PageBundle\\Entity\\Page",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -4492,7 +4861,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/pages/{id}{._format}_delete",
-        "_api_resource_class": "Mautic\\PageBundle\\Entity\\Page"
+        "_api_resource_class": "Mautic\\PageBundle\\Entity\\Page",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -4527,7 +4899,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/points{._format}_get_collection",
-        "_api_resource_class": "Mautic\\PointBundle\\Entity\\Point"
+        "_api_resource_class": "Mautic\\PointBundle\\Entity\\Point",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -4561,7 +4936,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/points{._format}_post",
-        "_api_resource_class": "Mautic\\PointBundle\\Entity\\Point"
+        "_api_resource_class": "Mautic\\PointBundle\\Entity\\Point",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -4601,7 +4979,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/points/{id}{._format}_get",
-        "_api_resource_class": "Mautic\\PointBundle\\Entity\\Point"
+        "_api_resource_class": "Mautic\\PointBundle\\Entity\\Point",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -4635,7 +5016,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/points/{id}{._format}_put",
-        "_api_resource_class": "Mautic\\PointBundle\\Entity\\Point"
+        "_api_resource_class": "Mautic\\PointBundle\\Entity\\Point",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -4675,7 +5059,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/points/{id}{._format}_patch",
-        "_api_resource_class": "Mautic\\PointBundle\\Entity\\Point"
+        "_api_resource_class": "Mautic\\PointBundle\\Entity\\Point",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -4715,7 +5102,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/points/{id}{._format}_delete",
-        "_api_resource_class": "Mautic\\PointBundle\\Entity\\Point"
+        "_api_resource_class": "Mautic\\PointBundle\\Entity\\Point",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -4749,7 +5139,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/triggers{._format}_get_collection",
-        "_api_resource_class": "Mautic\\PointBundle\\Entity\\Trigger"
+        "_api_resource_class": "Mautic\\PointBundle\\Entity\\Trigger",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -4784,7 +5177,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/triggers{._format}_post",
-        "_api_resource_class": "Mautic\\PointBundle\\Entity\\Trigger"
+        "_api_resource_class": "Mautic\\PointBundle\\Entity\\Trigger",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -4825,7 +5221,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/triggers/{id}{._format}_get",
-        "_api_resource_class": "Mautic\\PointBundle\\Entity\\Trigger"
+        "_api_resource_class": "Mautic\\PointBundle\\Entity\\Trigger",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -4860,7 +5259,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/triggers/{id}{._format}_put",
-        "_api_resource_class": "Mautic\\PointBundle\\Entity\\Trigger"
+        "_api_resource_class": "Mautic\\PointBundle\\Entity\\Trigger",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -4901,7 +5303,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/triggers/{id}{._format}_patch",
-        "_api_resource_class": "Mautic\\PointBundle\\Entity\\Trigger"
+        "_api_resource_class": "Mautic\\PointBundle\\Entity\\Trigger",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -4942,7 +5347,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/triggers/{id}{._format}_delete",
-        "_api_resource_class": "Mautic\\PointBundle\\Entity\\Trigger"
+        "_api_resource_class": "Mautic\\PointBundle\\Entity\\Trigger",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -4977,7 +5385,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/trigger_events{._format}_get_collection",
-        "_api_resource_class": "Mautic\\PointBundle\\Entity\\TriggerEvent"
+        "_api_resource_class": "Mautic\\PointBundle\\Entity\\TriggerEvent",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -5008,7 +5419,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/trigger_events{._format}_post",
-        "_api_resource_class": "Mautic\\PointBundle\\Entity\\TriggerEvent"
+        "_api_resource_class": "Mautic\\PointBundle\\Entity\\TriggerEvent",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -5045,7 +5459,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/trigger_events/{id}{._format}_get",
-        "_api_resource_class": "Mautic\\PointBundle\\Entity\\TriggerEvent"
+        "_api_resource_class": "Mautic\\PointBundle\\Entity\\TriggerEvent",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -5076,7 +5493,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/trigger_events/{id}{._format}_put",
-        "_api_resource_class": "Mautic\\PointBundle\\Entity\\TriggerEvent"
+        "_api_resource_class": "Mautic\\PointBundle\\Entity\\TriggerEvent",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -5113,7 +5533,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/trigger_events/{id}{._format}_patch",
-        "_api_resource_class": "Mautic\\PointBundle\\Entity\\TriggerEvent"
+        "_api_resource_class": "Mautic\\PointBundle\\Entity\\TriggerEvent",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -5150,7 +5573,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/trigger_events/{id}{._format}_delete",
-        "_api_resource_class": "Mautic\\PointBundle\\Entity\\TriggerEvent"
+        "_api_resource_class": "Mautic\\PointBundle\\Entity\\TriggerEvent",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -5181,7 +5607,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/projects{._format}_get_collection",
-        "_api_resource_class": "Mautic\\ProjectBundle\\Entity\\Project"
+        "_api_resource_class": "Mautic\\ProjectBundle\\Entity\\Project",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -5212,7 +5641,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/projects{._format}_post",
-        "_api_resource_class": "Mautic\\ProjectBundle\\Entity\\Project"
+        "_api_resource_class": "Mautic\\ProjectBundle\\Entity\\Project",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -5249,7 +5681,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/projects/{id}{._format}_get",
-        "_api_resource_class": "Mautic\\ProjectBundle\\Entity\\Project"
+        "_api_resource_class": "Mautic\\ProjectBundle\\Entity\\Project",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -5280,7 +5715,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/projects/{id}{._format}_put",
-        "_api_resource_class": "Mautic\\ProjectBundle\\Entity\\Project"
+        "_api_resource_class": "Mautic\\ProjectBundle\\Entity\\Project",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -5317,7 +5755,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/projects/{id}{._format}_patch",
-        "_api_resource_class": "Mautic\\ProjectBundle\\Entity\\Project"
+        "_api_resource_class": "Mautic\\ProjectBundle\\Entity\\Project",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -5354,7 +5795,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/projects/{id}{._format}_delete",
-        "_api_resource_class": "Mautic\\ProjectBundle\\Entity\\Project"
+        "_api_resource_class": "Mautic\\ProjectBundle\\Entity\\Project",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -5385,7 +5829,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/reports{._format}_get_collection",
-        "_api_resource_class": "Mautic\\ReportBundle\\Entity\\Report"
+        "_api_resource_class": "Mautic\\ReportBundle\\Entity\\Report",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -5416,7 +5863,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/reports{._format}_post",
-        "_api_resource_class": "Mautic\\ReportBundle\\Entity\\Report"
+        "_api_resource_class": "Mautic\\ReportBundle\\Entity\\Report",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -5453,7 +5903,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/reports/{id}{._format}_get",
-        "_api_resource_class": "Mautic\\ReportBundle\\Entity\\Report"
+        "_api_resource_class": "Mautic\\ReportBundle\\Entity\\Report",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -5484,7 +5937,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/reports/{id}{._format}_put",
-        "_api_resource_class": "Mautic\\ReportBundle\\Entity\\Report"
+        "_api_resource_class": "Mautic\\ReportBundle\\Entity\\Report",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -5521,7 +5977,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/reports/{id}{._format}_patch",
-        "_api_resource_class": "Mautic\\ReportBundle\\Entity\\Report"
+        "_api_resource_class": "Mautic\\ReportBundle\\Entity\\Report",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -5558,7 +6017,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/reports/{id}{._format}_delete",
-        "_api_resource_class": "Mautic\\ReportBundle\\Entity\\Report"
+        "_api_resource_class": "Mautic\\ReportBundle\\Entity\\Report",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -5589,7 +6051,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/sms{._format}_get_collection",
-        "_api_resource_class": "Mautic\\SmsBundle\\Entity\\Sms"
+        "_api_resource_class": "Mautic\\SmsBundle\\Entity\\Sms",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -5624,7 +6089,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/sms{._format}_post",
-        "_api_resource_class": "Mautic\\SmsBundle\\Entity\\Sms"
+        "_api_resource_class": "Mautic\\SmsBundle\\Entity\\Sms",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -5665,7 +6133,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/sms/{id}{._format}_get",
-        "_api_resource_class": "Mautic\\SmsBundle\\Entity\\Sms"
+        "_api_resource_class": "Mautic\\SmsBundle\\Entity\\Sms",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -5700,7 +6171,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/sms/{id}{._format}_put",
-        "_api_resource_class": "Mautic\\SmsBundle\\Entity\\Sms"
+        "_api_resource_class": "Mautic\\SmsBundle\\Entity\\Sms",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -5741,7 +6215,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/sms/{id}{._format}_patch",
-        "_api_resource_class": "Mautic\\SmsBundle\\Entity\\Sms"
+        "_api_resource_class": "Mautic\\SmsBundle\\Entity\\Sms",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -5782,7 +6259,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/sms/{id}{._format}_delete",
-        "_api_resource_class": "Mautic\\SmsBundle\\Entity\\Sms"
+        "_api_resource_class": "Mautic\\SmsBundle\\Entity\\Sms",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -5817,7 +6297,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/stages{._format}_get_collection",
-        "_api_resource_class": "Mautic\\StageBundle\\Entity\\Stage"
+        "_api_resource_class": "Mautic\\StageBundle\\Entity\\Stage",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -5851,7 +6334,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/stages{._format}_post",
-        "_api_resource_class": "Mautic\\StageBundle\\Entity\\Stage"
+        "_api_resource_class": "Mautic\\StageBundle\\Entity\\Stage",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -5891,7 +6377,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/stages/{id}{._format}_get",
-        "_api_resource_class": "Mautic\\StageBundle\\Entity\\Stage"
+        "_api_resource_class": "Mautic\\StageBundle\\Entity\\Stage",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -5925,7 +6414,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/stages/{id}{._format}_put",
-        "_api_resource_class": "Mautic\\StageBundle\\Entity\\Stage"
+        "_api_resource_class": "Mautic\\StageBundle\\Entity\\Stage",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -5965,7 +6457,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/stages/{id}{._format}_patch",
-        "_api_resource_class": "Mautic\\StageBundle\\Entity\\Stage"
+        "_api_resource_class": "Mautic\\StageBundle\\Entity\\Stage",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -6005,7 +6500,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/stages/{id}{._format}_delete",
-        "_api_resource_class": "Mautic\\StageBundle\\Entity\\Stage"
+        "_api_resource_class": "Mautic\\StageBundle\\Entity\\Stage",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -6039,7 +6537,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/permissions{._format}_get_collection",
-        "_api_resource_class": "Mautic\\UserBundle\\Entity\\Permission"
+        "_api_resource_class": "Mautic\\UserBundle\\Entity\\Permission",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -6070,7 +6571,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/permissions{._format}_post",
-        "_api_resource_class": "Mautic\\UserBundle\\Entity\\Permission"
+        "_api_resource_class": "Mautic\\UserBundle\\Entity\\Permission",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -6107,7 +6611,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/permissions/{id}{._format}_get",
-        "_api_resource_class": "Mautic\\UserBundle\\Entity\\Permission"
+        "_api_resource_class": "Mautic\\UserBundle\\Entity\\Permission",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -6138,7 +6645,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/permissions/{id}{._format}_put",
-        "_api_resource_class": "Mautic\\UserBundle\\Entity\\Permission"
+        "_api_resource_class": "Mautic\\UserBundle\\Entity\\Permission",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -6175,7 +6685,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/permissions/{id}{._format}_patch",
-        "_api_resource_class": "Mautic\\UserBundle\\Entity\\Permission"
+        "_api_resource_class": "Mautic\\UserBundle\\Entity\\Permission",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -6212,7 +6725,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/permissions/{id}{._format}_delete",
-        "_api_resource_class": "Mautic\\UserBundle\\Entity\\Permission"
+        "_api_resource_class": "Mautic\\UserBundle\\Entity\\Permission",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -6243,7 +6759,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/roles{._format}_get_collection",
-        "_api_resource_class": "Mautic\\UserBundle\\Entity\\Role"
+        "_api_resource_class": "Mautic\\UserBundle\\Entity\\Role",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -6277,7 +6796,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/roles{._format}_post",
-        "_api_resource_class": "Mautic\\UserBundle\\Entity\\Role"
+        "_api_resource_class": "Mautic\\UserBundle\\Entity\\Role",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -6317,7 +6839,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/roles/{id}{._format}_get",
-        "_api_resource_class": "Mautic\\UserBundle\\Entity\\Role"
+        "_api_resource_class": "Mautic\\UserBundle\\Entity\\Role",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -6351,7 +6876,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/roles/{id}{._format}_put",
-        "_api_resource_class": "Mautic\\UserBundle\\Entity\\Role"
+        "_api_resource_class": "Mautic\\UserBundle\\Entity\\Role",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -6391,7 +6919,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/roles/{id}{._format}_patch",
-        "_api_resource_class": "Mautic\\UserBundle\\Entity\\Role"
+        "_api_resource_class": "Mautic\\UserBundle\\Entity\\Role",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -6431,7 +6962,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/roles/{id}{._format}_delete",
-        "_api_resource_class": "Mautic\\UserBundle\\Entity\\Role"
+        "_api_resource_class": "Mautic\\UserBundle\\Entity\\Role",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -6465,7 +6999,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/users_get_collection",
-        "_api_resource_class": "Mautic\\UserBundle\\Entity\\User"
+        "_api_resource_class": "Mautic\\UserBundle\\Entity\\User",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -6494,7 +7031,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/users_post",
-        "_api_resource_class": "Mautic\\UserBundle\\Entity\\User"
+        "_api_resource_class": "Mautic\\UserBundle\\Entity\\User",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -6530,7 +7070,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/users/{id}_get",
-        "_api_resource_class": "Mautic\\UserBundle\\Entity\\User"
+        "_api_resource_class": "Mautic\\UserBundle\\Entity\\User",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -6559,7 +7102,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/users/{id}_put",
-        "_api_resource_class": "Mautic\\UserBundle\\Entity\\User"
+        "_api_resource_class": "Mautic\\UserBundle\\Entity\\User",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -6595,7 +7141,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/users/{id}_patch",
-        "_api_resource_class": "Mautic\\UserBundle\\Entity\\User"
+        "_api_resource_class": "Mautic\\UserBundle\\Entity\\User",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -6631,7 +7180,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/users/{id}_delete",
-        "_api_resource_class": "Mautic\\UserBundle\\Entity\\User"
+        "_api_resource_class": "Mautic\\UserBundle\\Entity\\User",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -6660,7 +7212,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/webhooks_get_collection",
-        "_api_resource_class": "Mautic\\WebhookBundle\\Entity\\Webhook"
+        "_api_resource_class": "Mautic\\WebhookBundle\\Entity\\Webhook",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -6692,7 +7247,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/webhooks_post",
-        "_api_resource_class": "Mautic\\WebhookBundle\\Entity\\Webhook"
+        "_api_resource_class": "Mautic\\WebhookBundle\\Entity\\Webhook",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -6730,7 +7288,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/webhooks/{id}_get",
-        "_api_resource_class": "Mautic\\WebhookBundle\\Entity\\Webhook"
+        "_api_resource_class": "Mautic\\WebhookBundle\\Entity\\Webhook",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -6762,7 +7323,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/webhooks/{id}_put",
-        "_api_resource_class": "Mautic\\WebhookBundle\\Entity\\Webhook"
+        "_api_resource_class": "Mautic\\WebhookBundle\\Entity\\Webhook",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -6800,7 +7364,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/webhooks/{id}_patch",
-        "_api_resource_class": "Mautic\\WebhookBundle\\Entity\\Webhook"
+        "_api_resource_class": "Mautic\\WebhookBundle\\Entity\\Webhook",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",
@@ -6838,7 +7405,10 @@
       ],
       "defaults": {
         "_api_operation_name": "_api_/webhooks/{id}_delete",
-        "_api_resource_class": "Mautic\\WebhookBundle\\Entity\\Webhook"
+        "_api_resource_class": "Mautic\\WebhookBundle\\Entity\\Webhook",
+        "_controller": "api_platform.symfony.main_controller",
+        "_format": null,
+        "_stateless": null
       },
       "group": "api_platform",
       "origin": "api_resource",

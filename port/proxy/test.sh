@@ -23,7 +23,8 @@ STARTED=""
 
 cleanup() {
     [[ -n "${STUB_PID}" ]] && kill "${STUB_PID}" 2>/dev/null || true
-    # Remove only the container that this run started.
+    # Remove only the container that this run started, by its ID: a name
+    # can belong to another container if this run did not create it.
     [[ -n "${STARTED}" ]] && docker rm -f "${STARTED}" >/dev/null 2>&1 || true
     rm -rf "${TMP}"
 }
@@ -100,8 +101,11 @@ check "caddy fmt: files are formatted" "" "$("${HERE}/run.sh" fmt 2>&1)"
 check "caddy validate" "Valid configuration" "$("${HERE}/run.sh" validate 2>/dev/null | tail -n 1)"
 
 echo "== start"
-STARTED="${MAUTIC_PROXY_NAME}" # free before this run (checked above)
-"${HERE}/run.sh" start >/dev/null
+# docker run -d prints the new container ID last. A failed start (for
+# example, the name was taken after the check above) gives no ID.
+cid="$("${HERE}/run.sh" start | tail -n 1)" || cid=""
+[[ "${cid}" =~ ^[0-9a-f]{64}$ ]] || { echo "proxy did not start" >&2; exit 1; }
+STARTED="${cid}"
 for _ in $(seq 1 50); do curl -s -o /dev/null "${PROXY}/" && break; sleep 0.1; done
 
 echo "== routing"

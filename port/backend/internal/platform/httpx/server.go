@@ -26,8 +26,9 @@ type Options struct {
 	Logger *slog.Logger
 }
 
-// New gives a router with the full middleware stack installed. Callers then
-// add routes, for example with mux.Route(prefix, build).
+// New gives the HTTP handler: the full middleware stack, with the routes
+// that build adds (build may be nil). It gives an http.Handler and not the
+// router, so no caller can add a middleware after the chain is built.
 //
 // The order (outermost first) copies app/middlewares/MiddlewareBuilder.php,
 // where the highest priority is innermost:
@@ -37,7 +38,7 @@ type Options struct {
 //
 // VersionCheck and the dev IpRestrict middleware do not apply to the Go
 // backend.
-func New(opt Options) *chi.Mux {
+func New(opt Options, build func(chi.Router)) http.Handler {
 	log := opt.Logger
 	if log == nil {
 		log = slog.Default()
@@ -52,10 +53,13 @@ func New(opt Options) *chi.Mux {
 		cors,
 		routingCheck,
 	)
+	if build != nil {
+		build(mux)
+	}
 	// chi runs the middlewares for unknown routes too, so 404 and 405
 	// responses also pass through the stack. A chi router with no routes
-	// skips its middlewares; With builds the chain now, so a backend with
-	// no route (all modules off) still answers through the stack.
+	// skips its middlewares; With builds the chain, so a backend with no
+	// route (all modules off) still answers through the stack.
 	mux.With()
 	return mux
 }

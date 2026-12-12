@@ -77,14 +77,12 @@ func (l *testLog) logger() *slog.Logger {
 }
 
 // newTestMux builds the stack with cfg and the given routes.
-func newTestMux(t *testing.T, cfg *config.Config, log *slog.Logger, build func(chi.Router)) *chi.Mux {
+func newTestMux(t *testing.T, cfg *config.Config, log *slog.Logger, build func(chi.Router)) http.Handler {
 	t.Helper()
 	if log == nil {
 		log = slog.New(slog.NewTextHandler(io.Discard, nil))
 	}
-	mux := New(Options{Config: func() *config.Config { return cfg }, Logger: log})
-	mux.Route("/", build)
-	return mux
+	return New(Options{Config: func() *config.Config { return cfg }, Logger: log}, func(r chi.Router) { r.Route("/", build) })
 }
 
 // do sends a request through h. remote is the RemoteAddr ("ip:port").

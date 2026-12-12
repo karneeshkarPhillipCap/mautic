@@ -15,6 +15,8 @@ import (
 	"runtime/debug"
 	"slices"
 
+	"github.com/go-chi/chi/v5"
+
 	"mauticgo/internal/platform/config"
 	"mauticgo/internal/platform/db"
 	"mauticgo/internal/platform/events"
@@ -155,11 +157,11 @@ func (a *App) check(cfg *config.Config) error {
 // Handler builds the HTTP handler: the platform middleware stack with the
 // route group of each module mounted at its prefix.
 func (a *App) Handler() http.Handler {
-	mux := httpx.New(httpx.Options{Config: a.Config.Current, Logger: a.Log})
-	for _, g := range a.Registry.Routes() {
-		mux.Route(g.Prefix, g.Build)
-	}
-	return mux
+	return httpx.New(httpx.Options{Config: a.Config.Current, Logger: a.Log}, func(r chi.Router) {
+		for _, g := range a.Registry.Routes() {
+			r.Route(g.Prefix, g.Build)
+		}
+	})
 }
 
 // Start calls Start of each module that has one, in dependency order. If

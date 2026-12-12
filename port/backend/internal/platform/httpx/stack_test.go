@@ -73,7 +73,7 @@ func TestBackendHeaderEverywhere(t *testing.T) {
 }
 
 func TestStackWithoutRoutes(t *testing.T) {
-	mux := New(Options{Config: func() *config.Config { return nil }, Logger: slog.New(slog.NewTextHandler(io.Discard, nil))})
+	mux := New(Options{Config: func() *config.Config { return nil }, Logger: slog.New(slog.NewTextHandler(io.Discard, nil))}, nil)
 	w := do(mux, "GET", "/nothing", "", nil)
 	if w.Code != http.StatusNotFound || w.Header().Get("X-Mautic-Backend") != "go" || w.Header().Get("X-Request-Id") == "" {
 		t.Errorf("no routes: %d %v", w.Code, w.Header())

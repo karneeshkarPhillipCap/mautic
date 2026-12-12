@@ -34,19 +34,23 @@ db_root() { dc exec -T db mariadb -uroot -p"${DB_ROOT_PASS}" "$@"; }
 
 # require_ref_checkout stops a script that would overwrite or delete the
 # state of another local setup (for example DDEV) in the same checkout.
-# The reference env shares config/local.php and media/files with the
-# checkout, and Symfony also loads the .env.*local override files.
-# REF_FORCE_CONFIG=1 skips the check. Needs the web container.
+# The reference env shares the local config, the .env files and media/files
+# with the checkout. Mautic itself reports the settings that it uses
+# (docker/effective-config.php), so a legacy app/config/local.php,
+# paths_local.php, a .env.<env> file or a MAUTIC_* variable cannot hide
+# another setup. REF_FORCE_CONFIG=1 skips the check. Needs the web container.
 require_ref_checkout() {
     [[ "${REF_FORCE_CONFIG:-0}" != "1" ]] || return 0
     local f cfg
     for f in "${REPO_DIR}"/.env.local "${REPO_DIR}"/.env.local.php "${REPO_DIR}"/.env.*.local; do
         [[ ! -e "${f}" ]] || die "${f#"${REPO_DIR}"/} exists and would change the reference env. Move it away or set REF_FORCE_CONFIG=1."
     done
-    [[ -f "${REPO_DIR}/config/local.php" ]] || return 0
-    cfg="$(web php -r '$parameters=[]; include "config/local.php"; foreach (["db_host", "db_name", "db_user"] as $k) { echo $parameters[$k] ?? "", "\n"; }')"
-    if [[ -n "${cfg}" && "${cfg}" != "db"$'\n'"${DB_NAME}"$'\n'"${DB_USER}" ]]; then
-        die "config/local.php is not the reference config (db_host/db_name/db_user: $(tr '\n' ' ' <<<"${cfg}")). It may belong to another setup. Set REF_FORCE_CONFIG=1 to replace it."
+    cfg="$(web php port/ref/docker/effective-config.php)" || die "cannot read the effective Mautic config"
+    if ! jq -e --arg n "${DB_NAME}" --arg u "${DB_USER}" '
+        .local_config == "/var/www/html/config/local.php"
+        and (.db_host | IN("db", "")) and (.db_name | IN($n, "")) and (.db_user | IN($u, ""))
+        and (.upload_dir | IN("/var/www/html/media/files", ""))' <<<"${cfg}" >/dev/null; then
+        die "the checkout config is not the reference config: ${cfg}. It may belong to another setup. Set REF_FORCE_CONFIG=1 to replace it."
     fi
 }
 

@@ -2,6 +2,7 @@ package extract
 
 import (
 	"fmt"
+	"maps"
 	"regexp"
 	"sort"
 	"strings"
@@ -315,15 +316,27 @@ func attributeRoutes(r *repo.Repo, res *Result) []Route {
 					rt.Derived = true
 				}
 				rt.Controller = c.FQCN + "::" + m.Name
-				rt.Requirements = toMap(r.Eval(php.FindArg(a.Args, "requirements", 2), ctx))
-				rt.Defaults = toMap(r.Eval(php.FindArg(a.Args, "defaults", -1), ctx))
-				if rt.Defaults == nil {
-					rt.Defaults = map[string]any{}
+				// The Route constructor reads the inline {name<req>?default}
+				// values first (setPath); the attribute requirements and
+				// defaults, with the method parameter defaults, override them.
+				// The parameter defaults match on the raw path, so {page?}
+				// does not get one (AttributeClassLoader lines 200-214).
+				explicitReq := toMap(r.Eval(php.FindArg(a.Args, "requirements", 2), ctx))
+				explicitDef := toMap(r.Eval(php.FindArg(a.Args, "defaults", -1), ctx))
+				if explicitDef == nil {
+					explicitDef = map[string]any{}
+				}
+				paramDefaults(r, m, ctx, &rt, explicitDef)
+				rt.Defaults = map[string]any{}
+				rt.Path = inlinePlaceholders(rt.Path, &rt)
+				maps.Copy(rt.Defaults, explicitDef)
+				if len(explicitReq) > 0 {
+					if rt.Requirements == nil {
+						rt.Requirements = map[string]any{}
+					}
+					maps.Copy(rt.Requirements, explicitReq)
 				}
 				rt.Defaults["_controller"] = rt.Controller
-				// Inline requirements and defaults: {name<req>?default}
-				rt.Path = inlinePlaceholders(rt.Path, &rt)
-				paramDefaults(r, m, ctx, &rt)
 				if mv, ok := r.ArgVal(a.Args, "methods", -1, ctx); ok {
 					rt.Methods = repo.Strings(mv)
 				}
@@ -349,7 +362,7 @@ func attributeRoutes(r *repo.Repo, res *Result) []Route {
 // Loader/AttributeClassLoader.php lines 200-214): a method parameter with a
 // scalar or null default value gives the route default of the placeholder
 // with the same name ({name} or {name:mapping}), unless one is set.
-func paramDefaults(r *repo.Repo, m php.Method, ctx repo.Ctx, rt *Route) {
+func paramDefaults(r *repo.Repo, m php.Method, ctx repo.Ctx, rt *Route, defaults map[string]any) {
 	paths := []string{rt.Path}
 	if pa, ok := rt.Extra["paths"].(*repo.Array); ok {
 		paths = nil
@@ -361,7 +374,7 @@ func paramDefaults(r *repo.Repo, m php.Method, ctx repo.Ctx, rt *Route) {
 		if prm.Default == nil || prm.Variadic {
 			continue
 		}
-		if v, set := rt.Defaults[prm.Name]; set && v != nil { // isset()
+		if v, set := defaults[prm.Name]; set && v != nil { // isset()
 			continue
 		}
 		re := regexp.MustCompile(`\{(?:([^}:<]+):` + regexp.QuoteMeta(prm.Name) + `(?:\.[^}<]+)?|(` + regexp.QuoteMeta(prm.Name) + `))(?:<.*?>)?\}`)
@@ -373,7 +386,7 @@ func paramDefaults(r *repo.Repo, m php.Method, ctx repo.Ctx, rt *Route) {
 			key := sm[1] + sm[2]
 			switch v := r.Eval(prm.Default, ctx).(type) {
 			case nil, bool, int64, float64, string:
-				rt.Defaults[key] = v
+				defaults[key] = v
 			default:
 				// A BackedEnum case would give its value; the extractor
 				// cannot evaluate it.
@@ -550,7 +563,23 @@ func apiPlatformRoutes(r *repo.Repo, res *Result) []Route {
 					rt.Name += "_collection"
 				}
 				rt.Requirements = nil
-				rt.Defaults = map[string]any{"_api_resource_class": c.FQCN, "_api_operation_name": rt.Name}
+				// ApiLoader: _stateless is Operation::getStateless() (null
+				// unless set), and "_format" => null makes the suffix optional.
+				var stateless any
+				if sv, ok := r.ArgVal(n.Args, "stateless", -1, ctx); ok {
+					stateless = sv
+				}
+				rt.Defaults = map[string]any{"_controller": rt.Controller, "_stateless": stateless, "_api_resource_class": c.FQCN, "_api_operation_name": rt.Name}
+				if dv, ok := r.ArgVal(n.Args, "defaults", -1, ctx); ok {
+					for k, v := range toMap(dv) {
+						if _, set := rt.Defaults[k]; !set {
+							rt.Defaults[k] = v
+						}
+					}
+				}
+				if _, set := rt.Defaults["_format"]; !set {
+					rt.Defaults["_format"] = nil
+				}
 				extra := map[string]any{}
 				if sv, ok := r.ArgVal(n.Args, "security", -1, ctx); ok {
 					extra["security"] = sv

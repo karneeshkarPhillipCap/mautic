@@ -375,6 +375,11 @@ G=x # comment
 	if got, _ := load(t, root).Env("FOO"); got != "from-staged" {
 		t.Errorf("FOO = %q, want from-staged", got)
 	}
+	// A ${X:=v} assignment in APP_ENV only picks the file; Symfony drops it.
+	root = fakeRoot(t, map[string]string{".env": "APP_ENV=${PICKED:=prod}\n", ".env.prod": "APP_ENV=prod\n"})
+	if got, ok := load(t, root).Env("PICKED"); ok {
+		t.Errorf("PICKED = %q, want unset", got)
+	}
 	// A .env value sets MAUTIC_*, and so overrides local.php.
 	root = fakeRoot(t, map[string]string{".env": "MAUTIC_DB_HOST=dotenv\n", "config/local.php": `<?php $parameters = ['db_host' => 'local'];`})
 	if got := load(t, root).String("db_host"); got != "dotenv" {

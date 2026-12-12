@@ -101,6 +101,7 @@ These rows fill serialized array columns (filters, properties, canvas settings),
 | `docker/php.ini` | PHP settings (memory, timezone UTC, opcache) |
 | `docker/apache.conf` | document root options, `Authorization` header for basic auth |
 | `docker/set-config.php` | merges settings into `config/local.php` |
+| `docker/effective-config.php` | prints the local config, DB and upload settings that Mautic uses (for the checkout guard) |
 | `lib.sh` | shared settings and helpers for the scripts |
 | `snapshots/` | DB dumps, ignored by git through `.gitignore` here |
 
@@ -119,7 +120,9 @@ See `.gitignore` in this directory for paths that the repo `.gitignore` does not
 - `up.sh` downloads the Dart Sass binary itself, with retries and a pinned SHA-256, into `var/dart-sass/`. The bundle's own download has no retry and failed on a GitHub idle timeout.
 - The first `GET /s/dashboard` after install answers 302 to itself while Mautic creates the default widgets. The next request answers 200.
 - The env shares `config/local.php`, `media/files` and the `.env*` files with the checkout.
-  `up.sh` and `restore.sh` stop when `config/local.php` is not the reference config (db `db`/`mautic`/`mautic`) or when a `.env.local`, `.env.local.php` or `.env.*.local` file exists, for example from DDEV.
+  `up.sh` and `restore.sh` stop when a `.env.local`, `.env.local.php` or `.env.*.local` file exists, for example from DDEV.
+  They also stop when the settings that Mautic uses are not the reference ones: local config `config/local.php`, db `db`/`mautic`/`mautic`, uploads in `media/files`.
+  `docker/effective-config.php` reads these settings the way Mautic does, so a legacy `app/config/local.php`, a `paths_local.php`, a `.env.<env>` file or a `MAUTIC_*` variable cannot hide another setup.
   `REF_FORCE_CONFIG=1` skips this check.
 - Snapshots are deterministic. A dump taken right after `./restore.sh seed-v1` is byte-identical to `seed-v1.sql.gz`.
 

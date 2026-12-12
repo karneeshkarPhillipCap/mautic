@@ -164,12 +164,21 @@ func (d *dotenv) load(file string) error {
 // envKey is the APP_ENV value that Dotenv::loadEnv uses to pick the
 // .env.<env> files: resolveEnvKey expands it when it has "$", NUL or "\\".
 // The stored APP_ENV is expanded later, with the other variables.
+// resolveEnvKey works on a cleared value list, so a ${X:=default}
+// assignment is visible only inside this expansion: it runs on a copy.
 func (d *dotenv) envKey(v Value) (string, error) {
 	s, _ := ToPHPString(v)
 	if !strings.ContainsAny(s, "$\x00\\") {
 		return s, nil
 	}
-	out, err := d.expand("APP_ENV", s)
+	tmp := &dotenv{env: map[string]Value{}, external: d.external, isLoaded: map[string]bool{}}
+	for k, x := range d.env {
+		tmp.env[k] = x
+	}
+	for k, x := range d.isLoaded {
+		tmp.isLoaded[k] = x
+	}
+	out, err := tmp.expand("APP_ENV", s)
 	if err != nil {
 		return "", err
 	}

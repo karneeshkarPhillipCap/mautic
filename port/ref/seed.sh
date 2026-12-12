@@ -313,6 +313,10 @@ submit_form() {
 submit_form ref.contact01@example.test Anna pro
 submit_form ref.contact02@example.test Ben enterprise
 submit_form ref.form.lead@example.test Zoe free
+# A rejected submit (validation error) still answers 200, with "success":0 in the page.
+# The DB shows whether all three were stored.
+form_rows="$(db_root -N "${DB_NAME}" -e "SELECT COUNT(*) FROM form_submissions WHERE form_id = ${form_id}")"
+[[ "${form_rows}" == "3" ]] || die "form ${form_id}: ${form_rows} submissions stored, want 3"
 curl -fsS -o /dev/null -A 'Mozilla/5.0 (X11; Linux x86_64) RefSeed/1.0' "${SITE_URL}/ref-landing"
 curl -fsS -o /dev/null -A 'Mozilla/5.0 (X11; Linux x86_64) RefSeed/1.0' "${asset_url}"
 
@@ -359,8 +363,11 @@ UNION ALL SELECT 'campaign_lead_event_log', COUNT(*) FROM campaign_lead_event_lo
 UNION ALL SELECT 'lead_notes', COUNT(*) FROM lead_notes;
 "
 results_table="$(db_root -N "${DB_NAME}" -e "SHOW TABLES LIKE 'form_results_${form_id}_%'")"
-echo "per-form results table: ${results_table:-MISSING}"
-[[ -n "${results_table}" ]] && db_root -t "${DB_NAME}" -e "SELECT * FROM \`${results_table}\`"
+[[ -n "${results_table}" ]] || die "form ${form_id}: per-form results table is missing"
+echo "per-form results table: ${results_table}"
+db_root -t "${DB_NAME}" -e "SELECT * FROM \`${results_table}\`"
+result_rows="$(db_root -N "${DB_NAME}" -e "SELECT COUNT(*) FROM \`${results_table}\`")"
+[[ "${result_rows}" == "3" ]] || die "${results_table}: ${result_rows} rows, want 3"
 db_root -t "${DB_NAME}" -e "SELECT id, email, ref_plan, ref_score, points FROM leads WHERE email LIKE 'ref.%' ORDER BY id LIMIT 5"
 
 echo "Seed done."
