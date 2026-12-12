@@ -123,11 +123,13 @@ See `.gitignore` in this directory for paths that the repo `.gitignore` does not
 - Uploads go to `state/files/`, which `docker-compose.yml` mounts over `media/files`.
   `restore.sh` clears and fills only `state/files/` and the DB volume, so it never deletes the uploads of the checkout.
   `make run-ref` in `port/backend` points the Go backend at the same dir.
-  When `state/files/` does not exist yet, `lib.sh` copies the uploads of `media/files` into it once, because older versions of this env wrote them there.
+  On the first run, `lib.sh` copies the uploads of `media/files` into `state/files/`, because older versions of this env wrote them there.
+  It copies into a temp dir first, does not replace a file that is already in `state/files/`, and writes `state/.files-copied` last, so an interrupted copy runs again.
 - The env shares `config/local.php` and the `.env*` files with the checkout.
   `up.sh` stops before it writes `config/local.php` when a `.env.local`, `.env.local.php` or `.env.*.local` file exists, for example from DDEV.
   `up.sh` and `restore.sh` (which clears the Mautic cache) also stop when `docker/check-config.php` finds a config of another setup: a `paths_local.php`, a legacy `app/config/local.php`, a `parameters_local.php`, a symlinked `config/` or `config/local.php`, or a setting in `REF_IDENTITY` (`lib.sh`: DB host, port, name, user and table prefix, and the upload, cache, log and tmp paths) with another value.
   The check resolves values the way Mautic does: the local config, `MAUTIC_CONFIG_PARAMETERS`, `getenv(NAME)` values and `MAUTIC_*` variables.
+  For the cache, log and tmp paths and the table prefix, it also checks the local config value as it is, because the kernel reads those before the env steps, and it checks `MAUTIC_TABLE_PREFIX`.
   The check reads the config without a kernel boot, so a broken cache or a wrong DB password does not stop it.
   `docker/set-config.php` also refuses to write through a symlink.
   `REF_FORCE_CONFIG=1` skips this check.

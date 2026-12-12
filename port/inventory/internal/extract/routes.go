@@ -568,8 +568,8 @@ func apiPlatformRoutes(r *repo.Repo, res *Result) []Route {
 					}
 					return nil, false
 				}
-				if v, ok := r.ArgVal(n.Args, "routeName", argPos(apiOperationPos, "routeName"), ctx); ok && v != nil {
-					// ApiLoader skips an operation with a routeName.
+				if v, ok := r.ArgVal(n.Args, "routeName", argPos(apiOperationPos, "routeName"), ctx); ok && truthy(v) {
+					// ApiLoader skips an operation with a routeName ("if ($operation->getRouteName())").
 					continue
 				}
 				opName := shortName(n.Class)
@@ -581,7 +581,8 @@ func apiPlatformRoutes(r *repo.Repo, res *Result) []Route {
 				rt := Route{Group: "api_platform", Origin: "api_resource", Bundle: bundleOf(r, c.File.Path), Source: Source{c.File.Path, n.Line()}}
 				rt.Methods = []string{op.method}
 				uri := ""
-				if uv, ok := r.ArgVal(n.Args, "uriTemplate", argPos(apiOperationPos, "uriTemplate"), ctx); ok {
+				if uv, ok := r.ArgVal(n.Args, "uriTemplate", argPos(apiOperationPos, "uriTemplate"), ctx); ok && uv != nil {
+					// A null uriTemplate is the same as none: API Platform derives the path.
 					uri = repo.StrOr(uv)
 				} else {
 					seg := pathSegment(short, "_")

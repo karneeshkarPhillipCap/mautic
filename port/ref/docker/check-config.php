@@ -47,7 +47,18 @@ if (!$errors) {
         fwrite(STDERR, 'cannot read the local config: '.$e->getMessage()."\n");
         exit(1);
     }
+    // AppKernel reads these keys from the local config as they are, before the env and
+    // "getenv(NAME)" steps: cache_path and log_path for the kernel dirs, tmp_path for the Twig
+    // cache dir, db_table_prefix for the table prefix. The container reads the same keys from
+    // the MAUTIC_* variables. Check both views.
+    $rawKeys = ['cache_path', 'log_path', 'tmp_path', 'db_table_prefix'];
+    $norm    = static fn ($v): string => str_replace(['%mautic.application_dir%', '%kernel.project_dir%'], $root, (string) $v);
     foreach ($want as $key => $value) {
+        $value = (string) $value;
+        $raw   = $bag->get($key);
+        if (in_array($key, $rawKeys, true) && null !== $raw && $norm($raw) !== $value) {
+            $errors[] = sprintf('%s in the local config is "%s", want "%s"', $key, $norm($raw), $value);
+        }
         // ParameterLoader::loadIntoEnvironment does not replace a MAUTIC_<KEY> that is already
         // in the environment, so that value wins over the local config.
         $name = 'MAUTIC_'.strtoupper($key);
@@ -55,7 +66,7 @@ if (!$errors) {
         if (false !== $env) {
             $have = $env;
         } else {
-            $have = $bag->get($key);
+            $have = $raw;
             if (null === $have) {
                 continue; // Not set yet: up.sh sets it, or Mautic uses the default.
             }
@@ -64,10 +75,14 @@ if (!$errors) {
                 $have = (string) getenv($m[1]);
             }
         }
-        $have = str_replace(['%mautic.application_dir%', '%kernel.project_dir%'], $root, (string) $have);
-        if ($have !== (string) $value) {
-            $errors[] = sprintf('%s is "%s", want "%s"', $key, $have, $value);
+        if ($norm($have) !== $value) {
+            $errors[] = sprintf('%s is "%s", want "%s"', $key, $norm($have), $value);
         }
+    }
+    // AppKernel::boot: a non-empty MAUTIC_TABLE_PREFIX wins over db_table_prefix.
+    $prefix = (string) ($_SERVER['MAUTIC_TABLE_PREFIX'] ?? '');
+    if (isset($want['db_table_prefix']) && '' !== $prefix && $prefix !== (string) $want['db_table_prefix']) {
+        $errors[] = sprintf('MAUTIC_TABLE_PREFIX is "%s", want "%s"', $prefix, $want['db_table_prefix']);
     }
 }
 

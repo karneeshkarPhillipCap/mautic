@@ -10,15 +10,29 @@ SNAPSHOT_DIR="${REF_DIR}/snapshots"
 # the media/files of the checkout. Create it before compose does (compose
 # would create it as root), with the deny-all .htaccess of media/files.
 FILES_DIR="${REF_DIR}/state/files"
-if [[ ! -d "${FILES_DIR}" ]]; then
-    mkdir -p "${FILES_DIR}"
-    # Before this dir existed, the env wrote its uploads to media/files of the
-    # checkout, and the reference DB can point to them. Copy them (never move),
-    # so those assets keep working.
+mkdir -p "${FILES_DIR}"
+# Before this dir existed, the env wrote its uploads to media/files of the
+# checkout, and the reference DB can point to them. Copy them (never move) one
+# time, so those assets keep working. Copy into a temp dir first, then hard-link
+# each file that is not there yet (a link is atomic, and a file the env wrote
+# wins). The marker is written last, so an interrupted copy runs again.
+FILES_MARK="${REF_DIR}/state/.files-copied"
+if [[ ! -f "${FILES_MARK}" ]]; then
     if find "${REPO_DIR}/media/files" -mindepth 1 ! -name .htaccess -print -quit | grep -q .; then
-        cp -a "${REPO_DIR}/media/files/." "${FILES_DIR}/"
+        rm -rf "${FILES_DIR}.partial"
+        mkdir "${FILES_DIR}.partial"
+        cp -a "${REPO_DIR}/media/files/." "${FILES_DIR}.partial/"
+        (cd "${FILES_DIR}.partial" && find . -mindepth 1 | while IFS= read -r f; do
+            if [[ -d "${f}" ]]; then
+                mkdir -p "${FILES_DIR}/${f}"
+            elif [[ ! -e "${FILES_DIR}/${f}" ]]; then
+                ln "${f}" "${FILES_DIR}/${f}"
+            fi
+        done)
+        rm -rf "${FILES_DIR}.partial"
         printf 'Copied media/files of the checkout to %s (one time).\n' "${FILES_DIR}" >&2
     fi
+    touch "${FILES_MARK}"
 fi
 [[ -f "${FILES_DIR}/.htaccess" ]] || cp "${REPO_DIR}/media/files/.htaccess" "${FILES_DIR}/.htaccess"
 
