@@ -462,7 +462,7 @@ function random_bytes_seeded(int $n): string
 function serializerDecodeInputs(): array
 {
     return [
-        'b:0;', 'b:1;', 'N;', 'i:1;x', 'a:0:{}trailing', 'C:3:"Foo":0:{}', 'a:1:{i:0;C:3:"Foo":0:{}}',
+        'b:0;', 'b:0;extra', 'b:1;', 'b:1;extra', 'N;', 'i:1;x', 'a:0:{}trailing', 'C:3:"Foo":0:{}', 'a:1:{i:0;C:3:"Foo":0:{}}',
         'O:3:"Foo":0:{}', 'O:+3:"Foo":0:{}', 'a:1:{i:0;O:3:"Foo":0:{}}', 'x;O:1:"', 's:8:"x;O:1:"A";',
         's:9:"x}O:12:"y";', 's:6:"O:1:"A";', ' O:1:"A":0:{}', 'a:1:{i:0;s:3:"abc";}', '', 'b:0', 'garbage',
         'i:99999999999999999999;', 'a:1:{s:1:"k";d:1.5;}',

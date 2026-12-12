@@ -125,7 +125,11 @@ contacts_json="$(jq -nc \
             ipAddress: ("198.51.100.\($i)")
         }
     ]')"
-api POST /contacts/batch/new "${contacts_json}" | jq -r '"created \(.contacts | length) contacts; status codes: \(.statusCodes | group_by(.) | map("\(.[0])x\(length)") | join(","))"'
+batch="$(api POST /contacts/batch/new "${contacts_json}")"
+jq -r '"created \(.contacts | length) contacts; status codes: \(.statusCodes | group_by(.) | map("\(.[0])x\(length)") | join(","))"' <<<"${batch}"
+# The batch call answers 200 or 201 although single contacts can fail. Each must be 201.
+jq -e '(.statusCodes | length) == 50 and all(.statusCodes[]; . == 201)' <<<"${batch}" >/dev/null \
+    || die "batch contact create failed: $(jq -c '{statusCodes, errors}' <<<"${batch}")"
 contact_ids="$(api GET '/contacts?search=ref.contact&limit=100&orderBy=id&orderByDir=asc&minimal=true' | jq -c '[.contacts[] | .id] | sort')"
 echo "contact ids: $(jq -r 'length' <<<"${contact_ids}") found"
 first_contact="$(jq -r '.[0]' <<<"${contact_ids}")"

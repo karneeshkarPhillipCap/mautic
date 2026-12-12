@@ -19,10 +19,12 @@ export MAUTIC_PROXY_CONF_DIR="${TMP}/conf"
 mkdir "${MAUTIC_PROXY_CONF_DIR}"
 cp "${HERE}/Caddyfile" "${HERE}/routes.caddy" "${MAUTIC_PROXY_CONF_DIR}/"
 STUB_PID=""
+STARTED=""
 
 cleanup() {
     [[ -n "${STUB_PID}" ]] && kill "${STUB_PID}" 2>/dev/null || true
-    docker rm -f "${MAUTIC_PROXY_NAME}" >/dev/null 2>&1 || true
+    # Remove only the container that this run started.
+    [[ -n "${STARTED}" ]] && docker rm -f "${STARTED}" >/dev/null 2>&1 || true
     rm -rf "${TMP}"
 }
 trap cleanup EXIT
@@ -43,6 +45,10 @@ port_free() { ! (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null; }
 for p in "${MAUTIC_PROXY_PORT}" "${MAUTIC_PROXY_ADMIN##*:}" "${GO_PORT}"; do
     port_free "${p}" || { echo "port ${p} is in use" >&2; exit 1; }
 done
+if docker container inspect "${MAUTIC_PROXY_NAME}" >/dev/null 2>&1; then
+    echo "a container named ${MAUTIC_PROXY_NAME} exists; remove it or set TEST_PROXY_NAME" >&2
+    exit 1
+fi
 curl -fsS -o /dev/null "http://${MAUTIC_PHP_UPSTREAM}/robots.txt" || { echo "PHP is not up at ${MAUTIC_PHP_UPSTREAM}, run port/ref/up.sh" >&2; exit 1; }
 
 # Go stub: sets its own X-Mautic-Backend: go, answers "go-stub",
@@ -91,9 +97,10 @@ echo_hdr() { curl -s "${@:2}" "${PROXY}/_go/echo" | python3 -I -c "import json,s
 
 echo "== format and validate"
 check "caddy fmt: files are formatted" "" "$("${HERE}/run.sh" fmt 2>&1)"
-check "caddy validate" "Valid configuration" "$("${HERE}/run.sh" validate 2>&1 | tail -n 1)"
+check "caddy validate" "Valid configuration" "$("${HERE}/run.sh" validate 2>/dev/null | tail -n 1)"
 
 echo "== start"
+STARTED="${MAUTIC_PROXY_NAME}" # free before this run (checked above)
 "${HERE}/run.sh" start >/dev/null
 for _ in $(seq 1 50); do curl -s -o /dev/null "${PROXY}/" && break; sleep 0.1; done
 
@@ -142,7 +149,7 @@ check "GET /_go/health X-Mautic-Backend after restore" "go" "$(backend_hdr "${PR
 
 echo "== empty routes.caddy"
 : >"${routes}"
-check "empty routes.caddy validates" "Valid configuration" "$("${HERE}/run.sh" validate 2>&1 | tail -n 1)"
+check "empty routes.caddy validates" "Valid configuration" "$("${HERE}/run.sh" validate 2>/dev/null | tail -n 1)"
 reload >/dev/null
 check "empty: GET /_go/health X-Mautic-Backend" "php" "$(backend_hdr "${PROXY}/_go/health")"
 check "empty: GET / X-Mautic-Backend" "php" "$(backend_hdr "${PROXY}/")"

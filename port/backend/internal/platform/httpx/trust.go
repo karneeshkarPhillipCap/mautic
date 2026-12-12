@@ -490,11 +490,20 @@ func endsWithDotNumber(h string) bool {
 	return i < len(h) && i > 0 && h[i-1] == '.'
 }
 
-// checkRouting copies the Symfony calls that RouterListener makes on every
-// routed request through RequestContext::fromRequest
-// (vendor/symfony/routing/RequestContext.php lines 78-90): getHost(),
-// isSecure() and getPort(). It gives the error that the first of them throws.
+// checkRouting copies the Symfony calls made on every main request, in
+// order. ValidateRequestListener (priority 256,
+// vendor/symfony/http-kernel/EventListener/ValidateRequestListener.php)
+// calls getClientIps() and getHost(). RouterListener then calls getHost(),
+// isSecure() and getPort() through RequestContext::fromRequest
+// (vendor/symfony/routing/RequestContext.php lines 78-90). It gives the
+// error that the first of them throws.
 func (t *trust) checkRouting(r *http.Request) error {
+	if t.fromTrustedProxy() {
+		ip := t.remoteAddr
+		if _, conflict := t.trustedValues(r, hdrFor, &ip); conflict {
+			return errConflicting
+		}
+	}
 	if _, err := t.host(r); err != nil {
 		return err
 	}

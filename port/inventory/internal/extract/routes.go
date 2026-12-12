@@ -81,7 +81,9 @@ func Routes(r *repo.Repo) *Result {
 						if len(supported) > 0 && !supported[st.suffix] {
 							continue
 						}
-						det := cloneArr(d)
+						// CoreSubscriber builds the route from the standard keys
+						// only: the entry's own defaults and other keys are dropped.
+						det := &repo.Array{}
 						det.Set("path", repo.StrOr(pathBase)+st.path)
 						det.Set("controller", repo.StrOr(ctrl)+"::"+st.action+"Action")
 						det.Set("method", st.method)
@@ -176,14 +178,6 @@ func truthy(v repo.Value) bool {
 		return false
 	}
 	return true
-}
-
-func cloneArr(a *repo.Array) *repo.Array {
-	out := &repo.Array{}
-	for i, k := range a.Keys {
-		out.Set(k, a.Vals[i])
-	}
-	return out
 }
 
 func toMap(v repo.Value) map[string]any {
@@ -329,6 +323,7 @@ func attributeRoutes(r *repo.Repo, res *Result) []Route {
 				rt.Defaults["_controller"] = rt.Controller
 				// Inline requirements and defaults: {name<req>?default}
 				rt.Path = inlinePlaceholders(rt.Path, &rt)
+				paramDefaults(r, m, ctx, &rt)
 				if mv, ok := r.ArgVal(a.Args, "methods", -1, ctx); ok {
 					rt.Methods = repo.Strings(mv)
 				}
@@ -348,6 +343,47 @@ func attributeRoutes(r *repo.Repo, res *Result) []Route {
 		}
 	}
 	return out
+}
+
+// paramDefaults copies AttributeClassLoader::addRoute (vendor/symfony/routing/
+// Loader/AttributeClassLoader.php lines 200-214): a method parameter with a
+// scalar or null default value gives the route default of the placeholder
+// with the same name ({name} or {name:mapping}), unless one is set.
+func paramDefaults(r *repo.Repo, m php.Method, ctx repo.Ctx, rt *Route) {
+	paths := []string{rt.Path}
+	if pa, ok := rt.Extra["paths"].(*repo.Array); ok {
+		paths = nil
+		for _, v := range pa.Vals {
+			paths = append(paths, repo.StrOr(v))
+		}
+	}
+	for _, prm := range m.Params {
+		if prm.Default == nil || prm.Variadic {
+			continue
+		}
+		if v, set := rt.Defaults[prm.Name]; set && v != nil { // isset()
+			continue
+		}
+		re := regexp.MustCompile(`\{(?:([^}:<]+):` + regexp.QuoteMeta(prm.Name) + `(?:\.[^}<]+)?|(` + regexp.QuoteMeta(prm.Name) + `))(?:<.*?>)?\}`)
+		for _, path := range paths {
+			sm := re.FindStringSubmatch(path)
+			if sm == nil {
+				continue
+			}
+			key := sm[1] + sm[2]
+			switch v := r.Eval(prm.Default, ctx).(type) {
+			case nil, bool, int64, float64, string:
+				rt.Defaults[key] = v
+			default:
+				// A BackedEnum case would give its value; the extractor
+				// cannot evaluate it.
+				if _, isExpr := v.(repo.Expr); isExpr {
+					rt.Note = strings.TrimPrefix(rt.Note+"; default of "+prm.Name+" is not evaluated", "; ")
+				}
+			}
+			break
+		}
+	}
 }
 
 var inlineRe = regexp.MustCompile(`\{(!?\w+)(<[^>]*>)?(\?[^}]*)?\}`)
@@ -508,7 +544,7 @@ func apiPlatformRoutes(r *repo.Repo, res *Result) []Route {
 					uri += "{._format}"
 				}
 				rt.Path = "/api/v2" + strings.ReplaceAll(uri, "{._format}", ".{_format}")
-				rt.Controller = "api_platform.action." + strings.ToLower(opName) + " (" + c.FQCN + ")"
+				rt.Controller = "api_platform.symfony.main_controller"
 				rt.Name = "_api_" + uri + "_" + strings.ToLower(op.method)
 				if op.collection && op.method == "GET" {
 					rt.Name += "_collection"

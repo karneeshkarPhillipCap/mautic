@@ -2,7 +2,9 @@ package httpx
 
 import (
 	"net/http"
+	"strings"
 	"testing"
+	"time"
 )
 
 func TestCORS(t *testing.T) {
@@ -159,7 +161,8 @@ func TestTrust(t *testing.T) {
 		{name: "proto ssl", cfg: `'trusted_proxies' => ['10.0.0.1']`, remote: "10.0.0.1:1", hdr: map[string]string{"X-Forwarded-Proto": "SSL"}, ip: "10.0.0.1", host: "example.com", secure: true},
 		{name: "Forwarded header", cfg: `'trusted_proxies' => ['10.0.0.1']`, remote: "10.0.0.1:1", hdr: map[string]string{"Forwarded": `for="[2001:db8::1]:80";proto=https;host=fw.test`}, ip: "2001:db8::1", host: "fw.test", secure: true},
 		{name: "Forwarded and XFF agree", cfg: `'trusted_proxies' => ['10.0.0.1']`, remote: "10.0.0.1:1", hdr: map[string]string{"Forwarded": "for=4.4.4.4", "X-Forwarded-For": "4.4.4.4"}, ip: "4.4.4.4", host: "example.com"},
-		{name: "Forwarded and XFF conflict on IP", cfg: `'trusted_proxies' => ['10.0.0.1']`, remote: "10.0.0.1:1", hdr: map[string]string{"Forwarded": "for=4.4.4.4", "X-Forwarded-For": "5.5.5.5"}, ip: "0.0.0.0", host: "example.com"},
+		{name: "Forwarded and XFF conflict on IP is 400 on api", cfg: `'trusted_proxies' => ['10.0.0.1']`, remote: "10.0.0.1:1", path: "/api/x", hdr: map[string]string{"Forwarded": "for=4.4.4.4", "X-Forwarded-For": "5.5.5.5"}, status: 400},
+		{name: "Forwarded and XFF conflict on IP from untrusted remote is ignored", cfg: `'trusted_proxies' => ['10.0.0.1']`, remote: "8.8.8.8:1", hdr: map[string]string{"Forwarded": "for=4.4.4.4", "X-Forwarded-For": "5.5.5.5"}, ip: "8.8.8.8", host: "example.com"},
 		{name: "Forwarded and XFH conflict is 400 on api", cfg: `'trusted_proxies' => ['10.0.0.1']`, remote: "10.0.0.1:1", path: "/api/x", hdr: map[string]string{"Forwarded": "host=a.test", "X-Forwarded-Host": "b.test"}, status: 400},
 		{name: "trusted host matches", cfg: `'trusted_hosts' => ['^app\.test$']`, hdr: map[string]string{"Host": "APP.test:8080"}, ip: "192.0.2.1", host: "app.test"},
 		{name: "trusted host regexp", cfg: `'trusted_hosts' => ['.*\.example\.org']`, hdr: map[string]string{"Host": "a.EXAMPLE.org"}, ip: "192.0.2.1", host: "a.example.org"},
@@ -247,5 +250,70 @@ func TestHostValidAndLiteral(t *testing.T) {
 		if _, ok := hostLiteral(p); ok {
 			t.Errorf("hostLiteral(%q) must not be a literal", p)
 		}
+	}
+}
+
+// TestFnmatch checks fnmatch against PHP 8.4 fnmatch() results, taken in the
+// reference container.
+func TestFnmatch(t *testing.T) {
+	for _, tc := range []struct {
+		p, s string
+		want bool
+	}{
+		{"*", "", true},
+		{"*", "abc", true},
+		{"a*", "abc", true},
+		{"*c", "abc", true},
+		{"a*c", "ac", true},
+		{"a*c", "abcbc", true},
+		{"a*b*c", "axbxbxc", true},
+		{"a*b*c", "axbxbx", false},
+		{"?", "", false},
+		{"?", "a", true},
+		{"??", "a", false},
+		{"a?c", "abc", true},
+		{"[abc]", "b", true},
+		{"[!abc]", "b", false},
+		{"[^abc]", "d", true},
+		{"[a-c]x", "bx", true},
+		{"[a-c]x", "dx", false},
+		{"[", "[", true},
+		{"[a", "[a", true},
+		{"a[", "a[", true},
+		{"\\*", "*", true},
+		{"\\*", "a", false},
+		{"a\\", "a\\", false},
+		{"[]]", "]", true},
+		{"[!]]", "a", true},
+		{"[a-]", "-", true},
+		{"http://*.example.com", "http://a.b.example.com", true},
+		{"http://*.example.com", "http://example.com", false},
+		{"*[x]*", "aaxaa", true},
+		{"*?", "", false},
+		{"*?", "a", true},
+		{"*a*a*a*a*a*a*a*a*b", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", false},
+		{"*.é*", "x.é", true},
+		{"?", "é", true},
+		{"[é]", "é", true},
+		{"**a", "ba", true},
+		{"*\\?", "x?", true},
+		{"*\\?", "xy", false},
+	} {
+		if got := fnmatch(tc.p, tc.s); got != tc.want {
+			t.Errorf("fnmatch(%q, %q) = %v, want %v", tc.p, tc.s, got, tc.want)
+		}
+	}
+}
+
+// TestFnmatchLinear makes sure a crafted pattern cannot take exponential time.
+func TestFnmatchLinear(t *testing.T) {
+	p := strings.Repeat("*a", 30) + "b"
+	s := strings.Repeat("a", 4000)
+	start := time.Now()
+	if fnmatch(p, s) {
+		t.Fatal("must not match")
+	}
+	if d := time.Since(start); d > time.Second {
+		t.Fatalf("took %v", d)
 	}
 }

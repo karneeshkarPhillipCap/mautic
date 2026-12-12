@@ -5,6 +5,7 @@ import (
 	"context"
 	"errors"
 	"io"
+	"log/slog"
 	"net"
 	"net/http"
 	"strings"
@@ -12,6 +13,8 @@ import (
 	"time"
 
 	"github.com/go-chi/chi/v5"
+
+	"mauticgo/internal/platform/config"
 )
 
 func routes(r chi.Router) {
@@ -66,6 +69,14 @@ func TestBackendHeaderEverywhere(t *testing.T) {
 	}
 	if rec := do(mux, "POST", "/ok", "", map[string]string{"X-Http-Method-Override": "GET"}); rec.Code != 405 {
 		t.Errorf("POST override GET is ignored: %d, want 405", rec.Code)
+	}
+}
+
+func TestStackWithoutRoutes(t *testing.T) {
+	mux := New(Options{Config: func() *config.Config { return nil }, Logger: slog.New(slog.NewTextHandler(io.Discard, nil))})
+	w := do(mux, "GET", "/nothing", "", nil)
+	if w.Code != http.StatusNotFound || w.Header().Get("X-Mautic-Backend") != "go" || w.Header().Get("X-Request-Id") == "" {
+		t.Errorf("no routes: %d %v", w.Code, w.Header())
 	}
 }
 

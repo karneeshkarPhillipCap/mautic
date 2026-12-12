@@ -200,6 +200,22 @@ func (c *Config) Lookup(key string) (v Value, ok bool, err error) {
 	return cloneValue(v), ok, nil
 }
 
+// DoctrineTablePrefix is the prefix that DoctrineEventsSubscriber puts on
+// every Mautic table (app/bundles/CoreBundle/EventListener/
+// DoctrineEventsSubscriber.php lines 25-39): the mautic.db_table_prefix
+// parameter (env MAUTIC_DB_TABLE_PREFIX) when it is not empty, else the
+// MAUTIC_TABLE_PREFIX constant. Lookup("db_table_prefix") gives only the
+// constant, as CoreParametersHelper::get does.
+func (c *Config) DoctrineTablePrefix() (string, error) {
+	if err := c.errs["db_table_prefix"]; err != nil {
+		return "", err
+	}
+	if v := c.values["db_table_prefix"]; Truthy(v) {
+		return ToPHPString(v)
+	}
+	return c.TablePrefix, nil
+}
+
 // Get is Lookup without the error: a missing or broken key gives nil.
 func (c *Config) Get(key string) Value {
 	v, _, err := c.Lookup(key)

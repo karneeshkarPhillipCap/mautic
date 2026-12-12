@@ -66,13 +66,18 @@ func dotenvEnv(projectRoot string, osEnv map[string]string) (map[string]Value, e
 		appEnv = "prod"
 		d.set("APP_ENV", "prod")
 	}
-	name, _ := ToPHPString(appEnv)
+	name, err := d.envKey(appEnv)
+	if err != nil {
+		return nil, err
+	}
 	if name != "test" && isFile(base+".local") {
 		if err := d.load(base + ".local"); err != nil {
 			return nil, err
 		}
 		if v, ok := d.env["APP_ENV"]; ok {
-			name, _ = ToPHPString(v)
+			if name, err = d.envKey(v); err != nil {
+				return nil, err
+			}
 		}
 	}
 	if name != "local" {
@@ -154,6 +159,21 @@ func (d *dotenv) load(file string) error {
 		d.set(kv[0], kv[1])
 	}
 	return nil
+}
+
+// envKey is the APP_ENV value that Dotenv::loadEnv uses to pick the
+// .env.<env> files: resolveEnvKey expands it when it has "$", NUL or "\\".
+// The stored APP_ENV is expanded later, with the other variables.
+func (d *dotenv) envKey(v Value) (string, error) {
+	s, _ := ToPHPString(v)
+	if !strings.ContainsAny(s, "$\x00\\") {
+		return s, nil
+	}
+	out, err := d.expand("APP_ENV", s)
+	if err != nil {
+		return "", err
+	}
+	return strings.NewReplacer("\x00", "$", `\\`, `\`).Replace(out), nil
 }
 
 var dotenvVarRe = regexp.MustCompile(`(\\*)\$(\{)?((?i:_*[A-Z][A-Z0-9_]*))?(:[-=][^}]*)?(\})?`)

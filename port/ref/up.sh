@@ -46,13 +46,10 @@ fi
 
 log "Install Mautic"
 # The reference instance uses the checkout's config/local.php. Refuse to rewrite a config
-# that points to another database (REF_FORCE_CONFIG=1 overrides). Keep a copy before any rewrite,
+# of another setup (see require_ref_checkout). Keep a copy before any rewrite,
 # because a reinstall replaces secret_key. The copy goes to snapshots/: git and Apache ignore it.
+require_ref_checkout
 if [[ -f config/local.php ]]; then
-    cfg_host="$(web php -r '$parameters=[]; include "config/local.php"; echo $parameters["db_host"] ?? "";')"
-    if [[ -n "${cfg_host}" && "${cfg_host}" != "db" && "${REF_FORCE_CONFIG:-0}" != "1" ]]; then
-        die "config/local.php uses db_host '${cfg_host}', not the reference DB 'db'. Set REF_FORCE_CONFIG=1 to replace it."
-    fi
     mkdir -p "${SNAPSHOT_DIR}"
     cp -p config/local.php "${SNAPSHOT_DIR}/local.php.bak-$(date -u +%Y%m%dT%H%M%SZ)"
 fi

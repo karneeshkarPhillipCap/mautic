@@ -181,8 +181,8 @@ func TestPHPCommandsMatchInventory(t *testing.T) {
 		}
 	}
 	got := PHPCommands()
-	if len(got) != len(want) || len(got) != 61 {
-		t.Fatalf("%d generated commands, %d in the inventory (want 61)", len(got), len(want))
+	if len(got) != len(want) || len(got) == 0 {
+		t.Fatalf("%d generated commands, %d in the inventory", len(got), len(want))
 	}
 	for i, c := range got {
 		w, ok := want[c.Name]

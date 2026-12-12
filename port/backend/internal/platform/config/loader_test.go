@@ -369,6 +369,12 @@ G=x # comment
 	if got, _ := load(t, root).Env("X"); got != "1" {
 		t.Errorf("X = %q, want 1", got)
 	}
+	// Dotenv expands APP_ENV before it picks .env.<env> (PHP 8.4 Symfony
+	// Dotenv gives APP_ENV=staged, FOO=from-staged for these files).
+	root = fakeRoot(t, map[string]string{".env": "BASE=stage\nAPP_ENV=${BASE}d\nFOO=base\n", ".env.staged": "FOO=from-staged\n", ".env.${BASE}d": "FOO=from-literal\n"})
+	if got, _ := load(t, root).Env("FOO"); got != "from-staged" {
+		t.Errorf("FOO = %q, want from-staged", got)
+	}
 	// A .env value sets MAUTIC_*, and so overrides local.php.
 	root = fakeRoot(t, map[string]string{".env": "MAUTIC_DB_HOST=dotenv\n", "config/local.php": `<?php $parameters = ['db_host' => 'local'];`})
 	if got := load(t, root).String("db_host"); got != "dotenv" {
@@ -506,6 +512,23 @@ func TestConfigFormatHidesSecrets(t *testing.T) {
 			if got := fmt.Sprintf(f, v); strings.Contains(got, "s3cr3t") {
 				t.Errorf("%s of %T prints the secret: %s", f, v, got)
 			}
+		}
+	}
+}
+
+// TestResolveErrorHidesValue: a password with two "%" signs looks like a
+// parameter reference. The error must not repeat any part of it.
+func TestResolveErrorHidesValue(t *testing.T) {
+	const secret = "pa%ss-SECRET-wo%rd"
+	for _, pw := range []string{secret, "x%env(SECRET-wo)%y"} {
+		root := fakeRoot(t, map[string]string{"config/local.php": `<?php $parameters = ['site_url' => '` + pw + `'];`})
+		c := load(t, root)
+		_, _, err := c.Lookup("site_url")
+		if err == nil {
+			t.Fatalf("%q: want an error", pw)
+		}
+		if strings.Contains(err.Error(), "SECRET") {
+			t.Errorf("error leaks the value: %v", err)
 		}
 	}
 }

@@ -401,61 +401,64 @@ func fnmatchCasefold(pattern, s string) bool {
 	return fnmatch(strings.ToLower(pattern), strings.ToLower(s))
 }
 
+// fnmatch backtracks only to the last "*", as a later "*" can match all
+// that an earlier one can. The time is O(len(p)*len(s)), so a crafted
+// Origin cannot make it slow.
 func fnmatch(p, s string) bool {
-	for len(p) > 0 {
-		switch p[0] {
-		case '*':
-			for len(p) > 0 && p[0] == '*' {
+	starP, starS := "", ""
+	star := false
+	for {
+		if p != "" && p[0] == '*' {
+			for p != "" && p[0] == '*' {
 				p = p[1:]
 			}
 			if p == "" {
 				return true
 			}
-			for i := 0; i <= len(s); i++ {
-				if fnmatch(p, s[i:]) {
-					return true
-				}
-			}
-			return false
-		case '?':
-			if s == "" {
-				return false
-			}
-			_, n := utf8.DecodeRuneInString(s)
-			p, s = p[1:], s[n:]
-		case '[':
-			if s == "" {
-				return false
-			}
-			c, n := utf8.DecodeRuneInString(s)
-			ok, rest, isClass := matchClass(p, c)
-			if !isClass {
-				// No closing "]": "[" is a plain character.
-				if s[0] != '[' {
-					return false
-				}
-				p, s = p[1:], s[1:]
-				continue
-			}
-			if !ok {
-				return false
-			}
-			p, s = rest, s[n:]
-		case '\\':
-			if len(p) > 1 {
-				p = p[1:]
-			}
-			fallthrough
-		default:
-			pc, pn := utf8.DecodeRuneInString(p)
-			sc, sn := utf8.DecodeRuneInString(s)
-			if s == "" || pc != sc {
-				return false
-			}
-			p, s = p[pn:], s[sn:]
+			starP, starS, star = p, s, true
+			continue
 		}
+		if p == "" && s == "" {
+			return true
+		}
+		if np, ns, ok := matchOne(p, s); ok {
+			p, s = np, ns
+			continue
+		}
+		if !star || starS == "" {
+			return false
+		}
+		_, n := utf8.DecodeRuneInString(starS)
+		starS = starS[n:]
+		p, s = starP, starS
 	}
-	return s == ""
+}
+
+// matchOne matches the first pattern item of p (not "*") against the start
+// of s. It gives the rest of both.
+func matchOne(p, s string) (string, string, bool) {
+	if p == "" || s == "" {
+		return p, s, false
+	}
+	c, n := utf8.DecodeRuneInString(s)
+	switch p[0] {
+	case '?':
+		return p[1:], s[n:], true
+	case '[':
+		ok, rest, isClass := matchClass(p, c)
+		if !isClass {
+			// No closing "]": "[" is a plain character.
+			return p[1:], s[1:], s[0] == '['
+		}
+		return rest, s[n:], ok
+	case '\\':
+		if len(p) == 1 {
+			return p, s, false // glibc: a trailing "\\" never matches
+		}
+		p = p[1:]
+	}
+	pc, pn := utf8.DecodeRuneInString(p)
+	return p[pn:], s[n:], pc == c
 }
 
 // matchClass matches c against the bracket expression at the start of p.

@@ -118,6 +118,9 @@ See `.gitignore` in this directory for paths that the repo `.gitignore` does not
 - The DB and the PHP process both use UTC.
 - `up.sh` downloads the Dart Sass binary itself, with retries and a pinned SHA-256, into `var/dart-sass/`. The bundle's own download has no retry and failed on a GitHub idle timeout.
 - The first `GET /s/dashboard` after install answers 302 to itself while Mautic creates the default widgets. The next request answers 200.
+- The env shares `config/local.php`, `media/files` and the `.env*` files with the checkout.
+  `up.sh` and `restore.sh` stop when `config/local.php` is not the reference config (db `db`/`mautic`/`mautic`) or when a `.env.local`, `.env.local.php` or `.env.*.local` file exists, for example from DDEV.
+  `REF_FORCE_CONFIG=1` skips this check.
 - Snapshots are deterministic. A dump taken right after `./restore.sh seed-v1` is byte-identical to `seed-v1.sql.gz`.
 
 ## Upstream bugs at the pinned commit

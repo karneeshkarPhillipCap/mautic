@@ -53,7 +53,10 @@ func New(opt Options) *chi.Mux {
 		routingCheck,
 	)
 	// chi runs the middlewares for unknown routes too, so 404 and 405
-	// responses also pass through the stack.
+	// responses also pass through the stack. A chi router with no routes
+	// skips its middlewares; With builds the chain now, so a backend with
+	// no route (all modules off) still answers through the stack.
+	mux.With()
 	return mux
 }
 

@@ -3,6 +3,7 @@ package config
 import (
 	"crypto/md5"
 	"encoding/hex"
+	"errors"
 	"fmt"
 	"math"
 	"regexp"
@@ -290,8 +291,12 @@ func (r *resolver) containerParam(name string) (Value, error) {
 			return r.param(k)
 		}
 	}
-	return nil, fmt.Errorf("parameter %q is not known to the Go config loader (the PHP container may have it; add it to the kernel parameters)", name)
+	return nil, errUnknownRef
 }
+
+// errUnknownRef does not name the reference: the "%...%" text can be part of
+// a secret value (a password with two "%" signs), and errors reach logs.
+var errUnknownRef = errors.New("a %...% reference in the value is not known to the Go config loader (the PHP container may have it)")
 
 // PCRE \s without the u flag: space, \t, \n, \v, \f, \r.
 var resolveRe = regexp.MustCompile("%%|%([^%\t\n\v\f\r ]+)%")
@@ -310,12 +315,15 @@ func (r *resolver) resolve(env, s string) (string, error) {
 		if strings.HasPrefix(name, "env(") && strings.HasSuffix(name, ")") && name != "env()" {
 			inner := name[4 : len(name)-1]
 			if strings.Contains(inner, ":") {
-				err = fmt.Errorf("%%env(%s)%% with a processor prefix is not supported", inner)
+				err = errors.New("an %env(...)% reference with a processor prefix is not supported")
 				return m
 			}
-			var str string
-			str, err = r.envString(inner)
-			v = str
+			str, ok := r.env[inner]
+			if !ok {
+				err = errUnknownRef
+				return m
+			}
+			v, err = ToPHPString(str)
 		} else {
 			v, err = r.containerParam(name)
 		}

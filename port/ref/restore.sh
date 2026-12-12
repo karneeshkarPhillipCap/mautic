@@ -13,7 +13,9 @@ gzip -t "${in}"
 media_in="${SNAPSHOT_DIR}/${name}.media.tar.gz"
 [[ ! -f "${media_in}" ]] || tar -tzf "${media_in}" >/dev/null
 
-dc up -d --wait db
+dc up -d --wait web
+# The restore deletes media/files of the checkout. Stop if it belongs to another setup.
+require_ref_checkout
 
 log "Drop and recreate database ${DB_NAME}"
 db_root -e "DROP DATABASE IF EXISTS \`${DB_NAME}\`; CREATE DATABASE \`${DB_NAME}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; GRANT ALL ON \`${DB_NAME}\`.* TO '${DB_USER}'@'%'; FLUSH PRIVILEGES;"
@@ -29,9 +31,7 @@ if [[ -f "${media_in}" ]]; then
 fi
 
 # Cached entity data and segment counts must not outlive the data they came from.
-if dc ps --status running --services | grep -qx web; then
-    log "Clear Mautic cache"
-    console cache:clear
-fi
+log "Clear Mautic cache"
+console cache:clear
 
 echo "Restored ${name}."

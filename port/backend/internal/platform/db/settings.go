@@ -120,7 +120,9 @@ func SettingsFrom(c *config.Config) (Settings, error) {
 		}
 		s.Port = p
 	}
-	s.Prefix = c.TablePrefix
+	if s.Prefix, err = c.DoctrineTablePrefix(); err != nil {
+		return Settings{}, fmt.Errorf("db: db_table_prefix: %w", err)
+	}
 	return s, nil
 }
 

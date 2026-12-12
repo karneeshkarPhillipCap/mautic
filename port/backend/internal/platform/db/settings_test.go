@@ -150,12 +150,25 @@ func TestSettingsFromPrefix(t *testing.T) {
 	if got := settingsFor(t, local).Prefix; got != "loc_" {
 		t.Errorf("local prefix: got %q, want loc_", got)
 	}
-	// AppKernel: $_SERVER['MAUTIC_TABLE_PREFIX'] wins when it is not empty.
-	if got := settingsFor(t, local, "MAUTIC_TABLE_PREFIX=env_").Prefix; got != "env_" {
-		t.Errorf("env prefix: got %q, want env_", got)
+	// ConfigEnvVars exports local db_table_prefix as MAUTIC_DB_TABLE_PREFIX,
+	// so Doctrine keeps loc_ although the AppKernel constant is env_.
+	if got := settingsFor(t, local, "MAUTIC_TABLE_PREFIX=env_").Prefix; got != "loc_" {
+		t.Errorf("env constant with local prefix: got %q, want loc_", got)
 	}
 	if got := settingsFor(t, local, "MAUTIC_TABLE_PREFIX=").Prefix; got != "loc_" {
 		t.Errorf("empty env prefix: got %q, want loc_", got)
+	}
+	// Doctrine reads mautic.db_table_prefix (env MAUTIC_DB_TABLE_PREFIX)
+	// first and uses the MAUTIC_TABLE_PREFIX constant only when it is empty.
+	if got := settingsFor(t, local, "MAUTIC_DB_TABLE_PREFIX=dbenv_", "MAUTIC_TABLE_PREFIX=env_").Prefix; got != "dbenv_" {
+		t.Errorf("db env prefix: got %q, want dbenv_", got)
+	}
+	noLocal := `$parameters = [];`
+	if got := settingsFor(t, noLocal, "MAUTIC_DB_TABLE_PREFIX=dbenv_").Prefix; got != "dbenv_" {
+		t.Errorf("db env prefix without local: got %q, want dbenv_", got)
+	}
+	if got := settingsFor(t, noLocal, "MAUTIC_TABLE_PREFIX=env_").Prefix; got != "env_" {
+		t.Errorf("constant fallback: got %q, want env_", got)
 	}
 }
 

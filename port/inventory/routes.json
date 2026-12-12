@@ -14,7 +14,7 @@
     {
       "name": "_api_/focus_items_get_collection",
       "path": "/api/v2/focus_items",
-      "controller": "api_platform.action.getcollection (MauticPlugin\\MauticFocusBundle\\Entity\\Focus)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -43,7 +43,7 @@
     {
       "name": "_api_/focus_items/{id}_get",
       "path": "/api/v2/focus_items/{id}",
-      "controller": "api_platform.action.get (MauticPlugin\\MauticFocusBundle\\Entity\\Focus)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -72,7 +72,7 @@
     {
       "name": "_api_/focus_items_post",
       "path": "/api/v2/focus_items",
-      "controller": "api_platform.action.post (MauticPlugin\\MauticFocusBundle\\Entity\\Focus)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "POST"
       ],
@@ -107,7 +107,7 @@
     {
       "name": "_api_/focus_items/{id}_put",
       "path": "/api/v2/focus_items/{id}",
-      "controller": "api_platform.action.put (MauticPlugin\\MauticFocusBundle\\Entity\\Focus)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PUT"
       ],
@@ -142,7 +142,7 @@
     {
       "name": "_api_/focus_items/{id}_patch",
       "path": "/api/v2/focus_items/{id}",
-      "controller": "api_platform.action.patch (MauticPlugin\\MauticFocusBundle\\Entity\\Focus)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PATCH"
       ],
@@ -177,7 +177,7 @@
     {
       "name": "_api_/focus_items/{id}_delete",
       "path": "/api/v2/focus_items/{id}",
-      "controller": "api_platform.action.delete (MauticPlugin\\MauticFocusBundle\\Entity\\Focus)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "DELETE"
       ],
@@ -206,7 +206,7 @@
     {
       "name": "_api_/assets{._format}_get_collection",
       "path": "/api/v2/assets.{_format}",
-      "controller": "api_platform.action.getcollection (Mautic\\AssetBundle\\Entity\\Asset)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -240,7 +240,7 @@
     {
       "name": "_api_/assets{._format}_post",
       "path": "/api/v2/assets.{_format}",
-      "controller": "api_platform.action.post (Mautic\\AssetBundle\\Entity\\Asset)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "POST"
       ],
@@ -280,7 +280,7 @@
     {
       "name": "_api_/assets/{id}{._format}_get",
       "path": "/api/v2/assets/{id}.{_format}",
-      "controller": "api_platform.action.get (Mautic\\AssetBundle\\Entity\\Asset)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -314,7 +314,7 @@
     {
       "name": "_api_/assets/{id}{._format}_put",
       "path": "/api/v2/assets/{id}.{_format}",
-      "controller": "api_platform.action.put (Mautic\\AssetBundle\\Entity\\Asset)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PUT"
       ],
@@ -354,7 +354,7 @@
     {
       "name": "_api_/assets/{id}{._format}_patch",
       "path": "/api/v2/assets/{id}.{_format}",
-      "controller": "api_platform.action.patch (Mautic\\AssetBundle\\Entity\\Asset)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PATCH"
       ],
@@ -394,7 +394,7 @@
     {
       "name": "_api_/assets/{id}{._format}_delete",
       "path": "/api/v2/assets/{id}.{_format}",
-      "controller": "api_platform.action.delete (Mautic\\AssetBundle\\Entity\\Asset)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "DELETE"
       ],
@@ -428,7 +428,7 @@
     {
       "name": "_api_/downloads{._format}_get_collection",
       "path": "/api/v2/downloads.{_format}",
-      "controller": "api_platform.action.getcollection (Mautic\\AssetBundle\\Entity\\Download)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -464,7 +464,7 @@
     {
       "name": "_api_/downloads/{id}{._format}_get",
       "path": "/api/v2/downloads/{id}.{_format}",
-      "controller": "api_platform.action.get (Mautic\\AssetBundle\\Entity\\Download)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -500,7 +500,7 @@
     {
       "name": "_api_/campaigns{._format}_get_collection",
       "path": "/api/v2/campaigns.{_format}",
-      "controller": "api_platform.action.getcollection (Mautic\\CampaignBundle\\Entity\\Campaign)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -539,7 +539,7 @@
     {
       "name": "_api_/campaigns{._format}_post",
       "path": "/api/v2/campaigns.{_format}",
-      "controller": "api_platform.action.post (Mautic\\CampaignBundle\\Entity\\Campaign)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "POST"
       ],
@@ -584,7 +584,7 @@
     {
       "name": "_api_/campaigns/{id}{._format}_get",
       "path": "/api/v2/campaigns/{id}.{_format}",
-      "controller": "api_platform.action.get (Mautic\\CampaignBundle\\Entity\\Campaign)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -623,7 +623,7 @@
     {
       "name": "_api_/campaigns/{id}{._format}_put",
       "path": "/api/v2/campaigns/{id}.{_format}",
-      "controller": "api_platform.action.put (Mautic\\CampaignBundle\\Entity\\Campaign)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PUT"
       ],
@@ -668,7 +668,7 @@
     {
       "name": "_api_/campaigns/{id}{._format}_patch",
       "path": "/api/v2/campaigns/{id}.{_format}",
-      "controller": "api_platform.action.patch (Mautic\\CampaignBundle\\Entity\\Campaign)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PATCH"
       ],
@@ -713,7 +713,7 @@
     {
       "name": "_api_/campaigns/{id}{._format}_delete",
       "path": "/api/v2/campaigns/{id}.{_format}",
-      "controller": "api_platform.action.delete (Mautic\\CampaignBundle\\Entity\\Campaign)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "DELETE"
       ],
@@ -752,7 +752,7 @@
     {
       "name": "_api_/events{._format}_get_collection",
       "path": "/api/v2/events.{_format}",
-      "controller": "api_platform.action.getcollection (Mautic\\CampaignBundle\\Entity\\Event)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -783,7 +783,7 @@
     {
       "name": "_api_/events{._format}_post",
       "path": "/api/v2/events.{_format}",
-      "controller": "api_platform.action.post (Mautic\\CampaignBundle\\Entity\\Event)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "POST"
       ],
@@ -820,7 +820,7 @@
     {
       "name": "_api_/events/{id}{._format}_get",
       "path": "/api/v2/events/{id}.{_format}",
-      "controller": "api_platform.action.get (Mautic\\CampaignBundle\\Entity\\Event)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -851,7 +851,7 @@
     {
       "name": "_api_/events/{id}{._format}_put",
       "path": "/api/v2/events/{id}.{_format}",
-      "controller": "api_platform.action.put (Mautic\\CampaignBundle\\Entity\\Event)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PUT"
       ],
@@ -888,7 +888,7 @@
     {
       "name": "_api_/events/{id}{._format}_patch",
       "path": "/api/v2/events/{id}.{_format}",
-      "controller": "api_platform.action.patch (Mautic\\CampaignBundle\\Entity\\Event)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PATCH"
       ],
@@ -925,7 +925,7 @@
     {
       "name": "_api_/events/{id}{._format}_delete",
       "path": "/api/v2/events/{id}.{_format}",
-      "controller": "api_platform.action.delete (Mautic\\CampaignBundle\\Entity\\Event)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "DELETE"
       ],
@@ -956,7 +956,7 @@
     {
       "name": "_api_/categories{._format}_get_collection",
       "path": "/api/v2/categories.{_format}",
-      "controller": "api_platform.action.getcollection (Mautic\\CategoryBundle\\Entity\\Category)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -986,7 +986,7 @@
     {
       "name": "_api_/categories{._format}_post",
       "path": "/api/v2/categories.{_format}",
-      "controller": "api_platform.action.post (Mautic\\CategoryBundle\\Entity\\Category)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "POST"
       ],
@@ -1023,7 +1023,7 @@
     {
       "name": "_api_/categories/{id}{._format}_get",
       "path": "/api/v2/categories/{id}.{_format}",
-      "controller": "api_platform.action.get (Mautic\\CategoryBundle\\Entity\\Category)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -1054,7 +1054,7 @@
     {
       "name": "_api_/categories/{id}{._format}_put",
       "path": "/api/v2/categories/{id}.{_format}",
-      "controller": "api_platform.action.put (Mautic\\CategoryBundle\\Entity\\Category)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PUT"
       ],
@@ -1091,7 +1091,7 @@
     {
       "name": "_api_/categories/{id}{._format}_patch",
       "path": "/api/v2/categories/{id}.{_format}",
-      "controller": "api_platform.action.patch (Mautic\\CategoryBundle\\Entity\\Category)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PATCH"
       ],
@@ -1128,7 +1128,7 @@
     {
       "name": "_api_/categories/{id}{._format}_delete",
       "path": "/api/v2/categories/{id}.{_format}",
-      "controller": "api_platform.action.delete (Mautic\\CategoryBundle\\Entity\\Category)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "DELETE"
       ],
@@ -1159,7 +1159,7 @@
     {
       "name": "_api_/channels{._format}_get_collection",
       "path": "/api/v2/channels.{_format}",
-      "controller": "api_platform.action.getcollection (Mautic\\ChannelBundle\\Entity\\Channel)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -1193,7 +1193,7 @@
     {
       "name": "_api_/channels{._format}_post",
       "path": "/api/v2/channels.{_format}",
-      "controller": "api_platform.action.post (Mautic\\ChannelBundle\\Entity\\Channel)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "POST"
       ],
@@ -1233,7 +1233,7 @@
     {
       "name": "_api_/channels/{id}{._format}_get",
       "path": "/api/v2/channels/{id}.{_format}",
-      "controller": "api_platform.action.get (Mautic\\ChannelBundle\\Entity\\Channel)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -1267,7 +1267,7 @@
     {
       "name": "_api_/channels/{id}{._format}_put",
       "path": "/api/v2/channels/{id}.{_format}",
-      "controller": "api_platform.action.put (Mautic\\ChannelBundle\\Entity\\Channel)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PUT"
       ],
@@ -1307,7 +1307,7 @@
     {
       "name": "_api_/channels/{id}{._format}_patch",
       "path": "/api/v2/channels/{id}.{_format}",
-      "controller": "api_platform.action.patch (Mautic\\ChannelBundle\\Entity\\Channel)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PATCH"
       ],
@@ -1347,7 +1347,7 @@
     {
       "name": "_api_/channels/{id}{._format}_delete",
       "path": "/api/v2/channels/{id}.{_format}",
-      "controller": "api_platform.action.delete (Mautic\\ChannelBundle\\Entity\\Channel)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "DELETE"
       ],
@@ -1381,7 +1381,7 @@
     {
       "name": "_api_/messages{._format}_get_collection",
       "path": "/api/v2/messages.{_format}",
-      "controller": "api_platform.action.getcollection (Mautic\\ChannelBundle\\Entity\\Message)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -1416,7 +1416,7 @@
     {
       "name": "_api_/messages{._format}_post",
       "path": "/api/v2/messages.{_format}",
-      "controller": "api_platform.action.post (Mautic\\ChannelBundle\\Entity\\Message)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "POST"
       ],
@@ -1457,7 +1457,7 @@
     {
       "name": "_api_/messages/{id}{._format}_get",
       "path": "/api/v2/messages/{id}.{_format}",
-      "controller": "api_platform.action.get (Mautic\\ChannelBundle\\Entity\\Message)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -1492,7 +1492,7 @@
     {
       "name": "_api_/messages/{id}{._format}_put",
       "path": "/api/v2/messages/{id}.{_format}",
-      "controller": "api_platform.action.put (Mautic\\ChannelBundle\\Entity\\Message)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PUT"
       ],
@@ -1533,7 +1533,7 @@
     {
       "name": "_api_/messages/{id}{._format}_patch",
       "path": "/api/v2/messages/{id}.{_format}",
-      "controller": "api_platform.action.patch (Mautic\\ChannelBundle\\Entity\\Message)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PATCH"
       ],
@@ -1574,7 +1574,7 @@
     {
       "name": "_api_/messages/{id}{._format}_delete",
       "path": "/api/v2/messages/{id}.{_format}",
-      "controller": "api_platform.action.delete (Mautic\\ChannelBundle\\Entity\\Message)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "DELETE"
       ],
@@ -1609,7 +1609,7 @@
     {
       "name": "_api_/ip_addresses{._format}_get_collection",
       "path": "/api/v2/ip_addresses.{_format}",
-      "controller": "api_platform.action.getcollection (Mautic\\CoreBundle\\Entity\\IpAddress)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -1640,7 +1640,7 @@
     {
       "name": "_api_/ip_addresses/{id}{._format}_get",
       "path": "/api/v2/ip_addresses/{id}.{_format}",
-      "controller": "api_platform.action.get (Mautic\\CoreBundle\\Entity\\IpAddress)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -1671,7 +1671,7 @@
     {
       "name": "_api_/dynamic_contents{._format}_get_collection",
       "path": "/api/v2/dynamic_contents.{_format}",
-      "controller": "api_platform.action.getcollection (Mautic\\DynamicContentBundle\\Entity\\DynamicContent)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -1706,7 +1706,7 @@
     {
       "name": "_api_/dynamic_contents{._format}_post",
       "path": "/api/v2/dynamic_contents.{_format}",
-      "controller": "api_platform.action.post (Mautic\\DynamicContentBundle\\Entity\\DynamicContent)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "POST"
       ],
@@ -1747,7 +1747,7 @@
     {
       "name": "_api_/dynamic_contents/{id}{._format}_get",
       "path": "/api/v2/dynamic_contents/{id}.{_format}",
-      "controller": "api_platform.action.get (Mautic\\DynamicContentBundle\\Entity\\DynamicContent)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -1782,7 +1782,7 @@
     {
       "name": "_api_/dynamic_contents/{id}{._format}_put",
       "path": "/api/v2/dynamic_contents/{id}.{_format}",
-      "controller": "api_platform.action.put (Mautic\\DynamicContentBundle\\Entity\\DynamicContent)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PUT"
       ],
@@ -1823,7 +1823,7 @@
     {
       "name": "_api_/dynamic_contents/{id}{._format}_patch",
       "path": "/api/v2/dynamic_contents/{id}.{_format}",
-      "controller": "api_platform.action.patch (Mautic\\DynamicContentBundle\\Entity\\DynamicContent)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PATCH"
       ],
@@ -1864,7 +1864,7 @@
     {
       "name": "_api_/dynamic_contents/{id}{._format}_delete",
       "path": "/api/v2/dynamic_contents/{id}.{_format}",
-      "controller": "api_platform.action.delete (Mautic\\DynamicContentBundle\\Entity\\DynamicContent)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "DELETE"
       ],
@@ -1899,7 +1899,7 @@
     {
       "name": "_api_/emails{._format}_get_collection",
       "path": "/api/v2/emails.{_format}",
-      "controller": "api_platform.action.getcollection (Mautic\\EmailBundle\\Entity\\Email)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -1944,7 +1944,7 @@
     {
       "name": "_api_/emails{._format}_post",
       "path": "/api/v2/emails.{_format}",
-      "controller": "api_platform.action.post (Mautic\\EmailBundle\\Entity\\Email)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "POST"
       ],
@@ -1995,7 +1995,7 @@
     {
       "name": "_api_/emails/{id}{._format}_get",
       "path": "/api/v2/emails/{id}.{_format}",
-      "controller": "api_platform.action.get (Mautic\\EmailBundle\\Entity\\Email)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -2040,7 +2040,7 @@
     {
       "name": "_api_/emails/{id}{._format}_put",
       "path": "/api/v2/emails/{id}.{_format}",
-      "controller": "api_platform.action.put (Mautic\\EmailBundle\\Entity\\Email)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PUT"
       ],
@@ -2091,7 +2091,7 @@
     {
       "name": "_api_/emails/{id}{._format}_patch",
       "path": "/api/v2/emails/{id}.{_format}",
-      "controller": "api_platform.action.patch (Mautic\\EmailBundle\\Entity\\Email)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PATCH"
       ],
@@ -2142,7 +2142,7 @@
     {
       "name": "_api_/emails/{id}{._format}_delete",
       "path": "/api/v2/emails/{id}.{_format}",
-      "controller": "api_platform.action.delete (Mautic\\EmailBundle\\Entity\\Email)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "DELETE"
       ],
@@ -2187,7 +2187,7 @@
     {
       "name": "_api_/actions{._format}_get_collection",
       "path": "/api/v2/actions.{_format}",
-      "controller": "api_platform.action.getcollection (Mautic\\FormBundle\\Entity\\Action)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -2218,7 +2218,7 @@
     {
       "name": "_api_/actions{._format}_post",
       "path": "/api/v2/actions.{_format}",
-      "controller": "api_platform.action.post (Mautic\\FormBundle\\Entity\\Action)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "POST"
       ],
@@ -2255,7 +2255,7 @@
     {
       "name": "_api_/actions/{id}{._format}_get",
       "path": "/api/v2/actions/{id}.{_format}",
-      "controller": "api_platform.action.get (Mautic\\FormBundle\\Entity\\Action)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -2286,7 +2286,7 @@
     {
       "name": "_api_/actions/{id}{._format}_put",
       "path": "/api/v2/actions/{id}.{_format}",
-      "controller": "api_platform.action.put (Mautic\\FormBundle\\Entity\\Action)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PUT"
       ],
@@ -2323,7 +2323,7 @@
     {
       "name": "_api_/actions/{id}{._format}_patch",
       "path": "/api/v2/actions/{id}.{_format}",
-      "controller": "api_platform.action.patch (Mautic\\FormBundle\\Entity\\Action)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PATCH"
       ],
@@ -2360,7 +2360,7 @@
     {
       "name": "_api_/actions/{id}{._format}_delete",
       "path": "/api/v2/actions/{id}.{_format}",
-      "controller": "api_platform.action.delete (Mautic\\FormBundle\\Entity\\Action)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "DELETE"
       ],
@@ -2391,7 +2391,7 @@
     {
       "name": "_api_/fields{._format}_get_collection",
       "path": "/api/v2/fields.{_format}",
-      "controller": "api_platform.action.getcollection (Mautic\\FormBundle\\Entity\\Field)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -2422,7 +2422,7 @@
     {
       "name": "_api_/fields{._format}_post",
       "path": "/api/v2/fields.{_format}",
-      "controller": "api_platform.action.post (Mautic\\FormBundle\\Entity\\Field)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "POST"
       ],
@@ -2459,7 +2459,7 @@
     {
       "name": "_api_/fields/{id}{._format}_get",
       "path": "/api/v2/fields/{id}.{_format}",
-      "controller": "api_platform.action.get (Mautic\\FormBundle\\Entity\\Field)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -2490,7 +2490,7 @@
     {
       "name": "_api_/fields/{id}{._format}_put",
       "path": "/api/v2/fields/{id}.{_format}",
-      "controller": "api_platform.action.put (Mautic\\FormBundle\\Entity\\Field)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PUT"
       ],
@@ -2527,7 +2527,7 @@
     {
       "name": "_api_/fields/{id}{._format}_patch",
       "path": "/api/v2/fields/{id}.{_format}",
-      "controller": "api_platform.action.patch (Mautic\\FormBundle\\Entity\\Field)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PATCH"
       ],
@@ -2564,7 +2564,7 @@
     {
       "name": "_api_/fields/{id}{._format}_delete",
       "path": "/api/v2/fields/{id}.{_format}",
-      "controller": "api_platform.action.delete (Mautic\\FormBundle\\Entity\\Field)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "DELETE"
       ],
@@ -2595,7 +2595,7 @@
     {
       "name": "_api_/forms{._format}_get_collection",
       "path": "/api/v2/forms.{_format}",
-      "controller": "api_platform.action.getcollection (Mautic\\FormBundle\\Entity\\Form)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -2631,7 +2631,7 @@
     {
       "name": "_api_/forms{._format}_post",
       "path": "/api/v2/forms.{_format}",
-      "controller": "api_platform.action.post (Mautic\\FormBundle\\Entity\\Form)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "POST"
       ],
@@ -2673,7 +2673,7 @@
     {
       "name": "_api_/forms/{id}{._format}_get",
       "path": "/api/v2/forms/{id}.{_format}",
-      "controller": "api_platform.action.get (Mautic\\FormBundle\\Entity\\Form)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -2709,7 +2709,7 @@
     {
       "name": "_api_/forms/{id}{._format}_put",
       "path": "/api/v2/forms/{id}.{_format}",
-      "controller": "api_platform.action.put (Mautic\\FormBundle\\Entity\\Form)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PUT"
       ],
@@ -2751,7 +2751,7 @@
     {
       "name": "_api_/forms/{id}{._format}_patch",
       "path": "/api/v2/forms/{id}.{_format}",
-      "controller": "api_platform.action.patch (Mautic\\FormBundle\\Entity\\Form)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PATCH"
       ],
@@ -2793,7 +2793,7 @@
     {
       "name": "_api_/forms/{id}{._format}_delete",
       "path": "/api/v2/forms/{id}.{_format}",
-      "controller": "api_platform.action.delete (Mautic\\FormBundle\\Entity\\Form)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "DELETE"
       ],
@@ -2829,7 +2829,7 @@
     {
       "name": "_api_/companies_get_collection",
       "path": "/api/v2/companies",
-      "controller": "api_platform.action.getcollection (Mautic\\LeadBundle\\Entity\\Company)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -2858,7 +2858,7 @@
     {
       "name": "_api_/companies_post",
       "path": "/api/v2/companies",
-      "controller": "api_platform.action.post (Mautic\\LeadBundle\\Entity\\Company)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "POST"
       ],
@@ -2893,7 +2893,7 @@
     {
       "name": "_api_/companies/{id}_get",
       "path": "/api/v2/companies/{id}",
-      "controller": "api_platform.action.get (Mautic\\LeadBundle\\Entity\\Company)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -2922,7 +2922,7 @@
     {
       "name": "_api_/companies/{id}_put",
       "path": "/api/v2/companies/{id}",
-      "controller": "api_platform.action.put (Mautic\\LeadBundle\\Entity\\Company)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PUT"
       ],
@@ -2957,7 +2957,7 @@
     {
       "name": "_api_/companies/{id}_patch",
       "path": "/api/v2/companies/{id}",
-      "controller": "api_platform.action.patch (Mautic\\LeadBundle\\Entity\\Company)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PATCH"
       ],
@@ -2992,7 +2992,7 @@
     {
       "name": "_api_/companies/{id}_delete",
       "path": "/api/v2/companies/{id}",
-      "controller": "api_platform.action.delete (Mautic\\LeadBundle\\Entity\\Company)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "DELETE"
       ],
@@ -3021,7 +3021,7 @@
     {
       "name": "_api_/contacts_get_collection",
       "path": "/api/v2/contacts",
-      "controller": "api_platform.action.getcollection (Mautic\\LeadBundle\\Entity\\Lead)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -3055,7 +3055,7 @@
     {
       "name": "_api_/contacts_post",
       "path": "/api/v2/contacts",
-      "controller": "api_platform.action.post (Mautic\\LeadBundle\\Entity\\Lead)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "POST"
       ],
@@ -3095,7 +3095,7 @@
     {
       "name": "_api_/contacts/{id}_get",
       "path": "/api/v2/contacts/{id}",
-      "controller": "api_platform.action.get (Mautic\\LeadBundle\\Entity\\Lead)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -3129,7 +3129,7 @@
     {
       "name": "_api_/contacts/{id}_put",
       "path": "/api/v2/contacts/{id}",
-      "controller": "api_platform.action.put (Mautic\\LeadBundle\\Entity\\Lead)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PUT"
       ],
@@ -3169,7 +3169,7 @@
     {
       "name": "_api_/contacts/{id}_patch",
       "path": "/api/v2/contacts/{id}",
-      "controller": "api_platform.action.patch (Mautic\\LeadBundle\\Entity\\Lead)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PATCH"
       ],
@@ -3209,7 +3209,7 @@
     {
       "name": "_api_/contacts/{id}_delete",
       "path": "/api/v2/contacts/{id}",
-      "controller": "api_platform.action.delete (Mautic\\LeadBundle\\Entity\\Lead)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "DELETE"
       ],
@@ -3243,7 +3243,7 @@
     {
       "name": "_api_/contactcategories_get_collection",
       "path": "/api/v2/contactcategories",
-      "controller": "api_platform.action.getcollection (Mautic\\LeadBundle\\Entity\\LeadCategory)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -3275,7 +3275,7 @@
     {
       "name": "_api_/contactcategories_post",
       "path": "/api/v2/contactcategories",
-      "controller": "api_platform.action.post (Mautic\\LeadBundle\\Entity\\LeadCategory)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "POST"
       ],
@@ -3313,7 +3313,7 @@
     {
       "name": "_api_/contactcategories/{id}_get",
       "path": "/api/v2/contactcategories/{id}",
-      "controller": "api_platform.action.get (Mautic\\LeadBundle\\Entity\\LeadCategory)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -3345,7 +3345,7 @@
     {
       "name": "_api_/contactcategories/{id}_put",
       "path": "/api/v2/contactcategories/{id}",
-      "controller": "api_platform.action.put (Mautic\\LeadBundle\\Entity\\LeadCategory)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PUT"
       ],
@@ -3383,7 +3383,7 @@
     {
       "name": "_api_/contactcategories/{id}_patch",
       "path": "/api/v2/contactcategories/{id}",
-      "controller": "api_platform.action.patch (Mautic\\LeadBundle\\Entity\\LeadCategory)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PATCH"
       ],
@@ -3421,7 +3421,7 @@
     {
       "name": "_api_/contactcategories/{id}_delete",
       "path": "/api/v2/contactcategories/{id}",
-      "controller": "api_platform.action.delete (Mautic\\LeadBundle\\Entity\\LeadCategory)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "DELETE"
       ],
@@ -3453,7 +3453,7 @@
     {
       "name": "_api_/lead_fields{._format}_get_collection",
       "path": "/api/v2/lead_fields.{_format}",
-      "controller": "api_platform.action.getcollection (Mautic\\LeadBundle\\Entity\\LeadField)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -3484,7 +3484,7 @@
     {
       "name": "_api_/lead_fields{._format}_post",
       "path": "/api/v2/lead_fields.{_format}",
-      "controller": "api_platform.action.post (Mautic\\LeadBundle\\Entity\\LeadField)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "POST"
       ],
@@ -3521,7 +3521,7 @@
     {
       "name": "_api_/lead_fields/{id}{._format}_get",
       "path": "/api/v2/lead_fields/{id}.{_format}",
-      "controller": "api_platform.action.get (Mautic\\LeadBundle\\Entity\\LeadField)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -3552,7 +3552,7 @@
     {
       "name": "_api_/lead_fields/{id}{._format}_put",
       "path": "/api/v2/lead_fields/{id}.{_format}",
-      "controller": "api_platform.action.put (Mautic\\LeadBundle\\Entity\\LeadField)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PUT"
       ],
@@ -3589,7 +3589,7 @@
     {
       "name": "_api_/lead_fields/{id}{._format}_patch",
       "path": "/api/v2/lead_fields/{id}.{_format}",
-      "controller": "api_platform.action.patch (Mautic\\LeadBundle\\Entity\\LeadField)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PATCH"
       ],
@@ -3626,7 +3626,7 @@
     {
       "name": "_api_/lead_fields/{id}{._format}_delete",
       "path": "/api/v2/lead_fields/{id}.{_format}",
-      "controller": "api_platform.action.delete (Mautic\\LeadBundle\\Entity\\LeadField)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "DELETE"
       ],
@@ -3657,7 +3657,7 @@
     {
       "name": "_api_/segments_get_collection",
       "path": "/api/v2/segments",
-      "controller": "api_platform.action.getcollection (Mautic\\LeadBundle\\Entity\\LeadList)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -3689,7 +3689,7 @@
     {
       "name": "_api_/segments_post",
       "path": "/api/v2/segments",
-      "controller": "api_platform.action.post (Mautic\\LeadBundle\\Entity\\LeadList)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "POST"
       ],
@@ -3727,7 +3727,7 @@
     {
       "name": "_api_/segments/{id}_get",
       "path": "/api/v2/segments/{id}",
-      "controller": "api_platform.action.get (Mautic\\LeadBundle\\Entity\\LeadList)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -3759,7 +3759,7 @@
     {
       "name": "_api_/segments/{id}_put",
       "path": "/api/v2/segments/{id}",
-      "controller": "api_platform.action.put (Mautic\\LeadBundle\\Entity\\LeadList)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PUT"
       ],
@@ -3797,7 +3797,7 @@
     {
       "name": "_api_/segments/{id}_patch",
       "path": "/api/v2/segments/{id}",
-      "controller": "api_platform.action.patch (Mautic\\LeadBundle\\Entity\\LeadList)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PATCH"
       ],
@@ -3835,7 +3835,7 @@
     {
       "name": "_api_/segments/{id}_delete",
       "path": "/api/v2/segments/{id}",
-      "controller": "api_platform.action.delete (Mautic\\LeadBundle\\Entity\\LeadList)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "DELETE"
       ],
@@ -3867,7 +3867,7 @@
     {
       "name": "_api_/tags{._format}_get_collection",
       "path": "/api/v2/tags.{_format}",
-      "controller": "api_platform.action.getcollection (Mautic\\LeadBundle\\Entity\\Tag)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -3898,7 +3898,7 @@
     {
       "name": "_api_/tags{._format}_post",
       "path": "/api/v2/tags.{_format}",
-      "controller": "api_platform.action.post (Mautic\\LeadBundle\\Entity\\Tag)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "POST"
       ],
@@ -3935,7 +3935,7 @@
     {
       "name": "_api_/tags/{id}{._format}_get",
       "path": "/api/v2/tags/{id}.{_format}",
-      "controller": "api_platform.action.get (Mautic\\LeadBundle\\Entity\\Tag)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -3966,7 +3966,7 @@
     {
       "name": "_api_/tags/{id}{._format}_put",
       "path": "/api/v2/tags/{id}.{_format}",
-      "controller": "api_platform.action.put (Mautic\\LeadBundle\\Entity\\Tag)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PUT"
       ],
@@ -4003,7 +4003,7 @@
     {
       "name": "_api_/tags/{id}{._format}_patch",
       "path": "/api/v2/tags/{id}.{_format}",
-      "controller": "api_platform.action.patch (Mautic\\LeadBundle\\Entity\\Tag)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PATCH"
       ],
@@ -4040,7 +4040,7 @@
     {
       "name": "_api_/tags/{id}{._format}_delete",
       "path": "/api/v2/tags/{id}.{_format}",
-      "controller": "api_platform.action.delete (Mautic\\LeadBundle\\Entity\\Tag)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "DELETE"
       ],
@@ -4071,7 +4071,7 @@
     {
       "name": "_api_/notifications{._format}_get_collection",
       "path": "/api/v2/notifications.{_format}",
-      "controller": "api_platform.action.getcollection (Mautic\\NotificationBundle\\Entity\\Notification)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -4105,7 +4105,7 @@
     {
       "name": "_api_/notifications{._format}_post",
       "path": "/api/v2/notifications.{_format}",
-      "controller": "api_platform.action.post (Mautic\\NotificationBundle\\Entity\\Notification)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "POST"
       ],
@@ -4145,7 +4145,7 @@
     {
       "name": "_api_/notifications/{id}{._format}_get",
       "path": "/api/v2/notifications/{id}.{_format}",
-      "controller": "api_platform.action.get (Mautic\\NotificationBundle\\Entity\\Notification)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -4179,7 +4179,7 @@
     {
       "name": "_api_/notifications/{id}{._format}_put",
       "path": "/api/v2/notifications/{id}.{_format}",
-      "controller": "api_platform.action.put (Mautic\\NotificationBundle\\Entity\\Notification)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PUT"
       ],
@@ -4219,7 +4219,7 @@
     {
       "name": "_api_/notifications/{id}{._format}_patch",
       "path": "/api/v2/notifications/{id}.{_format}",
-      "controller": "api_platform.action.patch (Mautic\\NotificationBundle\\Entity\\Notification)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PATCH"
       ],
@@ -4259,7 +4259,7 @@
     {
       "name": "_api_/notifications/{id}{._format}_delete",
       "path": "/api/v2/notifications/{id}.{_format}",
-      "controller": "api_platform.action.delete (Mautic\\NotificationBundle\\Entity\\Notification)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "DELETE"
       ],
@@ -4293,7 +4293,7 @@
     {
       "name": "_api_/pages{._format}_get_collection",
       "path": "/api/v2/pages.{_format}",
-      "controller": "api_platform.action.getcollection (Mautic\\PageBundle\\Entity\\Page)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -4328,7 +4328,7 @@
     {
       "name": "_api_/pages{._format}_post",
       "path": "/api/v2/pages.{_format}",
-      "controller": "api_platform.action.post (Mautic\\PageBundle\\Entity\\Page)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "POST"
       ],
@@ -4369,7 +4369,7 @@
     {
       "name": "_api_/pages/{id}{._format}_get",
       "path": "/api/v2/pages/{id}.{_format}",
-      "controller": "api_platform.action.get (Mautic\\PageBundle\\Entity\\Page)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -4404,7 +4404,7 @@
     {
       "name": "_api_/pages/{id}{._format}_put",
       "path": "/api/v2/pages/{id}.{_format}",
-      "controller": "api_platform.action.put (Mautic\\PageBundle\\Entity\\Page)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PUT"
       ],
@@ -4445,7 +4445,7 @@
     {
       "name": "_api_/pages/{id}{._format}_patch",
       "path": "/api/v2/pages/{id}.{_format}",
-      "controller": "api_platform.action.patch (Mautic\\PageBundle\\Entity\\Page)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PATCH"
       ],
@@ -4486,7 +4486,7 @@
     {
       "name": "_api_/pages/{id}{._format}_delete",
       "path": "/api/v2/pages/{id}.{_format}",
-      "controller": "api_platform.action.delete (Mautic\\PageBundle\\Entity\\Page)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "DELETE"
       ],
@@ -4521,7 +4521,7 @@
     {
       "name": "_api_/points{._format}_get_collection",
       "path": "/api/v2/points.{_format}",
-      "controller": "api_platform.action.getcollection (Mautic\\PointBundle\\Entity\\Point)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -4555,7 +4555,7 @@
     {
       "name": "_api_/points{._format}_post",
       "path": "/api/v2/points.{_format}",
-      "controller": "api_platform.action.post (Mautic\\PointBundle\\Entity\\Point)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "POST"
       ],
@@ -4595,7 +4595,7 @@
     {
       "name": "_api_/points/{id}{._format}_get",
       "path": "/api/v2/points/{id}.{_format}",
-      "controller": "api_platform.action.get (Mautic\\PointBundle\\Entity\\Point)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -4629,7 +4629,7 @@
     {
       "name": "_api_/points/{id}{._format}_put",
       "path": "/api/v2/points/{id}.{_format}",
-      "controller": "api_platform.action.put (Mautic\\PointBundle\\Entity\\Point)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PUT"
       ],
@@ -4669,7 +4669,7 @@
     {
       "name": "_api_/points/{id}{._format}_patch",
       "path": "/api/v2/points/{id}.{_format}",
-      "controller": "api_platform.action.patch (Mautic\\PointBundle\\Entity\\Point)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PATCH"
       ],
@@ -4709,7 +4709,7 @@
     {
       "name": "_api_/points/{id}{._format}_delete",
       "path": "/api/v2/points/{id}.{_format}",
-      "controller": "api_platform.action.delete (Mautic\\PointBundle\\Entity\\Point)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "DELETE"
       ],
@@ -4743,7 +4743,7 @@
     {
       "name": "_api_/triggers{._format}_get_collection",
       "path": "/api/v2/triggers.{_format}",
-      "controller": "api_platform.action.getcollection (Mautic\\PointBundle\\Entity\\Trigger)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -4778,7 +4778,7 @@
     {
       "name": "_api_/triggers{._format}_post",
       "path": "/api/v2/triggers.{_format}",
-      "controller": "api_platform.action.post (Mautic\\PointBundle\\Entity\\Trigger)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "POST"
       ],
@@ -4819,7 +4819,7 @@
     {
       "name": "_api_/triggers/{id}{._format}_get",
       "path": "/api/v2/triggers/{id}.{_format}",
-      "controller": "api_platform.action.get (Mautic\\PointBundle\\Entity\\Trigger)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -4854,7 +4854,7 @@
     {
       "name": "_api_/triggers/{id}{._format}_put",
       "path": "/api/v2/triggers/{id}.{_format}",
-      "controller": "api_platform.action.put (Mautic\\PointBundle\\Entity\\Trigger)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PUT"
       ],
@@ -4895,7 +4895,7 @@
     {
       "name": "_api_/triggers/{id}{._format}_patch",
       "path": "/api/v2/triggers/{id}.{_format}",
-      "controller": "api_platform.action.patch (Mautic\\PointBundle\\Entity\\Trigger)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PATCH"
       ],
@@ -4936,7 +4936,7 @@
     {
       "name": "_api_/triggers/{id}{._format}_delete",
       "path": "/api/v2/triggers/{id}.{_format}",
-      "controller": "api_platform.action.delete (Mautic\\PointBundle\\Entity\\Trigger)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "DELETE"
       ],
@@ -4971,7 +4971,7 @@
     {
       "name": "_api_/trigger_events{._format}_get_collection",
       "path": "/api/v2/trigger_events.{_format}",
-      "controller": "api_platform.action.getcollection (Mautic\\PointBundle\\Entity\\TriggerEvent)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -5002,7 +5002,7 @@
     {
       "name": "_api_/trigger_events{._format}_post",
       "path": "/api/v2/trigger_events.{_format}",
-      "controller": "api_platform.action.post (Mautic\\PointBundle\\Entity\\TriggerEvent)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "POST"
       ],
@@ -5039,7 +5039,7 @@
     {
       "name": "_api_/trigger_events/{id}{._format}_get",
       "path": "/api/v2/trigger_events/{id}.{_format}",
-      "controller": "api_platform.action.get (Mautic\\PointBundle\\Entity\\TriggerEvent)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -5070,7 +5070,7 @@
     {
       "name": "_api_/trigger_events/{id}{._format}_put",
       "path": "/api/v2/trigger_events/{id}.{_format}",
-      "controller": "api_platform.action.put (Mautic\\PointBundle\\Entity\\TriggerEvent)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PUT"
       ],
@@ -5107,7 +5107,7 @@
     {
       "name": "_api_/trigger_events/{id}{._format}_patch",
       "path": "/api/v2/trigger_events/{id}.{_format}",
-      "controller": "api_platform.action.patch (Mautic\\PointBundle\\Entity\\TriggerEvent)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PATCH"
       ],
@@ -5144,7 +5144,7 @@
     {
       "name": "_api_/trigger_events/{id}{._format}_delete",
       "path": "/api/v2/trigger_events/{id}.{_format}",
-      "controller": "api_platform.action.delete (Mautic\\PointBundle\\Entity\\TriggerEvent)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "DELETE"
       ],
@@ -5175,7 +5175,7 @@
     {
       "name": "_api_/projects{._format}_get_collection",
       "path": "/api/v2/projects.{_format}",
-      "controller": "api_platform.action.getcollection (Mautic\\ProjectBundle\\Entity\\Project)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -5206,7 +5206,7 @@
     {
       "name": "_api_/projects{._format}_post",
       "path": "/api/v2/projects.{_format}",
-      "controller": "api_platform.action.post (Mautic\\ProjectBundle\\Entity\\Project)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "POST"
       ],
@@ -5243,7 +5243,7 @@
     {
       "name": "_api_/projects/{id}{._format}_get",
       "path": "/api/v2/projects/{id}.{_format}",
-      "controller": "api_platform.action.get (Mautic\\ProjectBundle\\Entity\\Project)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -5274,7 +5274,7 @@
     {
       "name": "_api_/projects/{id}{._format}_put",
       "path": "/api/v2/projects/{id}.{_format}",
-      "controller": "api_platform.action.put (Mautic\\ProjectBundle\\Entity\\Project)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PUT"
       ],
@@ -5311,7 +5311,7 @@
     {
       "name": "_api_/projects/{id}{._format}_patch",
       "path": "/api/v2/projects/{id}.{_format}",
-      "controller": "api_platform.action.patch (Mautic\\ProjectBundle\\Entity\\Project)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PATCH"
       ],
@@ -5348,7 +5348,7 @@
     {
       "name": "_api_/projects/{id}{._format}_delete",
       "path": "/api/v2/projects/{id}.{_format}",
-      "controller": "api_platform.action.delete (Mautic\\ProjectBundle\\Entity\\Project)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "DELETE"
       ],
@@ -5379,7 +5379,7 @@
     {
       "name": "_api_/reports{._format}_get_collection",
       "path": "/api/v2/reports.{_format}",
-      "controller": "api_platform.action.getcollection (Mautic\\ReportBundle\\Entity\\Report)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -5410,7 +5410,7 @@
     {
       "name": "_api_/reports{._format}_post",
       "path": "/api/v2/reports.{_format}",
-      "controller": "api_platform.action.post (Mautic\\ReportBundle\\Entity\\Report)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "POST"
       ],
@@ -5447,7 +5447,7 @@
     {
       "name": "_api_/reports/{id}{._format}_get",
       "path": "/api/v2/reports/{id}.{_format}",
-      "controller": "api_platform.action.get (Mautic\\ReportBundle\\Entity\\Report)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -5478,7 +5478,7 @@
     {
       "name": "_api_/reports/{id}{._format}_put",
       "path": "/api/v2/reports/{id}.{_format}",
-      "controller": "api_platform.action.put (Mautic\\ReportBundle\\Entity\\Report)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PUT"
       ],
@@ -5515,7 +5515,7 @@
     {
       "name": "_api_/reports/{id}{._format}_patch",
       "path": "/api/v2/reports/{id}.{_format}",
-      "controller": "api_platform.action.patch (Mautic\\ReportBundle\\Entity\\Report)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PATCH"
       ],
@@ -5552,7 +5552,7 @@
     {
       "name": "_api_/reports/{id}{._format}_delete",
       "path": "/api/v2/reports/{id}.{_format}",
-      "controller": "api_platform.action.delete (Mautic\\ReportBundle\\Entity\\Report)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "DELETE"
       ],
@@ -5583,7 +5583,7 @@
     {
       "name": "_api_/sms{._format}_get_collection",
       "path": "/api/v2/sms.{_format}",
-      "controller": "api_platform.action.getcollection (Mautic\\SmsBundle\\Entity\\Sms)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -5618,7 +5618,7 @@
     {
       "name": "_api_/sms{._format}_post",
       "path": "/api/v2/sms.{_format}",
-      "controller": "api_platform.action.post (Mautic\\SmsBundle\\Entity\\Sms)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "POST"
       ],
@@ -5659,7 +5659,7 @@
     {
       "name": "_api_/sms/{id}{._format}_get",
       "path": "/api/v2/sms/{id}.{_format}",
-      "controller": "api_platform.action.get (Mautic\\SmsBundle\\Entity\\Sms)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -5694,7 +5694,7 @@
     {
       "name": "_api_/sms/{id}{._format}_put",
       "path": "/api/v2/sms/{id}.{_format}",
-      "controller": "api_platform.action.put (Mautic\\SmsBundle\\Entity\\Sms)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PUT"
       ],
@@ -5735,7 +5735,7 @@
     {
       "name": "_api_/sms/{id}{._format}_patch",
       "path": "/api/v2/sms/{id}.{_format}",
-      "controller": "api_platform.action.patch (Mautic\\SmsBundle\\Entity\\Sms)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PATCH"
       ],
@@ -5776,7 +5776,7 @@
     {
       "name": "_api_/sms/{id}{._format}_delete",
       "path": "/api/v2/sms/{id}.{_format}",
-      "controller": "api_platform.action.delete (Mautic\\SmsBundle\\Entity\\Sms)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "DELETE"
       ],
@@ -5811,7 +5811,7 @@
     {
       "name": "_api_/stages{._format}_get_collection",
       "path": "/api/v2/stages.{_format}",
-      "controller": "api_platform.action.getcollection (Mautic\\StageBundle\\Entity\\Stage)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -5845,7 +5845,7 @@
     {
       "name": "_api_/stages{._format}_post",
       "path": "/api/v2/stages.{_format}",
-      "controller": "api_platform.action.post (Mautic\\StageBundle\\Entity\\Stage)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "POST"
       ],
@@ -5885,7 +5885,7 @@
     {
       "name": "_api_/stages/{id}{._format}_get",
       "path": "/api/v2/stages/{id}.{_format}",
-      "controller": "api_platform.action.get (Mautic\\StageBundle\\Entity\\Stage)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -5919,7 +5919,7 @@
     {
       "name": "_api_/stages/{id}{._format}_put",
       "path": "/api/v2/stages/{id}.{_format}",
-      "controller": "api_platform.action.put (Mautic\\StageBundle\\Entity\\Stage)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PUT"
       ],
@@ -5959,7 +5959,7 @@
     {
       "name": "_api_/stages/{id}{._format}_patch",
       "path": "/api/v2/stages/{id}.{_format}",
-      "controller": "api_platform.action.patch (Mautic\\StageBundle\\Entity\\Stage)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PATCH"
       ],
@@ -5999,7 +5999,7 @@
     {
       "name": "_api_/stages/{id}{._format}_delete",
       "path": "/api/v2/stages/{id}.{_format}",
-      "controller": "api_platform.action.delete (Mautic\\StageBundle\\Entity\\Stage)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "DELETE"
       ],
@@ -6033,7 +6033,7 @@
     {
       "name": "_api_/permissions{._format}_get_collection",
       "path": "/api/v2/permissions.{_format}",
-      "controller": "api_platform.action.getcollection (Mautic\\UserBundle\\Entity\\Permission)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -6064,7 +6064,7 @@
     {
       "name": "_api_/permissions{._format}_post",
       "path": "/api/v2/permissions.{_format}",
-      "controller": "api_platform.action.post (Mautic\\UserBundle\\Entity\\Permission)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "POST"
       ],
@@ -6101,7 +6101,7 @@
     {
       "name": "_api_/permissions/{id}{._format}_get",
       "path": "/api/v2/permissions/{id}.{_format}",
-      "controller": "api_platform.action.get (Mautic\\UserBundle\\Entity\\Permission)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -6132,7 +6132,7 @@
     {
       "name": "_api_/permissions/{id}{._format}_put",
       "path": "/api/v2/permissions/{id}.{_format}",
-      "controller": "api_platform.action.put (Mautic\\UserBundle\\Entity\\Permission)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PUT"
       ],
@@ -6169,7 +6169,7 @@
     {
       "name": "_api_/permissions/{id}{._format}_patch",
       "path": "/api/v2/permissions/{id}.{_format}",
-      "controller": "api_platform.action.patch (Mautic\\UserBundle\\Entity\\Permission)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PATCH"
       ],
@@ -6206,7 +6206,7 @@
     {
       "name": "_api_/permissions/{id}{._format}_delete",
       "path": "/api/v2/permissions/{id}.{_format}",
-      "controller": "api_platform.action.delete (Mautic\\UserBundle\\Entity\\Permission)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "DELETE"
       ],
@@ -6237,7 +6237,7 @@
     {
       "name": "_api_/roles{._format}_get_collection",
       "path": "/api/v2/roles.{_format}",
-      "controller": "api_platform.action.getcollection (Mautic\\UserBundle\\Entity\\Role)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -6271,7 +6271,7 @@
     {
       "name": "_api_/roles{._format}_post",
       "path": "/api/v2/roles.{_format}",
-      "controller": "api_platform.action.post (Mautic\\UserBundle\\Entity\\Role)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "POST"
       ],
@@ -6311,7 +6311,7 @@
     {
       "name": "_api_/roles/{id}{._format}_get",
       "path": "/api/v2/roles/{id}.{_format}",
-      "controller": "api_platform.action.get (Mautic\\UserBundle\\Entity\\Role)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -6345,7 +6345,7 @@
     {
       "name": "_api_/roles/{id}{._format}_put",
       "path": "/api/v2/roles/{id}.{_format}",
-      "controller": "api_platform.action.put (Mautic\\UserBundle\\Entity\\Role)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PUT"
       ],
@@ -6385,7 +6385,7 @@
     {
       "name": "_api_/roles/{id}{._format}_patch",
       "path": "/api/v2/roles/{id}.{_format}",
-      "controller": "api_platform.action.patch (Mautic\\UserBundle\\Entity\\Role)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PATCH"
       ],
@@ -6425,7 +6425,7 @@
     {
       "name": "_api_/roles/{id}{._format}_delete",
       "path": "/api/v2/roles/{id}.{_format}",
-      "controller": "api_platform.action.delete (Mautic\\UserBundle\\Entity\\Role)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "DELETE"
       ],
@@ -6459,7 +6459,7 @@
     {
       "name": "_api_/users_get_collection",
       "path": "/api/v2/users",
-      "controller": "api_platform.action.getcollection (Mautic\\UserBundle\\Entity\\User)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -6488,7 +6488,7 @@
     {
       "name": "_api_/users_post",
       "path": "/api/v2/users",
-      "controller": "api_platform.action.post (Mautic\\UserBundle\\Entity\\User)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "POST"
       ],
@@ -6524,7 +6524,7 @@
     {
       "name": "_api_/users/{id}_get",
       "path": "/api/v2/users/{id}",
-      "controller": "api_platform.action.get (Mautic\\UserBundle\\Entity\\User)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -6553,7 +6553,7 @@
     {
       "name": "_api_/users/{id}_put",
       "path": "/api/v2/users/{id}",
-      "controller": "api_platform.action.put (Mautic\\UserBundle\\Entity\\User)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PUT"
       ],
@@ -6589,7 +6589,7 @@
     {
       "name": "_api_/users/{id}_patch",
       "path": "/api/v2/users/{id}",
-      "controller": "api_platform.action.patch (Mautic\\UserBundle\\Entity\\User)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PATCH"
       ],
@@ -6625,7 +6625,7 @@
     {
       "name": "_api_/users/{id}_delete",
       "path": "/api/v2/users/{id}",
-      "controller": "api_platform.action.delete (Mautic\\UserBundle\\Entity\\User)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "DELETE"
       ],
@@ -6654,7 +6654,7 @@
     {
       "name": "_api_/webhooks_get_collection",
       "path": "/api/v2/webhooks",
-      "controller": "api_platform.action.getcollection (Mautic\\WebhookBundle\\Entity\\Webhook)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -6686,7 +6686,7 @@
     {
       "name": "_api_/webhooks_post",
       "path": "/api/v2/webhooks",
-      "controller": "api_platform.action.post (Mautic\\WebhookBundle\\Entity\\Webhook)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "POST"
       ],
@@ -6724,7 +6724,7 @@
     {
       "name": "_api_/webhooks/{id}_get",
       "path": "/api/v2/webhooks/{id}",
-      "controller": "api_platform.action.get (Mautic\\WebhookBundle\\Entity\\Webhook)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "GET"
       ],
@@ -6756,7 +6756,7 @@
     {
       "name": "_api_/webhooks/{id}_put",
       "path": "/api/v2/webhooks/{id}",
-      "controller": "api_platform.action.put (Mautic\\WebhookBundle\\Entity\\Webhook)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PUT"
       ],
@@ -6794,7 +6794,7 @@
     {
       "name": "_api_/webhooks/{id}_patch",
       "path": "/api/v2/webhooks/{id}",
-      "controller": "api_platform.action.patch (Mautic\\WebhookBundle\\Entity\\Webhook)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "PATCH"
       ],
@@ -6832,7 +6832,7 @@
     {
       "name": "_api_/webhooks/{id}_delete",
       "path": "/api/v2/webhooks/{id}",
-      "controller": "api_platform.action.delete (Mautic\\WebhookBundle\\Entity\\Webhook)",
+      "controller": "api_platform.symfony.main_controller",
       "methods": [
         "DELETE"
       ],
@@ -9445,8 +9445,7 @@
       ],
       "defaults": {
         "_controller": "Mautic\\LeadBundle\\Controller\\Api\\FieldApiController::getEntitiesAction",
-        "_format": "json",
-        "object": "contact"
+        "_format": "json"
       },
       "group": "api",
       "origin": "config:standard_entity",
@@ -9470,8 +9469,7 @@
       },
       "defaults": {
         "_controller": "Mautic\\LeadBundle\\Controller\\Api\\FieldApiController::getEntityAction",
-        "_format": "json",
-        "object": "contact"
+        "_format": "json"
       },
       "group": "api",
       "origin": "config:standard_entity",
@@ -9492,8 +9490,7 @@
       ],
       "defaults": {
         "_controller": "Mautic\\LeadBundle\\Controller\\Api\\FieldApiController::newEntityAction",
-        "_format": "json",
-        "object": "contact"
+        "_format": "json"
       },
       "group": "api",
       "origin": "config:standard_entity",
@@ -9514,8 +9511,7 @@
       ],
       "defaults": {
         "_controller": "Mautic\\LeadBundle\\Controller\\Api\\FieldApiController::newEntitiesAction",
-        "_format": "json",
-        "object": "contact"
+        "_format": "json"
       },
       "group": "api",
       "origin": "config:standard_entity",
@@ -9536,8 +9532,7 @@
       ],
       "defaults": {
         "_controller": "Mautic\\LeadBundle\\Controller\\Api\\FieldApiController::editEntitiesAction",
-        "_format": "json",
-        "object": "contact"
+        "_format": "json"
       },
       "group": "api",
       "origin": "config:standard_entity",
@@ -9558,8 +9553,7 @@
       ],
       "defaults": {
         "_controller": "Mautic\\LeadBundle\\Controller\\Api\\FieldApiController::editEntitiesAction",
-        "_format": "json",
-        "object": "contact"
+        "_format": "json"
       },
       "group": "api",
       "origin": "config:standard_entity",
@@ -9583,8 +9577,7 @@
       },
       "defaults": {
         "_controller": "Mautic\\LeadBundle\\Controller\\Api\\FieldApiController::editEntityAction",
-        "_format": "json",
-        "object": "contact"
+        "_format": "json"
       },
       "group": "api",
       "origin": "config:standard_entity",
@@ -9608,8 +9601,7 @@
       },
       "defaults": {
         "_controller": "Mautic\\LeadBundle\\Controller\\Api\\FieldApiController::editEntityAction",
-        "_format": "json",
-        "object": "contact"
+        "_format": "json"
       },
       "group": "api",
       "origin": "config:standard_entity",
@@ -9630,8 +9622,7 @@
       ],
       "defaults": {
         "_controller": "Mautic\\LeadBundle\\Controller\\Api\\FieldApiController::deleteEntitiesAction",
-        "_format": "json",
-        "object": "contact"
+        "_format": "json"
       },
       "group": "api",
       "origin": "config:standard_entity",
@@ -9655,8 +9646,7 @@
       },
       "defaults": {
         "_controller": "Mautic\\LeadBundle\\Controller\\Api\\FieldApiController::deleteEntityAction",
-        "_format": "json",
-        "object": "contact"
+        "_format": "json"
       },
       "group": "api",
       "origin": "config:standard_entity",
@@ -11682,9 +11672,6 @@
       "bundle": "ProjectBundle",
       "order": 411,
       "note": "expanded from mautic_api_projectsstandard",
-      "extra": {
-        "methods": "GET"
-      },
       "source": {
         "file": "app/bundles/ProjectBundle/Config/config.php",
         "line": 12
@@ -11709,9 +11696,6 @@
       "bundle": "ProjectBundle",
       "order": 412,
       "note": "expanded from mautic_api_projectsstandard",
-      "extra": {
-        "methods": "GET"
-      },
       "source": {
         "file": "app/bundles/ProjectBundle/Config/config.php",
         "line": 12
@@ -11733,9 +11717,6 @@
       "bundle": "ProjectBundle",
       "order": 413,
       "note": "expanded from mautic_api_projectsstandard",
-      "extra": {
-        "methods": "GET"
-      },
       "source": {
         "file": "app/bundles/ProjectBundle/Config/config.php",
         "line": 12
@@ -11757,9 +11738,6 @@
       "bundle": "ProjectBundle",
       "order": 414,
       "note": "expanded from mautic_api_projectsstandard",
-      "extra": {
-        "methods": "GET"
-      },
       "source": {
         "file": "app/bundles/ProjectBundle/Config/config.php",
         "line": 12
@@ -11781,9 +11759,6 @@
       "bundle": "ProjectBundle",
       "order": 415,
       "note": "expanded from mautic_api_projectsstandard",
-      "extra": {
-        "methods": "GET"
-      },
       "source": {
         "file": "app/bundles/ProjectBundle/Config/config.php",
         "line": 12
@@ -11805,9 +11780,6 @@
       "bundle": "ProjectBundle",
       "order": 416,
       "note": "expanded from mautic_api_projectsstandard",
-      "extra": {
-        "methods": "GET"
-      },
       "source": {
         "file": "app/bundles/ProjectBundle/Config/config.php",
         "line": 12
@@ -11832,9 +11804,6 @@
       "bundle": "ProjectBundle",
       "order": 417,
       "note": "expanded from mautic_api_projectsstandard",
-      "extra": {
-        "methods": "GET"
-      },
       "source": {
         "file": "app/bundles/ProjectBundle/Config/config.php",
         "line": 12
@@ -11859,9 +11828,6 @@
       "bundle": "ProjectBundle",
       "order": 418,
       "note": "expanded from mautic_api_projectsstandard",
-      "extra": {
-        "methods": "GET"
-      },
       "source": {
         "file": "app/bundles/ProjectBundle/Config/config.php",
         "line": 12
@@ -11883,9 +11849,6 @@
       "bundle": "ProjectBundle",
       "order": 419,
       "note": "expanded from mautic_api_projectsstandard",
-      "extra": {
-        "methods": "GET"
-      },
       "source": {
         "file": "app/bundles/ProjectBundle/Config/config.php",
         "line": 12
@@ -11910,9 +11873,6 @@
       "bundle": "ProjectBundle",
       "order": 420,
       "note": "expanded from mautic_api_projectsstandard",
-      "extra": {
-        "methods": "GET"
-      },
       "source": {
         "file": "app/bundles/ProjectBundle/Config/config.php",
         "line": 12
@@ -14589,7 +14549,8 @@
       },
       "defaults": {
         "_controller": "Mautic\\CampaignBundle\\Controller\\Api\\EventLogApiController::getContactEventsAction",
-        "_format": "json"
+        "_format": "json",
+        "campaignId": null
       },
       "group": "attribute",
       "origin": "attribute",
@@ -15188,7 +15149,8 @@
       "controller": "Mautic\\LeadBundle\\Controller\\LeadController::downloadExportAction",
       "methods": null,
       "defaults": {
-        "_controller": "Mautic\\LeadBundle\\Controller\\LeadController::downloadExportAction"
+        "_controller": "Mautic\\LeadBundle\\Controller\\LeadController::downloadExportAction",
+        "fileName": ""
       },
       "group": "attribute",
       "origin": "attribute",
@@ -15305,6 +15267,8 @@
       },
       "defaults": {
         "_controller": "Mautic\\CampaignBundle\\Controller\\CampaignMetricsController::emailWeekdaysAction",
+        "dateFrom": "",
+        "dateTo": "",
         "objectId": 0
       },
       "group": "attribute",
@@ -15326,6 +15290,8 @@
       },
       "defaults": {
         "_controller": "Mautic\\CampaignBundle\\Controller\\CampaignMetricsController::emailHoursAction",
+        "dateFrom": "",
+        "dateTo": "",
         "objectId": 0
       },
       "group": "attribute",
@@ -15476,7 +15442,8 @@
       },
       "defaults": {
         "_controller": "Mautic\\FormBundle\\Controller\\Api\\SubmissionApiController::getEntitiesAction",
-        "_format": "json"
+        "_format": "json",
+        "formId": null
       },
       "group": "attribute",
       "origin": "attribute",
@@ -15678,7 +15645,9 @@
       },
       "defaults": {
         "_controller": "Mautic\\FormBundle\\Controller\\Api\\SubmissionApiController::getEntityAction",
-        "_format": "json"
+        "_format": "json",
+        "formId": null,
+        "submissionId": null
       },
       "group": "attribute",
       "origin": "attribute",
@@ -16910,6 +16879,7 @@
       },
       "defaults": {
         "_controller": "Mautic\\LeadBundle\\Controller\\NoteController::executeNoteAction",
+        "leadId": 0,
         "objectId": 0
       },
       "group": "attribute",
@@ -18525,6 +18495,8 @@
       },
       "defaults": {
         "_controller": "Mautic\\CampaignBundle\\Controller\\CampaignMapStatsController::viewAction",
+        "dateFrom": "",
+        "dateTo": "",
         "objectId": 0
       },
       "group": "attribute",
@@ -18641,6 +18613,8 @@
       },
       "defaults": {
         "_controller": "Mautic\\EmailBundle\\Controller\\EmailGraphStatsController::viewAction",
+        "dateFrom": null,
+        "dateTo": null,
         "objectId": 0
       },
       "group": "attribute",
@@ -18662,6 +18636,8 @@
       },
       "defaults": {
         "_controller": "Mautic\\EmailBundle\\Controller\\EmailMapStatsController::viewAction",
+        "dateFrom": "",
+        "dateTo": "",
         "objectId": 0
       },
       "group": "attribute",
