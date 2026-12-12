@@ -1,0 +1,14 @@
+// Package store holds the SQL of the {{.Name}} module. Use goqu and
+// db.T("table") for each table name, so that db_table_prefix applies. The
+// module reads and writes only the tables that it owns (architecture rule 5).
+package store
+
+import "mauticgo/internal/platform/db"
+
+// Store gives the data access of the module.
+type Store struct {
+	db *db.DB
+}
+
+// New returns a Store.
+func New(d *db.DB) *Store { return &Store{db: d} }

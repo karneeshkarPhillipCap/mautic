@@ -1,0 +1,73 @@
+# Mautic PHP reference environment.
+# Run it through ./up.sh. The project name keeps it apart from every other compose project on the host.
+name: mautic-ref
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        UID: ${REF_UID:-1000}
+        GID: ${REF_GID:-1000}
+    image: mautic-ref-web:php8.4
+    depends_on:
+      db:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    ports:
+      - "127.0.0.1:18500:18500"
+    volumes:
+      # The repo root (two levels up from port/ref) is the Apache document root.
+      - ../..:/var/www/html
+      # Uploads go to port/ref/state/files, not to media/files of the checkout.
+      - ./state/files:/var/www/html/media/files
+      - composer-cache:/home/mautic/.composer
+      - npm-cache:/home/mautic/.npm
+    environment:
+      TZ: UTC
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost:18500/robots.txt"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  db:
+    image: mariadb:10.11.19@sha256:e5fe75b2b9de0eb9f6f9a4d9c97272fb3a7480e389ccd487a786bab2a12cc0d7
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-time-zone=+00:00
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: mautic
+      MARIADB_USER: mautic
+      MARIADB_PASSWORD: mautic
+      TZ: UTC
+    ports:
+      - "127.0.0.1:13306:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+
+  mailpit:
+    image: axllent/mailpit:v1.34.0@sha256:23a2ef85bc50853ab3093645d1d64679afd8887e89da5e48a88940c172591a4e
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: "1"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "1"
+      MP_MAX_MESSAGES: "5000"
+      TZ: UTC
+    ports:
+      - "127.0.0.1:18525:8025"
+      - "127.0.0.1:11025:1025"
+
+volumes:
+  db-data:
+  composer-cache:
+  npm-cache:

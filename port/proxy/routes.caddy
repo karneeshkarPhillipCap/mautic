@@ -1,0 +1,10 @@
+# Route groups that moved from PHP to the Go backend.
+# Format: one route group per line, as `import go_route <path pattern> [<path pattern> ...]`.
+# A pattern is a Caddy path matcher: `/x/*` matches everything below /x/, but not /x itself.
+# To match /x and everything below it, write `import go_route /x /x/*`.
+# Matching is case-insensitive.
+# Do not write the same first pattern twice: Caddy then refuses the config.
+# Rollback of one group: delete its line, then run `./run.sh reload`.
+# An empty file (or only comments) is valid and sends all requests to PHP.
+
+import go_route /_go/*

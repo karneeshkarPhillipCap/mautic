@@ -1,0 +1,15 @@
+// Package http holds the HTTP handlers of the {{.Name}} module.
+package http
+
+import (
+	"github.com/go-chi/chi/v5"
+
+	"{{.Import}}/internal/service"
+)
+
+// Routes gives the routes of the module route group. Use the PHP paths and
+// the PHP response bodies, because the proxy sends the same URLs here.
+func Routes(svc *service.Service) func(chi.Router) {
+	_ = svc
+	return func(r chi.Router) {}
+}

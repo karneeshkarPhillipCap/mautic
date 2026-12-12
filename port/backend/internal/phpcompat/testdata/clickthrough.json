@@ -1,0 +1,2321 @@
+{
+    "generator": "gen.php",
+    "php_version": "8.4.28",
+    "encode": [
+        {
+            "name": "empty",
+            "desc": {
+                "t": "a",
+                "e": []
+            },
+            "out": "YTowOnt9"
+        },
+        {
+            "name": "email hit",
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "s": "c291cmNl"
+                        },
+                        {
+                            "t": "a",
+                            "e": [
+                                [
+                                    {
+                                        "i": "0"
+                                    },
+                                    {
+                                        "t": "s",
+                                        "v": "ZW1haWw="
+                                    }
+                                ],
+                                [
+                                    {
+                                        "i": "1"
+                                    },
+                                    {
+                                        "t": "i",
+                                        "v": "12"
+                                    }
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        {
+                            "s": "ZW1haWw="
+                        },
+                        {
+                            "t": "i",
+                            "v": "12"
+                        }
+                    ],
+                    [
+                        {
+                            "s": "c3RhdA=="
+                        },
+                        {
+                            "t": "s",
+                            "v": "NWYxZTJkM2M0YjVhNg=="
+                        }
+                    ],
+                    [
+                        {
+                            "s": "bGVhZA=="
+                        },
+                        {
+                            "t": "i",
+                            "v": "34"
+                        }
+                    ],
+                    [
+                        {
+                            "s": "Y2hhbm5lbA=="
+                        },
+                        {
+                            "t": "a",
+                            "e": [
+                                [
+                                    {
+                                        "s": "ZW1haWw="
+                                    },
+                                    {
+                                        "t": "i",
+                                        "v": "12"
+                                    }
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        {
+                            "s": "dXRtVGFncw=="
+                        },
+                        {
+                            "t": "a",
+                            "e": [
+                                [
+                                    {
+                                        "s": "dXRtU291cmNl"
+                                    },
+                                    {
+                                        "t": "N"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "s": "dXRtQ2FtcGFpZ24="
+                                    },
+                                    {
+                                        "t": "s",
+                                        "v": "U3ByaW5nIDIwMjY="
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            },
+            "out": "YTo2OntzOjY6InNvdXJjZSI7YToyOntpOjA7czo1OiJlbWFpbCI7aToxO2k6MTI7fXM6NToiZW1haWwiO2k6MTI7czo0OiJzdGF0IjtzOjEzOiI1ZjFlMmQzYzRiNWE2IjtzOjQ6ImxlYWQiO2k6MzQ7czo3OiJjaGFubmVsIjthOjE6e3M6NToiZW1haWwiO2k6MTI7fXM6NzoidXRtVGFncyI7YToyOntzOjk6InV0bVNvdXJjZSI7TjtzOjExOiJ1dG1DYW1wYWlnbiI7czoxMToiU3ByaW5nIDIwMjYiO319"
+        },
+        {
+            "name": "sent time",
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "s": "c2VudF90aW1l"
+                        },
+                        {
+                            "t": "i",
+                            "v": "1765400000"
+                        }
+                    ]
+                ]
+            },
+            "out": "YToxOntzOjk6InNlbnRfdGltZSI7aToxNzY1NDAwMDAwO30%3D"
+        },
+        {
+            "name": "plus slash",
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "s": "c291cmNl"
+                        },
+                        {
+                            "t": "a",
+                            "e": [
+                                [
+                                    {
+                                        "i": "0"
+                                    },
+                                    {
+                                        "t": "s",
+                                        "v": "ZW1haWw="
+                                    }
+                                ],
+                                [
+                                    {
+                                        "i": "1"
+                                    },
+                                    {
+                                        "t": "i",
+                                        "v": "0"
+                                    }
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        {
+                            "s": "ZW1haWw="
+                        },
+                        {
+                            "t": "i",
+                            "v": "0"
+                        }
+                    ],
+                    [
+                        {
+                            "s": "c3RhdA=="
+                        },
+                        {
+                            "t": "s",
+                            "v": "YWJjMGRlZn4+Pw=="
+                        }
+                    ]
+                ]
+            },
+            "out": "YTozOntzOjY6InNvdXJjZSI7YToyOntpOjA7czo1OiJlbWFpbCI7aToxO2k6MDt9czo1OiJlbWFpbCI7aTowO3M6NDoic3RhdCI7czoxMDoiYWJjMGRlZn4%2BPyI7fQ%3D%3D"
+        },
+        {
+            "name": "unicode",
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "s": "0LrQu9GO0Yc="
+                        },
+                        {
+                            "t": "s",
+                            "v": "0LfQvdCw0YfQtdC90LjQtQ=="
+                        }
+                    ],
+                    [
+                        {
+                            "s": "ZW1vamk="
+                        },
+                        {
+                            "t": "s",
+                            "v": "8J+OiQ=="
+                        }
+                    ],
+                    [
+                        {
+                            "s": "d3M="
+                        },
+                        {
+                            "t": "s",
+                            "v": "IGEgYgk="
+                        }
+                    ]
+                ]
+            },
+            "out": "YTozOntzOjg6ItC60LvRjtGHIjtzOjE2OiLQt9C90LDRh9C10L3QuNC1IjtzOjU6ImVtb2ppIjtzOjQ6IvCfjokiO3M6Mjoid3MiO3M6NToiIGEgYgkiO30%3D"
+        },
+        {
+            "name": "nested",
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "s": "YQ=="
+                        },
+                        {
+                            "t": "a",
+                            "e": [
+                                [
+                                    {
+                                        "s": "Yg=="
+                                    },
+                                    {
+                                        "t": "a",
+                                        "e": [
+                                            [
+                                                {
+                                                    "s": "Yw=="
+                                                },
+                                                {
+                                                    "t": "a",
+                                                    "e": [
+                                                        [
+                                                            {
+                                                                "i": "0"
+                                                            },
+                                                            {
+                                                                "t": "i",
+                                                                "v": "1"
+                                                            }
+                                                        ],
+                                                        [
+                                                            {
+                                                                "i": "1"
+                                                            },
+                                                            {
+                                                                "t": "d",
+                                                                "v": "4004000000000000"
+                                                            }
+                                                        ],
+                                                        [
+                                                            {
+                                                                "i": "2"
+                                                            },
+                                                            {
+                                                                "t": "b",
+                                                                "v": true
+                                                            }
+                                                        ],
+                                                        [
+                                                            {
+                                                                "i": "3"
+                                                            },
+                                                            {
+                                                                "t": "N"
+                                                            }
+                                                        ]
+                                                    ]
+                                                }
+                                            ]
+                                        ]
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            },
+            "out": "YToxOntzOjE6ImEiO2E6MTp7czoxOiJiIjthOjE6e3M6MToiYyI7YTo0OntpOjA7aToxO2k6MTtkOjIuNTtpOjI7YjoxO2k6MztOO319fX0%3D"
+        },
+        {
+            "name": "focus",
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "s": "c291cmNl"
+                        },
+                        {
+                            "t": "a",
+                            "e": [
+                                [
+                                    {
+                                        "i": "0"
+                                    },
+                                    {
+                                        "t": "s",
+                                        "v": "Zm9jdXM="
+                                    }
+                                ],
+                                [
+                                    {
+                                        "i": "1"
+                                    },
+                                    {
+                                        "t": "i",
+                                        "v": "3"
+                                    }
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        {
+                            "s": "Zm9jdXNfaWQ="
+                        },
+                        {
+                            "t": "i",
+                            "v": "3"
+                        }
+                    ],
+                    [
+                        {
+                            "s": "bGVhZA=="
+                        },
+                        {
+                            "t": "s",
+                            "v": "OQ=="
+                        }
+                    ]
+                ]
+            },
+            "out": "YTozOntzOjY6InNvdXJjZSI7YToyOntpOjA7czo1OiJmb2N1cyI7aToxO2k6Mzt9czo4OiJmb2N1c19pZCI7aTozO3M6NDoibGVhZCI7czoxOiI5Ijt9"
+        }
+    ],
+    "decode": [
+        {
+            "name": "empty raw",
+            "in": "YTowOnt9",
+            "url_decode": true,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": []
+            }
+        },
+        {
+            "name": "empty raw no-urldecode",
+            "in": "YTowOnt9",
+            "url_decode": false,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": []
+            }
+        },
+        {
+            "name": "empty after parse_str",
+            "in": "YTowOnt9",
+            "url_decode": true,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": []
+            }
+        },
+        {
+            "name": "empty after parse_str no-urldecode",
+            "in": "YTowOnt9",
+            "url_decode": false,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": []
+            }
+        },
+        {
+            "name": "email hit raw",
+            "in": "YTo2OntzOjY6InNvdXJjZSI7YToyOntpOjA7czo1OiJlbWFpbCI7aToxO2k6MTI7fXM6NToiZW1haWwiO2k6MTI7czo0OiJzdGF0IjtzOjEzOiI1ZjFlMmQzYzRiNWE2IjtzOjQ6ImxlYWQiO2k6MzQ7czo3OiJjaGFubmVsIjthOjE6e3M6NToiZW1haWwiO2k6MTI7fXM6NzoidXRtVGFncyI7YToyOntzOjk6InV0bVNvdXJjZSI7TjtzOjExOiJ1dG1DYW1wYWlnbiI7czoxMToiU3ByaW5nIDIwMjYiO319",
+            "url_decode": true,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "s": "c291cmNl"
+                        },
+                        {
+                            "t": "a",
+                            "e": [
+                                [
+                                    {
+                                        "i": "0"
+                                    },
+                                    {
+                                        "t": "s",
+                                        "v": "ZW1haWw="
+                                    }
+                                ],
+                                [
+                                    {
+                                        "i": "1"
+                                    },
+                                    {
+                                        "t": "i",
+                                        "v": "12"
+                                    }
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        {
+                            "s": "ZW1haWw="
+                        },
+                        {
+                            "t": "i",
+                            "v": "12"
+                        }
+                    ],
+                    [
+                        {
+                            "s": "c3RhdA=="
+                        },
+                        {
+                            "t": "s",
+                            "v": "NWYxZTJkM2M0YjVhNg=="
+                        }
+                    ],
+                    [
+                        {
+                            "s": "bGVhZA=="
+                        },
+                        {
+                            "t": "i",
+                            "v": "34"
+                        }
+                    ],
+                    [
+                        {
+                            "s": "Y2hhbm5lbA=="
+                        },
+                        {
+                            "t": "a",
+                            "e": [
+                                [
+                                    {
+                                        "s": "ZW1haWw="
+                                    },
+                                    {
+                                        "t": "i",
+                                        "v": "12"
+                                    }
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        {
+                            "s": "dXRtVGFncw=="
+                        },
+                        {
+                            "t": "a",
+                            "e": [
+                                [
+                                    {
+                                        "s": "dXRtU291cmNl"
+                                    },
+                                    {
+                                        "t": "N"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "s": "dXRtQ2FtcGFpZ24="
+                                    },
+                                    {
+                                        "t": "s",
+                                        "v": "U3ByaW5nIDIwMjY="
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "email hit raw no-urldecode",
+            "in": "YTo2OntzOjY6InNvdXJjZSI7YToyOntpOjA7czo1OiJlbWFpbCI7aToxO2k6MTI7fXM6NToiZW1haWwiO2k6MTI7czo0OiJzdGF0IjtzOjEzOiI1ZjFlMmQzYzRiNWE2IjtzOjQ6ImxlYWQiO2k6MzQ7czo3OiJjaGFubmVsIjthOjE6e3M6NToiZW1haWwiO2k6MTI7fXM6NzoidXRtVGFncyI7YToyOntzOjk6InV0bVNvdXJjZSI7TjtzOjExOiJ1dG1DYW1wYWlnbiI7czoxMToiU3ByaW5nIDIwMjYiO319",
+            "url_decode": false,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "s": "c291cmNl"
+                        },
+                        {
+                            "t": "a",
+                            "e": [
+                                [
+                                    {
+                                        "i": "0"
+                                    },
+                                    {
+                                        "t": "s",
+                                        "v": "ZW1haWw="
+                                    }
+                                ],
+                                [
+                                    {
+                                        "i": "1"
+                                    },
+                                    {
+                                        "t": "i",
+                                        "v": "12"
+                                    }
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        {
+                            "s": "ZW1haWw="
+                        },
+                        {
+                            "t": "i",
+                            "v": "12"
+                        }
+                    ],
+                    [
+                        {
+                            "s": "c3RhdA=="
+                        },
+                        {
+                            "t": "s",
+                            "v": "NWYxZTJkM2M0YjVhNg=="
+                        }
+                    ],
+                    [
+                        {
+                            "s": "bGVhZA=="
+                        },
+                        {
+                            "t": "i",
+                            "v": "34"
+                        }
+                    ],
+                    [
+                        {
+                            "s": "Y2hhbm5lbA=="
+                        },
+                        {
+                            "t": "a",
+                            "e": [
+                                [
+                                    {
+                                        "s": "ZW1haWw="
+                                    },
+                                    {
+                                        "t": "i",
+                                        "v": "12"
+                                    }
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        {
+                            "s": "dXRtVGFncw=="
+                        },
+                        {
+                            "t": "a",
+                            "e": [
+                                [
+                                    {
+                                        "s": "dXRtU291cmNl"
+                                    },
+                                    {
+                                        "t": "N"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "s": "dXRtQ2FtcGFpZ24="
+                                    },
+                                    {
+                                        "t": "s",
+                                        "v": "U3ByaW5nIDIwMjY="
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "email hit after parse_str",
+            "in": "YTo2OntzOjY6InNvdXJjZSI7YToyOntpOjA7czo1OiJlbWFpbCI7aToxO2k6MTI7fXM6NToiZW1haWwiO2k6MTI7czo0OiJzdGF0IjtzOjEzOiI1ZjFlMmQzYzRiNWE2IjtzOjQ6ImxlYWQiO2k6MzQ7czo3OiJjaGFubmVsIjthOjE6e3M6NToiZW1haWwiO2k6MTI7fXM6NzoidXRtVGFncyI7YToyOntzOjk6InV0bVNvdXJjZSI7TjtzOjExOiJ1dG1DYW1wYWlnbiI7czoxMToiU3ByaW5nIDIwMjYiO319",
+            "url_decode": true,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "s": "c291cmNl"
+                        },
+                        {
+                            "t": "a",
+                            "e": [
+                                [
+                                    {
+                                        "i": "0"
+                                    },
+                                    {
+                                        "t": "s",
+                                        "v": "ZW1haWw="
+                                    }
+                                ],
+                                [
+                                    {
+                                        "i": "1"
+                                    },
+                                    {
+                                        "t": "i",
+                                        "v": "12"
+                                    }
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        {
+                            "s": "ZW1haWw="
+                        },
+                        {
+                            "t": "i",
+                            "v": "12"
+                        }
+                    ],
+                    [
+                        {
+                            "s": "c3RhdA=="
+                        },
+                        {
+                            "t": "s",
+                            "v": "NWYxZTJkM2M0YjVhNg=="
+                        }
+                    ],
+                    [
+                        {
+                            "s": "bGVhZA=="
+                        },
+                        {
+                            "t": "i",
+                            "v": "34"
+                        }
+                    ],
+                    [
+                        {
+                            "s": "Y2hhbm5lbA=="
+                        },
+                        {
+                            "t": "a",
+                            "e": [
+                                [
+                                    {
+                                        "s": "ZW1haWw="
+                                    },
+                                    {
+                                        "t": "i",
+                                        "v": "12"
+                                    }
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        {
+                            "s": "dXRtVGFncw=="
+                        },
+                        {
+                            "t": "a",
+                            "e": [
+                                [
+                                    {
+                                        "s": "dXRtU291cmNl"
+                                    },
+                                    {
+                                        "t": "N"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "s": "dXRtQ2FtcGFpZ24="
+                                    },
+                                    {
+                                        "t": "s",
+                                        "v": "U3ByaW5nIDIwMjY="
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "email hit after parse_str no-urldecode",
+            "in": "YTo2OntzOjY6InNvdXJjZSI7YToyOntpOjA7czo1OiJlbWFpbCI7aToxO2k6MTI7fXM6NToiZW1haWwiO2k6MTI7czo0OiJzdGF0IjtzOjEzOiI1ZjFlMmQzYzRiNWE2IjtzOjQ6ImxlYWQiO2k6MzQ7czo3OiJjaGFubmVsIjthOjE6e3M6NToiZW1haWwiO2k6MTI7fXM6NzoidXRtVGFncyI7YToyOntzOjk6InV0bVNvdXJjZSI7TjtzOjExOiJ1dG1DYW1wYWlnbiI7czoxMToiU3ByaW5nIDIwMjYiO319",
+            "url_decode": false,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "s": "c291cmNl"
+                        },
+                        {
+                            "t": "a",
+                            "e": [
+                                [
+                                    {
+                                        "i": "0"
+                                    },
+                                    {
+                                        "t": "s",
+                                        "v": "ZW1haWw="
+                                    }
+                                ],
+                                [
+                                    {
+                                        "i": "1"
+                                    },
+                                    {
+                                        "t": "i",
+                                        "v": "12"
+                                    }
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        {
+                            "s": "ZW1haWw="
+                        },
+                        {
+                            "t": "i",
+                            "v": "12"
+                        }
+                    ],
+                    [
+                        {
+                            "s": "c3RhdA=="
+                        },
+                        {
+                            "t": "s",
+                            "v": "NWYxZTJkM2M0YjVhNg=="
+                        }
+                    ],
+                    [
+                        {
+                            "s": "bGVhZA=="
+                        },
+                        {
+                            "t": "i",
+                            "v": "34"
+                        }
+                    ],
+                    [
+                        {
+                            "s": "Y2hhbm5lbA=="
+                        },
+                        {
+                            "t": "a",
+                            "e": [
+                                [
+                                    {
+                                        "s": "ZW1haWw="
+                                    },
+                                    {
+                                        "t": "i",
+                                        "v": "12"
+                                    }
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        {
+                            "s": "dXRtVGFncw=="
+                        },
+                        {
+                            "t": "a",
+                            "e": [
+                                [
+                                    {
+                                        "s": "dXRtU291cmNl"
+                                    },
+                                    {
+                                        "t": "N"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "s": "dXRtQ2FtcGFpZ24="
+                                    },
+                                    {
+                                        "t": "s",
+                                        "v": "U3ByaW5nIDIwMjY="
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "sent time raw",
+            "in": "YToxOntzOjk6InNlbnRfdGltZSI7aToxNzY1NDAwMDAwO30%3D",
+            "url_decode": true,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "s": "c2VudF90aW1l"
+                        },
+                        {
+                            "t": "i",
+                            "v": "1765400000"
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "sent time raw no-urldecode",
+            "in": "YToxOntzOjk6InNlbnRfdGltZSI7aToxNzY1NDAwMDAwO30%3D",
+            "url_decode": false,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "s": "c2VudF90aW1l"
+                        },
+                        {
+                            "t": "i",
+                            "v": "1765400000"
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "sent time after parse_str",
+            "in": "YToxOntzOjk6InNlbnRfdGltZSI7aToxNzY1NDAwMDAwO30=",
+            "url_decode": true,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "s": "c2VudF90aW1l"
+                        },
+                        {
+                            "t": "i",
+                            "v": "1765400000"
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "sent time after parse_str no-urldecode",
+            "in": "YToxOntzOjk6InNlbnRfdGltZSI7aToxNzY1NDAwMDAwO30=",
+            "url_decode": false,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "s": "c2VudF90aW1l"
+                        },
+                        {
+                            "t": "i",
+                            "v": "1765400000"
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "plus slash raw",
+            "in": "YTozOntzOjY6InNvdXJjZSI7YToyOntpOjA7czo1OiJlbWFpbCI7aToxO2k6MDt9czo1OiJlbWFpbCI7aTowO3M6NDoic3RhdCI7czoxMDoiYWJjMGRlZn4%2BPyI7fQ%3D%3D",
+            "url_decode": true,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "s": "c291cmNl"
+                        },
+                        {
+                            "t": "a",
+                            "e": [
+                                [
+                                    {
+                                        "i": "0"
+                                    },
+                                    {
+                                        "t": "s",
+                                        "v": "ZW1haWw="
+                                    }
+                                ],
+                                [
+                                    {
+                                        "i": "1"
+                                    },
+                                    {
+                                        "t": "i",
+                                        "v": "0"
+                                    }
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        {
+                            "s": "ZW1haWw="
+                        },
+                        {
+                            "t": "i",
+                            "v": "0"
+                        }
+                    ],
+                    [
+                        {
+                            "s": "c3RhdA=="
+                        },
+                        {
+                            "t": "s",
+                            "v": "YWJjMGRlZn4+Pw=="
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "plus slash raw no-urldecode",
+            "in": "YTozOntzOjY6InNvdXJjZSI7YToyOntpOjA7czo1OiJlbWFpbCI7aToxO2k6MDt9czo1OiJlbWFpbCI7aTowO3M6NDoic3RhdCI7czoxMDoiYWJjMGRlZn4%2BPyI7fQ%3D%3D",
+            "url_decode": false,
+            "ok": false,
+            "error": "PhpCompatFixture\\InvalidDecodedStringException"
+        },
+        {
+            "name": "plus slash after parse_str",
+            "in": "YTozOntzOjY6InNvdXJjZSI7YToyOntpOjA7czo1OiJlbWFpbCI7aToxO2k6MDt9czo1OiJlbWFpbCI7aTowO3M6NDoic3RhdCI7czoxMDoiYWJjMGRlZn4+PyI7fQ==",
+            "url_decode": true,
+            "ok": false,
+            "error": "PhpCompatFixture\\InvalidDecodedStringException"
+        },
+        {
+            "name": "plus slash after parse_str no-urldecode",
+            "in": "YTozOntzOjY6InNvdXJjZSI7YToyOntpOjA7czo1OiJlbWFpbCI7aToxO2k6MDt9czo1OiJlbWFpbCI7aTowO3M6NDoic3RhdCI7czoxMDoiYWJjMGRlZn4+PyI7fQ==",
+            "url_decode": false,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "s": "c291cmNl"
+                        },
+                        {
+                            "t": "a",
+                            "e": [
+                                [
+                                    {
+                                        "i": "0"
+                                    },
+                                    {
+                                        "t": "s",
+                                        "v": "ZW1haWw="
+                                    }
+                                ],
+                                [
+                                    {
+                                        "i": "1"
+                                    },
+                                    {
+                                        "t": "i",
+                                        "v": "0"
+                                    }
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        {
+                            "s": "ZW1haWw="
+                        },
+                        {
+                            "t": "i",
+                            "v": "0"
+                        }
+                    ],
+                    [
+                        {
+                            "s": "c3RhdA=="
+                        },
+                        {
+                            "t": "s",
+                            "v": "YWJjMGRlZn4+Pw=="
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "unicode raw",
+            "in": "YTozOntzOjg6ItC60LvRjtGHIjtzOjE2OiLQt9C90LDRh9C10L3QuNC1IjtzOjU6ImVtb2ppIjtzOjQ6IvCfjokiO3M6Mjoid3MiO3M6NToiIGEgYgkiO30%3D",
+            "url_decode": true,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "s": "0LrQu9GO0Yc="
+                        },
+                        {
+                            "t": "s",
+                            "v": "0LfQvdCw0YfQtdC90LjQtQ=="
+                        }
+                    ],
+                    [
+                        {
+                            "s": "ZW1vamk="
+                        },
+                        {
+                            "t": "s",
+                            "v": "8J+OiQ=="
+                        }
+                    ],
+                    [
+                        {
+                            "s": "d3M="
+                        },
+                        {
+                            "t": "s",
+                            "v": "IGEgYgk="
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "unicode raw no-urldecode",
+            "in": "YTozOntzOjg6ItC60LvRjtGHIjtzOjE2OiLQt9C90LDRh9C10L3QuNC1IjtzOjU6ImVtb2ppIjtzOjQ6IvCfjokiO3M6Mjoid3MiO3M6NToiIGEgYgkiO30%3D",
+            "url_decode": false,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "s": "0LrQu9GO0Yc="
+                        },
+                        {
+                            "t": "s",
+                            "v": "0LfQvdCw0YfQtdC90LjQtQ=="
+                        }
+                    ],
+                    [
+                        {
+                            "s": "ZW1vamk="
+                        },
+                        {
+                            "t": "s",
+                            "v": "8J+OiQ=="
+                        }
+                    ],
+                    [
+                        {
+                            "s": "d3M="
+                        },
+                        {
+                            "t": "s",
+                            "v": "IGEgYgk="
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "unicode after parse_str",
+            "in": "YTozOntzOjg6ItC60LvRjtGHIjtzOjE2OiLQt9C90LDRh9C10L3QuNC1IjtzOjU6ImVtb2ppIjtzOjQ6IvCfjokiO3M6Mjoid3MiO3M6NToiIGEgYgkiO30=",
+            "url_decode": true,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "s": "0LrQu9GO0Yc="
+                        },
+                        {
+                            "t": "s",
+                            "v": "0LfQvdCw0YfQtdC90LjQtQ=="
+                        }
+                    ],
+                    [
+                        {
+                            "s": "ZW1vamk="
+                        },
+                        {
+                            "t": "s",
+                            "v": "8J+OiQ=="
+                        }
+                    ],
+                    [
+                        {
+                            "s": "d3M="
+                        },
+                        {
+                            "t": "s",
+                            "v": "IGEgYgk="
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "unicode after parse_str no-urldecode",
+            "in": "YTozOntzOjg6ItC60LvRjtGHIjtzOjE2OiLQt9C90LDRh9C10L3QuNC1IjtzOjU6ImVtb2ppIjtzOjQ6IvCfjokiO3M6Mjoid3MiO3M6NToiIGEgYgkiO30=",
+            "url_decode": false,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "s": "0LrQu9GO0Yc="
+                        },
+                        {
+                            "t": "s",
+                            "v": "0LfQvdCw0YfQtdC90LjQtQ=="
+                        }
+                    ],
+                    [
+                        {
+                            "s": "ZW1vamk="
+                        },
+                        {
+                            "t": "s",
+                            "v": "8J+OiQ=="
+                        }
+                    ],
+                    [
+                        {
+                            "s": "d3M="
+                        },
+                        {
+                            "t": "s",
+                            "v": "IGEgYgk="
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "nested raw",
+            "in": "YToxOntzOjE6ImEiO2E6MTp7czoxOiJiIjthOjE6e3M6MToiYyI7YTo0OntpOjA7aToxO2k6MTtkOjIuNTtpOjI7YjoxO2k6MztOO319fX0%3D",
+            "url_decode": true,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "s": "YQ=="
+                        },
+                        {
+                            "t": "a",
+                            "e": [
+                                [
+                                    {
+                                        "s": "Yg=="
+                                    },
+                                    {
+                                        "t": "a",
+                                        "e": [
+                                            [
+                                                {
+                                                    "s": "Yw=="
+                                                },
+                                                {
+                                                    "t": "a",
+                                                    "e": [
+                                                        [
+                                                            {
+                                                                "i": "0"
+                                                            },
+                                                            {
+                                                                "t": "i",
+                                                                "v": "1"
+                                                            }
+                                                        ],
+                                                        [
+                                                            {
+                                                                "i": "1"
+                                                            },
+                                                            {
+                                                                "t": "d",
+                                                                "v": "4004000000000000"
+                                                            }
+                                                        ],
+                                                        [
+                                                            {
+                                                                "i": "2"
+                                                            },
+                                                            {
+                                                                "t": "b",
+                                                                "v": true
+                                                            }
+                                                        ],
+                                                        [
+                                                            {
+                                                                "i": "3"
+                                                            },
+                                                            {
+                                                                "t": "N"
+                                                            }
+                                                        ]
+                                                    ]
+                                                }
+                                            ]
+                                        ]
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "nested raw no-urldecode",
+            "in": "YToxOntzOjE6ImEiO2E6MTp7czoxOiJiIjthOjE6e3M6MToiYyI7YTo0OntpOjA7aToxO2k6MTtkOjIuNTtpOjI7YjoxO2k6MztOO319fX0%3D",
+            "url_decode": false,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "s": "YQ=="
+                        },
+                        {
+                            "t": "a",
+                            "e": [
+                                [
+                                    {
+                                        "s": "Yg=="
+                                    },
+                                    {
+                                        "t": "a",
+                                        "e": [
+                                            [
+                                                {
+                                                    "s": "Yw=="
+                                                },
+                                                {
+                                                    "t": "a",
+                                                    "e": [
+                                                        [
+                                                            {
+                                                                "i": "0"
+                                                            },
+                                                            {
+                                                                "t": "i",
+                                                                "v": "1"
+                                                            }
+                                                        ],
+                                                        [
+                                                            {
+                                                                "i": "1"
+                                                            },
+                                                            {
+                                                                "t": "d",
+                                                                "v": "4004000000000000"
+                                                            }
+                                                        ],
+                                                        [
+                                                            {
+                                                                "i": "2"
+                                                            },
+                                                            {
+                                                                "t": "b",
+                                                                "v": true
+                                                            }
+                                                        ],
+                                                        [
+                                                            {
+                                                                "i": "3"
+                                                            },
+                                                            {
+                                                                "t": "N"
+                                                            }
+                                                        ]
+                                                    ]
+                                                }
+                                            ]
+                                        ]
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "nested after parse_str",
+            "in": "YToxOntzOjE6ImEiO2E6MTp7czoxOiJiIjthOjE6e3M6MToiYyI7YTo0OntpOjA7aToxO2k6MTtkOjIuNTtpOjI7YjoxO2k6MztOO319fX0=",
+            "url_decode": true,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "s": "YQ=="
+                        },
+                        {
+                            "t": "a",
+                            "e": [
+                                [
+                                    {
+                                        "s": "Yg=="
+                                    },
+                                    {
+                                        "t": "a",
+                                        "e": [
+                                            [
+                                                {
+                                                    "s": "Yw=="
+                                                },
+                                                {
+                                                    "t": "a",
+                                                    "e": [
+                                                        [
+                                                            {
+                                                                "i": "0"
+                                                            },
+                                                            {
+                                                                "t": "i",
+                                                                "v": "1"
+                                                            }
+                                                        ],
+                                                        [
+                                                            {
+                                                                "i": "1"
+                                                            },
+                                                            {
+                                                                "t": "d",
+                                                                "v": "4004000000000000"
+                                                            }
+                                                        ],
+                                                        [
+                                                            {
+                                                                "i": "2"
+                                                            },
+                                                            {
+                                                                "t": "b",
+                                                                "v": true
+                                                            }
+                                                        ],
+                                                        [
+                                                            {
+                                                                "i": "3"
+                                                            },
+                                                            {
+                                                                "t": "N"
+                                                            }
+                                                        ]
+                                                    ]
+                                                }
+                                            ]
+                                        ]
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "nested after parse_str no-urldecode",
+            "in": "YToxOntzOjE6ImEiO2E6MTp7czoxOiJiIjthOjE6e3M6MToiYyI7YTo0OntpOjA7aToxO2k6MTtkOjIuNTtpOjI7YjoxO2k6MztOO319fX0=",
+            "url_decode": false,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "s": "YQ=="
+                        },
+                        {
+                            "t": "a",
+                            "e": [
+                                [
+                                    {
+                                        "s": "Yg=="
+                                    },
+                                    {
+                                        "t": "a",
+                                        "e": [
+                                            [
+                                                {
+                                                    "s": "Yw=="
+                                                },
+                                                {
+                                                    "t": "a",
+                                                    "e": [
+                                                        [
+                                                            {
+                                                                "i": "0"
+                                                            },
+                                                            {
+                                                                "t": "i",
+                                                                "v": "1"
+                                                            }
+                                                        ],
+                                                        [
+                                                            {
+                                                                "i": "1"
+                                                            },
+                                                            {
+                                                                "t": "d",
+                                                                "v": "4004000000000000"
+                                                            }
+                                                        ],
+                                                        [
+                                                            {
+                                                                "i": "2"
+                                                            },
+                                                            {
+                                                                "t": "b",
+                                                                "v": true
+                                                            }
+                                                        ],
+                                                        [
+                                                            {
+                                                                "i": "3"
+                                                            },
+                                                            {
+                                                                "t": "N"
+                                                            }
+                                                        ]
+                                                    ]
+                                                }
+                                            ]
+                                        ]
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "focus raw",
+            "in": "YTozOntzOjY6InNvdXJjZSI7YToyOntpOjA7czo1OiJmb2N1cyI7aToxO2k6Mzt9czo4OiJmb2N1c19pZCI7aTozO3M6NDoibGVhZCI7czoxOiI5Ijt9",
+            "url_decode": true,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "s": "c291cmNl"
+                        },
+                        {
+                            "t": "a",
+                            "e": [
+                                [
+                                    {
+                                        "i": "0"
+                                    },
+                                    {
+                                        "t": "s",
+                                        "v": "Zm9jdXM="
+                                    }
+                                ],
+                                [
+                                    {
+                                        "i": "1"
+                                    },
+                                    {
+                                        "t": "i",
+                                        "v": "3"
+                                    }
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        {
+                            "s": "Zm9jdXNfaWQ="
+                        },
+                        {
+                            "t": "i",
+                            "v": "3"
+                        }
+                    ],
+                    [
+                        {
+                            "s": "bGVhZA=="
+                        },
+                        {
+                            "t": "s",
+                            "v": "OQ=="
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "focus raw no-urldecode",
+            "in": "YTozOntzOjY6InNvdXJjZSI7YToyOntpOjA7czo1OiJmb2N1cyI7aToxO2k6Mzt9czo4OiJmb2N1c19pZCI7aTozO3M6NDoibGVhZCI7czoxOiI5Ijt9",
+            "url_decode": false,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "s": "c291cmNl"
+                        },
+                        {
+                            "t": "a",
+                            "e": [
+                                [
+                                    {
+                                        "i": "0"
+                                    },
+                                    {
+                                        "t": "s",
+                                        "v": "Zm9jdXM="
+                                    }
+                                ],
+                                [
+                                    {
+                                        "i": "1"
+                                    },
+                                    {
+                                        "t": "i",
+                                        "v": "3"
+                                    }
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        {
+                            "s": "Zm9jdXNfaWQ="
+                        },
+                        {
+                            "t": "i",
+                            "v": "3"
+                        }
+                    ],
+                    [
+                        {
+                            "s": "bGVhZA=="
+                        },
+                        {
+                            "t": "s",
+                            "v": "OQ=="
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "focus after parse_str",
+            "in": "YTozOntzOjY6InNvdXJjZSI7YToyOntpOjA7czo1OiJmb2N1cyI7aToxO2k6Mzt9czo4OiJmb2N1c19pZCI7aTozO3M6NDoibGVhZCI7czoxOiI5Ijt9",
+            "url_decode": true,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "s": "c291cmNl"
+                        },
+                        {
+                            "t": "a",
+                            "e": [
+                                [
+                                    {
+                                        "i": "0"
+                                    },
+                                    {
+                                        "t": "s",
+                                        "v": "Zm9jdXM="
+                                    }
+                                ],
+                                [
+                                    {
+                                        "i": "1"
+                                    },
+                                    {
+                                        "t": "i",
+                                        "v": "3"
+                                    }
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        {
+                            "s": "Zm9jdXNfaWQ="
+                        },
+                        {
+                            "t": "i",
+                            "v": "3"
+                        }
+                    ],
+                    [
+                        {
+                            "s": "bGVhZA=="
+                        },
+                        {
+                            "t": "s",
+                            "v": "OQ=="
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "focus after parse_str no-urldecode",
+            "in": "YTozOntzOjY6InNvdXJjZSI7YToyOntpOjA7czo1OiJmb2N1cyI7aToxO2k6Mzt9czo4OiJmb2N1c19pZCI7aTozO3M6NDoibGVhZCI7czoxOiI5Ijt9",
+            "url_decode": false,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "s": "c291cmNl"
+                        },
+                        {
+                            "t": "a",
+                            "e": [
+                                [
+                                    {
+                                        "i": "0"
+                                    },
+                                    {
+                                        "t": "s",
+                                        "v": "Zm9jdXM="
+                                    }
+                                ],
+                                [
+                                    {
+                                        "i": "1"
+                                    },
+                                    {
+                                        "t": "i",
+                                        "v": "3"
+                                    }
+                                ]
+                            ]
+                        }
+                    ],
+                    [
+                        {
+                            "s": "Zm9jdXNfaWQ="
+                        },
+                        {
+                            "t": "i",
+                            "v": "3"
+                        }
+                    ],
+                    [
+                        {
+                            "s": "bGVhZA=="
+                        },
+                        {
+                            "t": "s",
+                            "v": "OQ=="
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "empty string",
+            "in": "",
+            "url_decode": true,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": []
+            }
+        },
+        {
+            "name": "empty string no-urldecode",
+            "in": "",
+            "url_decode": false,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": []
+            }
+        },
+        {
+            "name": "base64 of 0",
+            "in": "MA==",
+            "url_decode": true,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": []
+            }
+        },
+        {
+            "name": "base64 of 0 no-urldecode",
+            "in": "MA==",
+            "url_decode": false,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": []
+            }
+        },
+        {
+            "name": "base64 of 00",
+            "in": "MDA=",
+            "url_decode": true,
+            "ok": false,
+            "error": "PhpCompatFixture\\InvalidDecodedStringException"
+        },
+        {
+            "name": "base64 of 00 no-urldecode",
+            "in": "MDA=",
+            "url_decode": false,
+            "ok": false,
+            "error": "PhpCompatFixture\\InvalidDecodedStringException"
+        },
+        {
+            "name": "not base64",
+            "in": "!!!!",
+            "url_decode": true,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": []
+            }
+        },
+        {
+            "name": "not base64 no-urldecode",
+            "in": "!!!!",
+            "url_decode": false,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": []
+            }
+        },
+        {
+            "name": "one char",
+            "in": "Y",
+            "url_decode": true,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": []
+            }
+        },
+        {
+            "name": "one char no-urldecode",
+            "in": "Y",
+            "url_decode": false,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": []
+            }
+        },
+        {
+            "name": "uppercase A prefix",
+            "in": "QToxOntpOjA7aToxO30=",
+            "url_decode": true,
+            "ok": false,
+            "error": "PhpCompatFixture\\InvalidDecodedStringException"
+        },
+        {
+            "name": "uppercase A prefix no-urldecode",
+            "in": "QToxOntpOjA7aToxO30=",
+            "url_decode": false,
+            "ok": false,
+            "error": "PhpCompatFixture\\InvalidDecodedStringException"
+        },
+        {
+            "name": "string value",
+            "in": "czozOiJhYmMiOw==",
+            "url_decode": true,
+            "ok": false,
+            "error": "PhpCompatFixture\\InvalidDecodedStringException"
+        },
+        {
+            "name": "string value no-urldecode",
+            "in": "czozOiJhYmMiOw==",
+            "url_decode": false,
+            "ok": false,
+            "error": "PhpCompatFixture\\InvalidDecodedStringException"
+        },
+        {
+            "name": "b:0 value",
+            "in": "YjowOw==",
+            "url_decode": true,
+            "ok": false,
+            "error": "PhpCompatFixture\\InvalidDecodedStringException"
+        },
+        {
+            "name": "b:0 value no-urldecode",
+            "in": "YjowOw==",
+            "url_decode": false,
+            "ok": false,
+            "error": "PhpCompatFixture\\InvalidDecodedStringException"
+        },
+        {
+            "name": "array with object",
+            "in": "YToxOntpOjA7TzozOiJGb28iOjA6e319",
+            "url_decode": true,
+            "ok": false,
+            "error": "PhpCompatFixture\\InvalidDecodedStringException"
+        },
+        {
+            "name": "array with object no-urldecode",
+            "in": "YToxOntpOjA7TzozOiJGb28iOjA6e319",
+            "url_decode": false,
+            "ok": false,
+            "error": "PhpCompatFixture\\InvalidDecodedStringException"
+        },
+        {
+            "name": "array with C object",
+            "in": "YToxOntpOjA7QzozOiJGb28iOjA6e319",
+            "url_decode": true,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "i": "0"
+                        },
+                        {
+                            "t": "O",
+                            "id": 1,
+                            "c": "Rm9v",
+                            "p": []
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "array with C object no-urldecode",
+            "in": "YToxOntpOjA7QzozOiJGb28iOjA6e319",
+            "url_decode": false,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "i": "0"
+                        },
+                        {
+                            "t": "O",
+                            "id": 1,
+                            "c": "Rm9v",
+                            "p": []
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "array with object text",
+            "in": "YToxOntpOjA7czo4OiJ4O086MToiQSI7fQ==",
+            "url_decode": true,
+            "ok": false,
+            "error": "PhpCompatFixture\\InvalidDecodedStringException"
+        },
+        {
+            "name": "array with object text no-urldecode",
+            "in": "YToxOntpOjA7czo4OiJ4O086MToiQSI7fQ==",
+            "url_decode": false,
+            "ok": false,
+            "error": "PhpCompatFixture\\InvalidDecodedStringException"
+        },
+        {
+            "name": "array trailing data",
+            "in": "YToxOntpOjA7aToxO31qdW5r",
+            "url_decode": true,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "i": "0"
+                        },
+                        {
+                            "t": "i",
+                            "v": "1"
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "array trailing data no-urldecode",
+            "in": "YToxOntpOjA7aToxO31qdW5r",
+            "url_decode": false,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "i": "0"
+                        },
+                        {
+                            "t": "i",
+                            "v": "1"
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "array malformed",
+            "in": "YToyOntpOjA7aToxO30=",
+            "url_decode": true,
+            "ok": false,
+            "error": "PhpCompatFixture\\InvalidDecodedStringException"
+        },
+        {
+            "name": "array malformed no-urldecode",
+            "in": "YToyOntpOjA7aToxO30=",
+            "url_decode": false,
+            "ok": false,
+            "error": "PhpCompatFixture\\InvalidDecodedStringException"
+        },
+        {
+            "name": "array int overflow",
+            "in": "YToxOntpOjA7aTo5OTk5OTk5OTk5OTk5OTk5OTk5OTt9",
+            "url_decode": true,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "i": "0"
+                        },
+                        {
+                            "t": "i",
+                            "v": "9223372036854775807"
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "array int overflow no-urldecode",
+            "in": "YToxOntpOjA7aTo5OTk5OTk5OTk5OTk5OTk5OTk5OTt9",
+            "url_decode": false,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "i": "0"
+                        },
+                        {
+                            "t": "i",
+                            "v": "9223372036854775807"
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "a then garbage",
+            "in": "YWJj",
+            "url_decode": true,
+            "ok": false,
+            "error": "PhpCompatFixture\\InvalidDecodedStringException"
+        },
+        {
+            "name": "a then garbage no-urldecode",
+            "in": "YWJj",
+            "url_decode": false,
+            "ok": false,
+            "error": "PhpCompatFixture\\InvalidDecodedStringException"
+        },
+        {
+            "name": "junk inside base64",
+            "in": "  YTox*OntpOjA7aToxO30=  ",
+            "url_decode": true,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "i": "0"
+                        },
+                        {
+                            "t": "i",
+                            "v": "1"
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "junk inside base64 no-urldecode",
+            "in": "  YTox*OntpOjA7aToxO30=  ",
+            "url_decode": false,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "i": "0"
+                        },
+                        {
+                            "t": "i",
+                            "v": "1"
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "missing padding",
+            "in": "YToxOntpOjA7aToxO30",
+            "url_decode": true,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "i": "0"
+                        },
+                        {
+                            "t": "i",
+                            "v": "1"
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "missing padding no-urldecode",
+            "in": "YToxOntpOjA7aToxO30",
+            "url_decode": false,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "i": "0"
+                        },
+                        {
+                            "t": "i",
+                            "v": "1"
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "url escaped padding",
+            "in": "YToxOntpOjA7aToxO30%3D",
+            "url_decode": true,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "i": "0"
+                        },
+                        {
+                            "t": "i",
+                            "v": "1"
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "url escaped padding no-urldecode",
+            "in": "YToxOntpOjA7aToxO30%3D",
+            "url_decode": false,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "i": "0"
+                        },
+                        {
+                            "t": "i",
+                            "v": "1"
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "invalid percent",
+            "in": "%zzYTowOnt9",
+            "url_decode": true,
+            "ok": false,
+            "error": "PhpCompatFixture\\InvalidDecodedStringException"
+        },
+        {
+            "name": "invalid percent no-urldecode",
+            "in": "%zzYTowOnt9",
+            "url_decode": false,
+            "ok": false,
+            "error": "PhpCompatFixture\\InvalidDecodedStringException"
+        },
+        {
+            "name": "percent in raw",
+            "in": "YToxOntpOjA7aToxO30%3D",
+            "url_decode": true,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "i": "0"
+                        },
+                        {
+                            "t": "i",
+                            "v": "1"
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "percent in raw no-urldecode",
+            "in": "YToxOntpOjA7aToxO30%3D",
+            "url_decode": false,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "i": "0"
+                        },
+                        {
+                            "t": "i",
+                            "v": "1"
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "space for plus",
+            "in": "YToxOntzOjQ6InN0YXQiO3M6MTA6ImFiYzBkZWZ%2BPj8iO30%3D",
+            "url_decode": true,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "s": "c3RhdA=="
+                        },
+                        {
+                            "t": "s",
+                            "v": "YWJjMGRlZn4+Pw=="
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "space for plus no-urldecode",
+            "in": "YToxOntzOjQ6InN0YXQiO3M6MTA6ImFiYzBkZWZ%2BPj8iO30%3D",
+            "url_decode": false,
+            "ok": false,
+            "error": "PhpCompatFixture\\InvalidDecodedStringException"
+        },
+        {
+            "name": "recursive array",
+            "in": "YToxOntpOjA7YToxOntpOjA7aToxO319",
+            "url_decode": true,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "i": "0"
+                        },
+                        {
+                            "t": "a",
+                            "e": [
+                                [
+                                    {
+                                        "i": "0"
+                                    },
+                                    {
+                                        "t": "i",
+                                        "v": "1"
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "recursive array no-urldecode",
+            "in": "YToxOntpOjA7YToxOntpOjA7aToxO319",
+            "url_decode": false,
+            "ok": true,
+            "desc": {
+                "t": "a",
+                "e": [
+                    [
+                        {
+                            "i": "0"
+                        },
+                        {
+                            "t": "a",
+                            "e": [
+                                [
+                                    {
+                                        "i": "0"
+                                    },
+                                    {
+                                        "t": "i",
+                                        "v": "1"
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            }
+        }
+    ]
+}

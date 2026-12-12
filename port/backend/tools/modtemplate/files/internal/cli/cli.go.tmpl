@@ -1,0 +1,15 @@
+// Package cli holds the console commands of the {{.Name}} module. A port of
+// a PHP command uses the PHP name and aliases (port/inventory/commands.json).
+package cli
+
+import (
+	"github.com/spf13/cobra"
+
+	"{{.Import}}/internal/service"
+)
+
+// Commands gives the console commands of the module.
+func Commands(svc *service.Service) []*cobra.Command {
+	_ = svc
+	return nil
+}

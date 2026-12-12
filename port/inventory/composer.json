@@ -1,0 +1,5762 @@
+{
+  "count": 163,
+  "description": "Composer dependencies and the bundles that use them",
+  "direct_total": 127,
+  "direct_without_use": [
+    "barryvdh/elfinder-flysystem-driver",
+    "brianium/paratest",
+    "codeception/codeception",
+    "codeception/module-asserts",
+    "codeception/module-db",
+    "codeception/module-webdriver",
+    "composer/installers",
+    "composer/package-versions-deprecated",
+    "cweagans/composer-patches",
+    "gaufrette/aws-s3-adapter",
+    "php-http/guzzle7-adapter",
+    "phpstan/extension-installer",
+    "phpstan/phpstan",
+    "phpstan/phpstan-deprecation-rules",
+    "phpstan/phpstan-doctrine",
+    "phpstan/phpstan-phpunit",
+    "phpstan/phpstan-symfony",
+    "rector/rector",
+    "symfony/css-selector",
+    "symfony/doctrine-messenger",
+    "symfony/expression-language",
+    "symfony/monolog-bridge",
+    "symfony/phpunit-bridge",
+    "symfony/polyfill-mbstring",
+    "symfony/rate-limiter",
+    "symfony/var-dumper",
+    "symplify/phpstan-rules",
+    "tomasvotruba/class-leak",
+    "tomasvotruba/type-coverage"
+  ],
+  "gaps": [
+    {
+      "kind": "composer",
+      "source": {
+        "file": "composer.lock"
+      },
+      "note": "a class is matched to a package by the vendor class map when vendor/ exists, else by the longest psr-4/psr-0 prefix in composer.lock; the class map comes from the vendor/ in the working tree, which can differ from composer.lock"
+    },
+    {
+      "kind": "composer",
+      "source": {
+        "file": "app"
+      },
+      "note": "use is found from use imports, qualified names, aliased names and FQCN-like strings; a class named only in a dynamic string (for example 'Symfony\\\\...'.$x) or by a container service id is not counted"
+    },
+    {
+      "kind": "composer",
+      "source": {
+        "file": "app"
+      },
+      "note": "Twig filters and functions that come from a package (for example twig/string-extra) and YAML service definitions are not linked to the package"
+    },
+    {
+      "kind": "composer",
+      "source": {
+        "file": "composer.json"
+      },
+      "note": "Composer plugins (composer/installers, cweagans/composer-patches) and metapackages have no code use by design"
+    },
+    {
+      "kind": "composer",
+      "source": {
+        "file": "app/config/config.php"
+      },
+      "note": "framework config keys that need a package are matched with a hand-made list (configKeys in composer.go); other packages that the framework loads on its own (symfony/expression-language, symfony/css-selector, symfony/doctrine-messenger by DSN, php-http/guzzle7-adapter, barryvdh/elfinder-flysystem-driver) show no use"
+    },
+    {
+      "kind": "composer",
+      "source": {
+        "file": "app/composer.json"
+      },
+      "note": "ext-* use is matched with a hand-made list of functions and classes (extUse in composer.go)"
+    }
+  ],
+  "items": [
+    {
+      "package": "api-platform/core",
+      "constraint": "^4.3.0",
+      "locked_version": "v4.3.19",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "ApiPlatform\\"
+      ],
+      "used_by": {
+        "ApiBundle": 4,
+        "AssetBundle": 2,
+        "CampaignBundle": 2,
+        "CategoryBundle": 1,
+        "ChannelBundle": 2,
+        "CoreBundle": 1,
+        "DynamicContentBundle": 1,
+        "EmailBundle": 1,
+        "FormBundle": 3,
+        "LeadBundle": 6,
+        "MauticFocusBundle": 1,
+        "NotificationBundle": 1,
+        "PageBundle": 1,
+        "PointBundle": 3,
+        "ProjectBundle": 1,
+        "ReportBundle": 1,
+        "SmsBundle": 1,
+        "StageBundle": 1,
+        "UserBundle": 4,
+        "WebhookBundle": 1,
+        "app": 1,
+        "app/config": 1
+      },
+      "files": 40,
+      "test_files": 3,
+      "classes_used": [
+        "ApiPlatform\\Doctrine\\Orm\\Extension\\QueryCollectionExtensionInterface",
+        "ApiPlatform\\Doctrine\\Orm\\Util\\QueryNameGeneratorInterface",
+        "ApiPlatform\\Exception\\InvalidArgumentException",
+        "ApiPlatform\\Metadata\\ApiResource",
+        "ApiPlatform\\Metadata\\Delete",
+        "ApiPlatform\\Metadata\\Exception\\ResourceClassNotFoundException",
+        "ApiPlatform\\Metadata\\Get",
+        "ApiPlatform\\Metadata\\GetCollection",
+        "ApiPlatform\\Metadata\\Operation",
+        "ApiPlatform\\Metadata\\Patch",
+        "ApiPlatform\\Metadata\\Post",
+        "ApiPlatform\\Metadata\\Put",
+        "ApiPlatform\\Metadata\\Resource\\Factory\\ResourceMetadataCollectionFactoryInterface",
+        "ApiPlatform\\State\\ProcessorInterface",
+        "ApiPlatform\\State\\Util\\RequestAttributesExtractor",
+        "ApiPlatform\\Symfony\\Bundle\\ApiPlatformBundle",
+        "ApiPlatform\\Symfony\\EventListener\\EventPriorities",
+        "ApiPlatform\\Validator\\Exception\\ValidationException"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "aws/aws-sdk-php",
+      "constraint": "~3.0",
+      "locked_version": "3.395.2",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Aws\\"
+      ],
+      "used_by": {
+        "MauticCloudStorageBundle": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "classes_used": [
+        "Aws\\S3\\S3Client"
+      ],
+      "required_by": [
+        "gaufrette/aws-s3-adapter",
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "barryvdh/elfinder-flysystem-driver",
+      "constraint": "^0.4.3",
+      "locked_version": "v0.4.3",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Barryvdh\\elFinderFlysystemDriver\\"
+      ],
+      "used_by": {},
+      "files": 0,
+      "test_files": 0,
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "beberlei/doctrineextensions",
+      "constraint": "^1.5",
+      "locked_version": "v1.5.0",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "DoctrineExtensions\\"
+      ],
+      "used_by": {
+        "app/config": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "classes_used": [
+        "DoctrineExtensions\\Query\\Mysql\\MatchAgainst"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "bjeavons/zxcvbn-php",
+      "constraint": "^1.3",
+      "locked_version": "1.4.2",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "ZxcvbnPhp\\"
+      ],
+      "used_by": {
+        "UserBundle": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "classes_used": [
+        "ZxcvbnPhp\\Zxcvbn"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "brianium/paratest",
+      "constraint": "^7.8",
+      "locked_version": "v7.20.0",
+      "type": "library",
+      "dev": true,
+      "declared_in": [
+        "composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "ParaTest\\"
+      ],
+      "used_by": {},
+      "files": 0,
+      "test_files": 0,
+      "go_replacement": ""
+    },
+    {
+      "package": "codeception/codeception",
+      "constraint": "^5.3.5",
+      "locked_version": "5.3.5",
+      "type": "library",
+      "dev": true,
+      "declared_in": [
+        "composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Codeception\\",
+        "Codeception\\Extension\\"
+      ],
+      "used_by": {},
+      "files": 0,
+      "test_files": 0,
+      "required_by": [
+        "codeception/module-asserts",
+        "codeception/module-db",
+        "codeception/module-webdriver"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "codeception/module-asserts",
+      "constraint": "^3.3",
+      "locked_version": "3.3.0",
+      "type": "library",
+      "dev": true,
+      "declared_in": [
+        "composer.json"
+      ],
+      "direct": true,
+      "used_by": {},
+      "files": 0,
+      "test_files": 0,
+      "go_replacement": ""
+    },
+    {
+      "package": "codeception/module-db",
+      "constraint": "^3.2",
+      "locked_version": "3.2.2",
+      "type": "library",
+      "dev": true,
+      "declared_in": [
+        "composer.json"
+      ],
+      "direct": true,
+      "used_by": {},
+      "files": 0,
+      "test_files": 0,
+      "go_replacement": ""
+    },
+    {
+      "package": "codeception/module-webdriver",
+      "constraint": "^4.0",
+      "locked_version": "4.0.5",
+      "type": "library",
+      "dev": true,
+      "declared_in": [
+        "composer.json"
+      ],
+      "direct": true,
+      "used_by": {},
+      "files": 0,
+      "test_files": 0,
+      "go_replacement": ""
+    },
+    {
+      "package": "composer/composer",
+      "constraint": "^2.2",
+      "locked_version": "2.10.3",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Composer\\"
+      ],
+      "used_by": {
+        "CoreBundle": 2,
+        "UserBundle": 1
+      },
+      "files": 3,
+      "test_files": 1,
+      "classes_used": [
+        "Composer\\Autoload\\ClassLoader",
+        "Composer\\Console\\Application",
+        "Composer\\InstalledVersions"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "composer/installers",
+      "constraint": "^2.3",
+      "locked_version": "v2.3.0",
+      "type": "composer-plugin",
+      "declared_in": [
+        "composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Composer\\Installers\\"
+      ],
+      "used_by": {},
+      "files": 0,
+      "test_files": 0,
+      "go_replacement": ""
+    },
+    {
+      "package": "composer/package-versions-deprecated",
+      "constraint": "1.11.99.1",
+      "locked_version": "1.11.99.1",
+      "type": "composer-plugin",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "PackageVersions\\"
+      ],
+      "used_by": {},
+      "files": 0,
+      "test_files": 0,
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "cweagans/composer-patches",
+      "constraint": "^1.7.3",
+      "locked_version": "1.7.3",
+      "type": "composer-plugin",
+      "declared_in": [
+        "composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "cweagans\\Composer\\"
+      ],
+      "used_by": {},
+      "files": 0,
+      "test_files": 0,
+      "go_replacement": ""
+    },
+    {
+      "package": "dg/bypass-finals",
+      "constraint": "^1.11",
+      "locked_version": "v1.11.0",
+      "type": "library",
+      "dev": true,
+      "declared_in": [
+        "composer.json"
+      ],
+      "direct": true,
+      "used_by": {
+        "app/tests": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "classes_used": [
+        "DG\\BypassFinals"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "dicebear/core",
+      "constraint": "^10.7",
+      "locked_version": "v10.7.0",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "DiceBear\\"
+      ],
+      "used_by": {
+        "UserBundle": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "classes_used": [
+        "DiceBear\\Avatar",
+        "DiceBear\\Style"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "dicebear/styles",
+      "constraint": "^10.6",
+      "locked_version": "v10.6.0",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "used_by": {
+        "UserBundle": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "doctrine/collections",
+      "locked_version": "2.6.0",
+      "type": "library",
+      "declared_in": [],
+      "direct": false,
+      "namespaces": [
+        "Doctrine\\Common\\Collections\\"
+      ],
+      "used_by": {
+        "ApiBundle": 1,
+        "AssetBundle": 2,
+        "CampaignBundle": 35,
+        "ChannelBundle": 5,
+        "CoreBundle": 9,
+        "DynamicContentBundle": 1,
+        "EmailBundle": 2,
+        "FormBundle": 2,
+        "IntegrationsBundle": 1,
+        "LeadBundle": 12,
+        "MauticTagManagerBundle": 1,
+        "NotificationBundle": 1,
+        "PageBundle": 3,
+        "PluginBundle": 1,
+        "PointBundle": 5,
+        "ProjectBundle": 1,
+        "SmsBundle": 4,
+        "StageBundle": 1,
+        "UserBundle": 2,
+        "WebhookBundle": 8
+      },
+      "files": 97,
+      "test_files": 46,
+      "classes_used": [
+        "Doctrine\\Common\\Collections\\ArrayCollection",
+        "Doctrine\\Common\\Collections\\Collection",
+        "Doctrine\\Common\\Collections\\Criteria",
+        "Doctrine\\Common\\Collections\\ExpressionBuilder",
+        "Doctrine\\Common\\Collections\\Order"
+      ],
+      "required_by": [
+        "doctrine/orm",
+        "simshaun/recurr"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "doctrine/data-fixtures",
+      "constraint": "^2.2",
+      "locked_version": "2.2.1",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Doctrine\\Common\\DataFixtures\\"
+      ],
+      "used_by": {
+        "AssetBundle": 1,
+        "CampaignBundle": 1,
+        "CoreBundle": 3,
+        "EmailBundle": 1,
+        "FormBundle": 2,
+        "GrapesJsBuilderBundle": 1,
+        "InstallBundle": 4,
+        "LeadBundle": 5,
+        "PageBundle": 3,
+        "UserBundle": 2
+      },
+      "files": 23,
+      "test_files": 8,
+      "classes_used": [
+        "Doctrine\\Common\\DataFixtures\\Executor\\ORMExecutor",
+        "Doctrine\\Common\\DataFixtures\\FixtureInterface",
+        "Doctrine\\Common\\DataFixtures\\OrderedFixtureInterface",
+        "Doctrine\\Common\\DataFixtures\\Purger\\ORMPurger",
+        "Doctrine\\Common\\DataFixtures\\Purger\\PurgerInterface"
+      ],
+      "required_by": [
+        "doctrine/doctrine-fixtures-bundle",
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "doctrine/dbal",
+      "constraint": "^4.4",
+      "locked_version": "4.4.4",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Doctrine\\DBAL\\"
+      ],
+      "used_by": {
+        "ApiBundle": 1,
+        "AssetBundle": 4,
+        "CampaignBundle": 19,
+        "CategoryBundle": 1,
+        "ChannelBundle": 3,
+        "ConfigBundle": 1,
+        "CoreBundle": 39,
+        "DashboardBundle": 1,
+        "DynamicContentBundle": 4,
+        "EmailBundle": 12,
+        "FormBundle": 5,
+        "GrapesJsBuilderBundle": 1,
+        "InstallBundle": 4,
+        "IntegrationsBundle": 13,
+        "LeadBundle": 70,
+        "MauticFocusBundle": 2,
+        "MauticTagManagerBundle": 2,
+        "MessengerBundle": 1,
+        "NotificationBundle": 4,
+        "PageBundle": 8,
+        "PluginBundle": 5,
+        "PointBundle": 6,
+        "ProjectBundle": 3,
+        "ReportBundle": 7,
+        "SmsBundle": 7,
+        "StageBundle": 3,
+        "UserBundle": 6,
+        "WebhookBundle": 6,
+        "app/config": 1,
+        "app/migrations": 124
+      },
+      "files": 363,
+      "test_files": 80,
+      "classes_used": [
+        "Doctrine\\DBAL\\ArrayParameterType",
+        "Doctrine\\DBAL\\Cache\\CacheException",
+        "Doctrine\\DBAL\\Cache\\QueryCacheProfile",
+        "Doctrine\\DBAL\\Configuration",
+        "Doctrine\\DBAL\\Connection",
+        "Doctrine\\DBAL\\Connections\\PrimaryReadReplicaConnection",
+        "Doctrine\\DBAL\\DriverManager",
+        "Doctrine\\DBAL\\Exception",
+        "Doctrine\\DBAL\\Exception\\DriverException",
+        "Doctrine\\DBAL\\Exception\\ForeignKeyConstraintViolationException",
+        "Doctrine\\DBAL\\Exception\\InvalidArgumentException",
+        "Doctrine\\DBAL\\Exception\\InvalidFieldNameException",
+        "Doctrine\\DBAL\\Exception\\RetryableException",
+        "Doctrine\\DBAL\\Exception\\TableNotFoundException",
+        "Doctrine\\DBAL\\Exception\\UniqueConstraintViolationException",
+        "Doctrine\\DBAL\\LockMode",
+        "Doctrine\\DBAL\\ParameterType",
+        "Doctrine\\DBAL\\Platforms\\AbstractMySQLPlatform",
+        "Doctrine\\DBAL\\Platforms\\AbstractPlatform",
+        "Doctrine\\DBAL\\Platforms\\DB2Platform",
+        "Doctrine\\DBAL\\Platforms\\MySQLPlatform",
+        "Doctrine\\DBAL\\Platforms\\OraclePlatform",
+        "Doctrine\\DBAL\\Platforms\\PostgreSQLPlatform",
+        "Doctrine\\DBAL\\Platforms\\SQLServerPlatform",
+        "Doctrine\\DBAL\\Platforms\\SQLitePlatform",
+        "Doctrine\\DBAL\\Query\\Expression\\CompositeExpression",
+        "Doctrine\\DBAL\\Query\\Expression\\ExpressionBuilder",
+        "Doctrine\\DBAL\\Query\\ForUpdate",
+        "Doctrine\\DBAL\\Query\\ForUpdate\\ConflictResolutionMode",
+        "Doctrine\\DBAL\\Query\\Limit",
+        "Doctrine\\DBAL\\Query\\QueryBuilder",
+        "Doctrine\\DBAL\\Query\\QueryException",
+        "Doctrine\\DBAL\\Query\\SelectQuery",
+        "Doctrine\\DBAL\\Query\\UnionType",
+        "Doctrine\\DBAL\\Result",
+        "Doctrine\\DBAL\\Schema\\AbstractSchemaManager",
+        "Doctrine\\DBAL\\Schema\\Column",
+        "Doctrine\\DBAL\\Schema\\ForeignKeyConstraint",
+        "Doctrine\\DBAL\\Schema\\Index",
+        "Doctrine\\DBAL\\Schema\\Index\\IndexType",
+        "Doctrine\\DBAL\\Schema\\Index\\IndexedColumn",
+        "Doctrine\\DBAL\\Schema\\Name",
+        "Doctrine\\DBAL\\Schema\\Name\\GenericName",
+        "Doctrine\\DBAL\\Schema\\Name\\OptionallyQualifiedName",
+        "Doctrine\\DBAL\\Schema\\Name\\UnqualifiedName",
+        "Doctrine\\DBAL\\Schema\\NamedObject",
+        "Doctrine\\DBAL\\Schema\\OptionallyNamedObject",
+        "Doctrine\\DBAL\\Schema\\PrimaryKeyConstraint",
+        "Doctrine\\DBAL\\Schema\\Schema",
+        "Doctrine\\DBAL\\Schema\\SchemaConfig",
+        "Doctrine\\DBAL\\Schema\\SchemaException",
+        "Doctrine\\DBAL\\Schema\\Table",
+        "Doctrine\\DBAL\\Types\\BigIntType",
+        "Doctrine\\DBAL\\Types\\BooleanType",
+        "Doctrine\\DBAL\\Types\\ConversionException",
+        "Doctrine\\DBAL\\Types\\DateTimeImmutableType",
+        "Doctrine\\DBAL\\Types\\DateTimeType",
+        "Doctrine\\DBAL\\Types\\StringType",
+        "Doctrine\\DBAL\\Types\\TextType",
+        "Doctrine\\DBAL\\Types\\Type",
+        "Doctrine\\DBAL\\Types\\Types"
+      ],
+      "required_by": [
+        "doctrine/doctrine-bundle",
+        "doctrine/doctrine-migrations-bundle",
+        "doctrine/migrations",
+        "doctrine/orm",
+        "mautic/core-lib",
+        "symfony/doctrine-messenger"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "doctrine/doctrine-bundle",
+      "constraint": "^3.3",
+      "locked_version": "3.3.2",
+      "type": "symfony-bundle",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Doctrine\\Bundle\\DoctrineBundle\\"
+      ],
+      "used_by": {
+        "CoreBundle": 6,
+        "FormBundle": 1,
+        "InstallBundle": 1,
+        "LeadBundle": 1,
+        "app": 1
+      },
+      "files": 10,
+      "test_files": 4,
+      "classes_used": [
+        "Doctrine\\Bundle\\DoctrineBundle\\Attribute\\AsDoctrineListener",
+        "Doctrine\\Bundle\\DoctrineBundle\\DoctrineBundle",
+        "Doctrine\\Bundle\\DoctrineBundle\\Repository\\ServiceEntityRepository"
+      ],
+      "required_by": [
+        "doctrine/doctrine-fixtures-bundle",
+        "doctrine/doctrine-migrations-bundle",
+        "klapaudius/oauth-server-bundle",
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "doctrine/doctrine-fixtures-bundle",
+      "constraint": "^4.3",
+      "locked_version": "4.3.1",
+      "type": "symfony-bundle",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Doctrine\\Bundle\\FixturesBundle\\"
+      ],
+      "used_by": {
+        "AssetBundle": 1,
+        "CampaignBundle": 1,
+        "CoreBundle": 2,
+        "EmailBundle": 1,
+        "FormBundle": 2,
+        "GrapesJsBuilderBundle": 1,
+        "InstallBundle": 3,
+        "LeadBundle": 5,
+        "PageBundle": 3,
+        "UserBundle": 2,
+        "app": 1,
+        "app/config": 1
+      },
+      "files": 23,
+      "test_files": 5,
+      "classes_used": [
+        "Doctrine\\Bundle\\FixturesBundle\\DependencyInjection\\CompilerPass\\FixturesCompilerPass",
+        "Doctrine\\Bundle\\FixturesBundle\\DoctrineFixturesBundle",
+        "Doctrine\\Bundle\\FixturesBundle\\Fixture",
+        "Doctrine\\Bundle\\FixturesBundle\\FixtureGroupInterface",
+        "Doctrine\\Bundle\\FixturesBundle\\Loader\\SymfonyFixturesLoader",
+        "Doctrine\\Bundle\\FixturesBundle\\Purger\\PurgerFactory"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "doctrine/doctrine-migrations-bundle",
+      "constraint": "^4.0",
+      "locked_version": "4.0.1",
+      "type": "symfony-bundle",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Doctrine\\Bundle\\MigrationsBundle\\"
+      ],
+      "used_by": {
+        "app": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "classes_used": [
+        "Doctrine\\Bundle\\MigrationsBundle\\DoctrineMigrationsBundle"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "doctrine/event-manager",
+      "locked_version": "2.1.1",
+      "type": "library",
+      "declared_in": [],
+      "direct": false,
+      "namespaces": [
+        "Doctrine\\Common\\"
+      ],
+      "used_by": {},
+      "files": 0,
+      "test_files": 1,
+      "required_by": [
+        "doctrine/migrations",
+        "doctrine/orm",
+        "doctrine/persistence",
+        "symfony/doctrine-bridge"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "doctrine/migrations",
+      "locked_version": "3.9.7",
+      "type": "library",
+      "declared_in": [],
+      "direct": false,
+      "namespaces": [
+        "Doctrine\\Migrations\\"
+      ],
+      "used_by": {
+        "CoreBundle": 3,
+        "app/migrations": 20
+      },
+      "files": 23,
+      "test_files": 4,
+      "classes_used": [
+        "Doctrine\\Migrations\\AbstractMigration",
+        "Doctrine\\Migrations\\Exception\\AbortMigration",
+        "Doctrine\\Migrations\\Exception\\SkipMigration",
+        "Doctrine\\Migrations\\Version\\MigrationFactory"
+      ],
+      "required_by": [
+        "doctrine/doctrine-migrations-bundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "doctrine/orm",
+      "constraint": "^3.7",
+      "locked_version": "3.7.1",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Doctrine\\ORM\\"
+      ],
+      "used_by": {
+        "ApiBundle": 10,
+        "AssetBundle": 9,
+        "CampaignBundle": 18,
+        "CategoryBundle": 3,
+        "ChannelBundle": 4,
+        "CoreBundle": 39,
+        "DashboardBundle": 2,
+        "DynamicContentBundle": 9,
+        "EmailBundle": 24,
+        "FormBundle": 15,
+        "GrapesJsBuilderBundle": 1,
+        "InstallBundle": 4,
+        "IntegrationsBundle": 11,
+        "LeadBundle": 66,
+        "MauticCrmBundle": 3,
+        "MauticFocusBundle": 5,
+        "MauticTagManagerBundle": 2,
+        "NotificationBundle": 7,
+        "PageBundle": 15,
+        "PluginBundle": 13,
+        "PointBundle": 16,
+        "ProjectBundle": 5,
+        "ReportBundle": 7,
+        "SmsBundle": 8,
+        "StageBundle": 4,
+        "UserBundle": 17,
+        "WebhookBundle": 8,
+        "app/config": 1,
+        "app/migrations": 2
+      },
+      "files": 328,
+      "test_files": 144,
+      "classes_used": [
+        "Doctrine\\ORM\\Configuration",
+        "Doctrine\\ORM\\EntityManager",
+        "Doctrine\\ORM\\EntityManagerInterface",
+        "Doctrine\\ORM\\EntityNotFoundException",
+        "Doctrine\\ORM\\EntityRepository",
+        "Doctrine\\ORM\\Event\\LoadClassMetadataEventArgs",
+        "Doctrine\\ORM\\Events",
+        "Doctrine\\ORM\\Exception\\MissingIdentifierField",
+        "Doctrine\\ORM\\Exception\\ORMException",
+        "Doctrine\\ORM\\Id\\SequenceGenerator",
+        "Doctrine\\ORM\\Mapping",
+        "Doctrine\\ORM\\Mapping\\AssociationOverride",
+        "Doctrine\\ORM\\Mapping\\AssociationOverrides",
+        "Doctrine\\ORM\\Mapping\\Builder\\AssociationBuilder",
+        "Doctrine\\ORM\\Mapping\\Builder\\ClassMetadataBuilder",
+        "Doctrine\\ORM\\Mapping\\Builder\\FieldBuilder",
+        "Doctrine\\ORM\\Mapping\\ChangeTrackingPolicy",
+        "Doctrine\\ORM\\Mapping\\ClassMetadata",
+        "Doctrine\\ORM\\Mapping\\Column",
+        "Doctrine\\ORM\\Mapping\\Driver\\AttributeDriver",
+        "Doctrine\\ORM\\Mapping\\Embeddable",
+        "Doctrine\\ORM\\Mapping\\Entity",
+        "Doctrine\\ORM\\Mapping\\GeneratedValue",
+        "Doctrine\\ORM\\Mapping\\HasLifecycleCallbacks",
+        "Doctrine\\ORM\\Mapping\\Id",
+        "Doctrine\\ORM\\Mapping\\Index",
+        "Doctrine\\ORM\\Mapping\\InverseJoinColumn",
+        "Doctrine\\ORM\\Mapping\\JoinColumn",
+        "Doctrine\\ORM\\Mapping\\JoinTable",
+        "Doctrine\\ORM\\Mapping\\ManyToMany",
+        "Doctrine\\ORM\\Mapping\\ManyToOne",
+        "Doctrine\\ORM\\Mapping\\MappedSuperclass",
+        "Doctrine\\ORM\\Mapping\\MappingException",
+        "Doctrine\\ORM\\Mapping\\OneToMany",
+        "Doctrine\\ORM\\Mapping\\OneToOne",
+        "Doctrine\\ORM\\Mapping\\OrderBy",
+        "Doctrine\\ORM\\Mapping\\PostLoad",
+        "Doctrine\\ORM\\Mapping\\PrePersist",
+        "Doctrine\\ORM\\Mapping\\PreUpdate",
+        "Doctrine\\ORM\\Mapping\\Table",
+        "Doctrine\\ORM\\Mapping\\UniqueConstraint",
+        "Doctrine\\ORM\\NoResultException",
+        "Doctrine\\ORM\\NonUniqueResultException",
+        "Doctrine\\ORM\\OptimisticLockException",
+        "Doctrine\\ORM\\PersistentCollection",
+        "Doctrine\\ORM\\Proxy\\DefaultProxyClassNameResolver",
+        "Doctrine\\ORM\\Query",
+        "Doctrine\\ORM\\QueryBuilder",
+        "Doctrine\\ORM\\Query\\Expr",
+        "Doctrine\\ORM\\Query\\Expr\\Andx",
+        "Doctrine\\ORM\\Query\\Expr\\Base",
+        "Doctrine\\ORM\\Query\\Expr\\Comparison",
+        "Doctrine\\ORM\\Query\\Expr\\Composite",
+        "Doctrine\\ORM\\Query\\Expr\\Func",
+        "Doctrine\\ORM\\Query\\Expr\\Join",
+        "Doctrine\\ORM\\Query\\Expr\\Orx",
+        "Doctrine\\ORM\\Query\\QueryException",
+        "Doctrine\\ORM\\Query\\ResultSetMapping",
+        "Doctrine\\ORM\\Tools\\Event\\GenerateSchemaEventArgs",
+        "Doctrine\\ORM\\Tools\\Pagination\\CountWalker",
+        "Doctrine\\ORM\\Tools\\Pagination\\Paginator",
+        "Doctrine\\ORM\\Tools\\SchemaTool",
+        "Doctrine\\ORM\\Tools\\ToolEvents",
+        "Doctrine\\ORM\\TransactionRequiredException",
+        "Doctrine\\ORM\\UnitOfWork"
+      ],
+      "required_by": [
+        "beberlei/doctrineextensions",
+        "doctrine/doctrine-fixtures-bundle",
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "doctrine/persistence",
+      "locked_version": "4.2.0",
+      "type": "library",
+      "declared_in": [],
+      "direct": false,
+      "namespaces": [
+        "Doctrine\\Persistence\\"
+      ],
+      "used_by": {
+        "ApiBundle": 2,
+        "AssetBundle": 2,
+        "CampaignBundle": 5,
+        "CategoryBundle": 1,
+        "ChannelBundle": 1,
+        "CoreBundle": 8,
+        "DashboardBundle": 1,
+        "DynamicContentBundle": 1,
+        "EmailBundle": 3,
+        "FormBundle": 7,
+        "GrapesJsBuilderBundle": 1,
+        "InstallBundle": 4,
+        "LeadBundle": 12,
+        "MauticFocusBundle": 1,
+        "MauticTagManagerBundle": 1,
+        "NotificationBundle": 1,
+        "PageBundle": 4,
+        "PointBundle": 4,
+        "ProjectBundle": 1,
+        "ReportBundle": 1,
+        "SmsBundle": 1,
+        "StageBundle": 2,
+        "UserBundle": 4,
+        "WebhookBundle": 1
+      },
+      "files": 69,
+      "test_files": 35,
+      "classes_used": [
+        "Doctrine\\Persistence\\Event\\LifecycleEventArgs",
+        "Doctrine\\Persistence\\ManagerRegistry",
+        "Doctrine\\Persistence\\Mapping\\ClassMetadata",
+        "Doctrine\\Persistence\\Mapping\\Driver\\MappingDriver",
+        "Doctrine\\Persistence\\Mapping\\Driver\\StaticPHPDriver",
+        "Doctrine\\Persistence\\Mapping\\MappingException",
+        "Doctrine\\Persistence\\ObjectManager"
+      ],
+      "required_by": [
+        "doctrine/data-fixtures",
+        "doctrine/doctrine-bundle",
+        "doctrine/doctrine-fixtures-bundle",
+        "doctrine/orm",
+        "liip/test-fixtures-bundle",
+        "symfony/doctrine-bridge"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "exercise/htmlpurifier-bundle",
+      "constraint": "^5.0",
+      "locked_version": "5.2",
+      "type": "symfony-bundle",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Exercise\\HTMLPurifierBundle\\"
+      ],
+      "used_by": {
+        "app": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "classes_used": [
+        "Exercise\\HTMLPurifierBundle\\ExerciseHTMLPurifierBundle"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "ext-curl",
+      "type": "platform",
+      "declared_in": [],
+      "direct": false,
+      "used_by": {
+        "AssetBundle": 1,
+        "MauticFullContactBundle": 1,
+        "PluginBundle": 1
+      },
+      "files": 3,
+      "test_files": 0,
+      "required_by": [
+        "codeception/codeception",
+        "jumbojett/openid-connect-php",
+        "maxmind/web-service-common",
+        "php-webdriver/webdriver"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "ext-gd",
+      "type": "platform",
+      "declared_in": [],
+      "direct": false,
+      "used_by": {
+        "FormBundle": 1
+      },
+      "files": 1,
+      "test_files": 1,
+      "required_by": [
+        "phpoffice/phpspreadsheet"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "ext-iconv",
+      "constraint": "*",
+      "type": "platform",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "used_by": {
+        "CoreBundle": 1,
+        "EmailBundle": 1,
+        "WebhookBundle": 1
+      },
+      "files": 3,
+      "test_files": 0,
+      "required_by": [
+        "mautic/core-lib",
+        "opis/string",
+        "phpoffice/phpspreadsheet",
+        "symfony/polyfill-mbstring"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "ext-imap",
+      "constraint": "*",
+      "type": "platform",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "used_by": {
+        "EmailBundle": 3
+      },
+      "files": 3,
+      "test_files": 0,
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "ext-intl",
+      "type": "platform",
+      "declared_in": [],
+      "direct": false,
+      "used_by": {
+        "InstallBundle": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "go_replacement": ""
+    },
+    {
+      "package": "ext-mbstring",
+      "type": "platform",
+      "declared_in": [],
+      "direct": false,
+      "used_by": {
+        "AssetBundle": 1,
+        "CampaignBundle": 1,
+        "ConfigBundle": 1,
+        "CoreBundle": 6,
+        "DynamicContentBundle": 1,
+        "EmailBundle": 3,
+        "FormBundle": 3,
+        "IntegrationsBundle": 1,
+        "LeadBundle": 6,
+        "MauticCrmBundle": 4,
+        "PageBundle": 3,
+        "UserBundle": 1,
+        "app/config": 1
+      },
+      "files": 32,
+      "test_files": 14,
+      "required_by": [
+        "codeception/codeception",
+        "codeception/lib-web",
+        "codeception/module-db",
+        "codeception/module-webdriver",
+        "dicebear/core",
+        "doctrine/doctrine-bundle",
+        "league/commonmark",
+        "maennchen/zipstream-php",
+        "phpoffice/phpspreadsheet",
+        "phpunit/phpunit",
+        "sebastian/comparator",
+        "sebastian/exporter"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "ext-openssl",
+      "type": "platform",
+      "declared_in": [],
+      "direct": false,
+      "used_by": {
+        "CoreBundle": 1,
+        "UserBundle": 2
+      },
+      "files": 3,
+      "test_files": 0,
+      "required_by": [
+        "composer/ca-bundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "ext-pdo",
+      "constraint": "*",
+      "type": "platform",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "used_by": {
+        "CacheBundle": 1,
+        "CoreBundle": 1,
+        "InstallBundle": 1,
+        "IntegrationsBundle": 1,
+        "app/config": 2
+      },
+      "files": 6,
+      "test_files": 0,
+      "required_by": [
+        "codeception/module-db",
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "ext-zip",
+      "constraint": "*",
+      "type": "platform",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "used_by": {
+        "AssetBundle": 1,
+        "CampaignBundle": 1,
+        "CoreBundle": 6,
+        "ReportBundle": 1
+      },
+      "files": 9,
+      "test_files": 9,
+      "required_by": [
+        "mautic/core-lib",
+        "php-webdriver/webdriver",
+        "phpoffice/phpspreadsheet"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "ext-zlib",
+      "constraint": "*",
+      "type": "platform",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "used_by": {
+        "CoreBundle": 1,
+        "EmailBundle": 1,
+        "WebhookBundle": 1
+      },
+      "files": 3,
+      "test_files": 2,
+      "required_by": [
+        "maennchen/zipstream-php",
+        "mautic/core-lib",
+        "phpoffice/phpspreadsheet"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "ezyang/htmlpurifier",
+      "constraint": "^4.16",
+      "locked_version": "v4.19.0",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "HTMLPurifier"
+      ],
+      "used_by": {
+        "CoreBundle": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "classes_used": [
+        "HTMLPurifier",
+        "HTMLPurifier_Config"
+      ],
+      "required_by": [
+        "exercise/htmlpurifier-bundle",
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "friendsofsymfony/rest-bundle",
+      "constraint": "^3.9",
+      "locked_version": "3.9.0",
+      "type": "symfony-bundle",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "FOS\\RestBundle\\"
+      ],
+      "used_by": {
+        "ApiBundle": 2,
+        "CampaignBundle": 1,
+        "app": 1
+      },
+      "files": 4,
+      "test_files": 0,
+      "classes_used": [
+        "FOS\\RestBundle\\Context\\Context",
+        "FOS\\RestBundle\\Controller\\AbstractFOSRestController",
+        "FOS\\RestBundle\\FOSRestBundle",
+        "FOS\\RestBundle\\View\\View"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "gaufrette/aws-s3-adapter",
+      "constraint": "^0.4.0",
+      "locked_version": "v0.4.0",
+      "type": "metapackage",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "used_by": {},
+      "files": 0,
+      "test_files": 0,
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "gaufrette/extras",
+      "constraint": "^0.1.0",
+      "locked_version": "v0.1.0",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Gaufrette\\Extras\\"
+      ],
+      "used_by": {
+        "MauticCloudStorageBundle": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "classes_used": [
+        "Gaufrette\\Extras\\Resolvable\\ResolvableFilesystem",
+        "Gaufrette\\Extras\\Resolvable\\Resolver\\AwsS3PublicUrlResolver"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "geoip2/geoip2",
+      "constraint": "~2.0",
+      "locked_version": "v2.13.0",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "GeoIp2\\"
+      ],
+      "used_by": {
+        "CoreBundle": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "classes_used": [
+        "GeoIp2\\Database\\Reader",
+        "GeoIp2\\Record\\Subdivision"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "giggsey/libphonenumber-for-php",
+      "constraint": "^8.12",
+      "locked_version": "8.13.55",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "libphonenumber\\"
+      ],
+      "used_by": {
+        "CoreBundle": 1,
+        "FormBundle": 2,
+        "SmsBundle": 1
+      },
+      "files": 4,
+      "test_files": 0,
+      "classes_used": [
+        "libphonenumber\\NumberParseException",
+        "libphonenumber\\PhoneNumber",
+        "libphonenumber\\PhoneNumberFormat",
+        "libphonenumber\\PhoneNumberUtil"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "guzzlehttp/guzzle",
+      "constraint": "~7.17.5",
+      "locked_version": "7.17.5",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "GuzzleHttp\\"
+      ],
+      "used_by": {
+        "CoreBundle": 9,
+        "FormBundle": 1,
+        "IntegrationsBundle": 8,
+        "MarketplaceBundle": 2,
+        "MauticCrmBundle": 1,
+        "NotificationBundle": 2,
+        "PluginBundle": 1,
+        "UserBundle": 1,
+        "WebhookBundle": 2,
+        "app/config": 1
+      },
+      "files": 28,
+      "test_files": 28,
+      "classes_used": [
+        "GuzzleHttp\\Client",
+        "GuzzleHttp\\ClientInterface",
+        "GuzzleHttp\\Exception\\ClientException",
+        "GuzzleHttp\\Exception\\GuzzleException",
+        "GuzzleHttp\\Exception\\RequestException",
+        "GuzzleHttp\\HandlerStack",
+        "GuzzleHttp\\Handler\\CurlHandler",
+        "GuzzleHttp\\Handler\\MockHandler",
+        "GuzzleHttp\\Middleware",
+        "GuzzleHttp\\RequestOptions"
+      ],
+      "required_by": [
+        "aws/aws-sdk-php",
+        "guzzlehttp/oauth-subscriber",
+        "mautic/core-lib",
+        "php-http/guzzle7-adapter"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "guzzlehttp/oauth-subscriber",
+      "constraint": "^0.8.1",
+      "locked_version": "0.8.1",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "GuzzleHttp\\Subscriber\\Oauth\\"
+      ],
+      "used_by": {
+        "IntegrationsBundle": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "classes_used": [
+        "GuzzleHttp\\Subscriber\\Oauth\\Oauth1"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "guzzlehttp/psr7",
+      "locked_version": "2.13.7",
+      "type": "library",
+      "declared_in": [],
+      "direct": false,
+      "namespaces": [
+        "GuzzleHttp\\Psr7\\"
+      ],
+      "used_by": {
+        "CoreBundle": 2,
+        "IntegrationsBundle": 1,
+        "MarketplaceBundle": 1,
+        "PageBundle": 3,
+        "WebhookBundle": 1
+      },
+      "files": 8,
+      "test_files": 26,
+      "classes_used": [
+        "GuzzleHttp\\Psr7\\Query",
+        "GuzzleHttp\\Psr7\\Request",
+        "GuzzleHttp\\Psr7\\Uri"
+      ],
+      "required_by": [
+        "aws/aws-sdk-php",
+        "codeception/lib-web",
+        "guzzlehttp/guzzle",
+        "guzzlehttp/oauth-subscriber",
+        "http-interop/http-factory-guzzle",
+        "intervention/image"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "helios-ag/fm-elfinder-bundle",
+      "constraint": "^13.0",
+      "locked_version": "13.0.2",
+      "type": "symfony-bundle",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "FM\\ElfinderBundle\\"
+      ],
+      "used_by": {
+        "CoreBundle": 1,
+        "app": 1
+      },
+      "files": 2,
+      "test_files": 1,
+      "classes_used": [
+        "FM\\ElfinderBundle\\Controller\\ElFinderController",
+        "FM\\ElfinderBundle\\FMElfinderBundle"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "http-interop/http-factory-guzzle",
+      "constraint": "^1.0",
+      "locked_version": "1.2.1",
+      "type": "library",
+      "dev": true,
+      "declared_in": [
+        "composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Http\\Factory\\Guzzle\\"
+      ],
+      "used_by": {
+        "CoreBundle": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "classes_used": [
+        "Http\\Factory\\Guzzle\\RequestFactory",
+        "Http\\Factory\\Guzzle\\StreamFactory",
+        "Http\\Factory\\Guzzle\\UriFactory"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "illuminate/collections",
+      "constraint": "^10.48",
+      "locked_version": "v10.48.28",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Illuminate\\Support\\"
+      ],
+      "used_by": {
+        "CoreBundle": 1,
+        "LeadBundle": 1
+      },
+      "files": 2,
+      "test_files": 1,
+      "classes_used": [
+        "Illuminate\\Support\\Collection"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "ip2location/ip2location-php",
+      "constraint": "^7.2",
+      "locked_version": "7.2.5",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "used_by": {
+        "CoreBundle": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "classes_used": [
+        "IP2Location\\Database"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "jbroadway/urlify",
+      "constraint": "^1.0",
+      "locked_version": "1.2.4-stable",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "URLify"
+      ],
+      "used_by": {
+        "CoreBundle": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "classes_used": [
+        "URLify"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "jms/metadata",
+      "locked_version": "2.9.0",
+      "type": "library",
+      "declared_in": [],
+      "direct": false,
+      "namespaces": [
+        "Metadata\\"
+      ],
+      "used_by": {
+        "ApiBundle": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "classes_used": [
+        "Metadata\\Driver\\DriverInterface"
+      ],
+      "required_by": [
+        "jms/serializer",
+        "jms/serializer-bundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "jms/serializer",
+      "locked_version": "3.32.9",
+      "type": "library",
+      "declared_in": [],
+      "direct": false,
+      "namespaces": [
+        "JMS\\Serializer\\"
+      ],
+      "used_by": {
+        "ApiBundle": 5,
+        "GrapesJsBuilderBundle": 1,
+        "LeadBundle": 2,
+        "UserBundle": 1,
+        "WebhookBundle": 1,
+        "app/config": 1
+      },
+      "files": 11,
+      "test_files": 2,
+      "classes_used": [
+        "JMS\\Serializer\\Context",
+        "JMS\\Serializer\\EventDispatcher\\EventSubscriberInterface",
+        "JMS\\Serializer\\EventDispatcher\\Events",
+        "JMS\\Serializer\\EventDispatcher\\ObjectEvent",
+        "JMS\\Serializer\\Exclusion\\ExclusionStrategyInterface",
+        "JMS\\Serializer\\JsonSerializationVisitor",
+        "JMS\\Serializer\\Metadata\\ClassMetadata",
+        "JMS\\Serializer\\Metadata\\PropertyMetadata",
+        "JMS\\Serializer\\Metadata\\StaticPropertyMetadata",
+        "JMS\\Serializer\\Naming\\IdenticalPropertyNamingStrategy",
+        "JMS\\Serializer\\SerializationContext",
+        "JMS\\Serializer\\SerializerInterface"
+      ],
+      "required_by": [
+        "jms/serializer-bundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "jms/serializer-bundle",
+      "constraint": "^5.4",
+      "locked_version": "5.5.2",
+      "type": "symfony-bundle",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "JMS\\SerializerBundle\\"
+      ],
+      "used_by": {
+        "app": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "classes_used": [
+        "JMS\\SerializerBundle\\JMSSerializerBundle"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "joomla/filter",
+      "constraint": "~3.0.5",
+      "locked_version": "3.0.5",
+      "type": "joomla-package",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Joomla\\Filter\\"
+      ],
+      "used_by": {
+        "CoreBundle": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "classes_used": [
+        "Joomla\\Filter\\InputFilter"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "jumbojett/openid-connect-php",
+      "constraint": "^1.0.2",
+      "locked_version": "v1.0.2",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "used_by": {
+        "UserBundle": 2
+      },
+      "files": 2,
+      "test_files": 1,
+      "classes_used": [
+        "Jumbojett\\OpenIDConnectClient",
+        "Jumbojett\\OpenIDConnectClientException"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "kamermans/guzzle-oauth2-subscriber",
+      "constraint": "^1.0",
+      "locked_version": "v1.1.1",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "kamermans\\OAuth2\\"
+      ],
+      "used_by": {
+        "IntegrationsBundle": 10
+      },
+      "files": 10,
+      "test_files": 3,
+      "classes_used": [
+        "kamermans\\OAuth2\\GrantType\\AuthorizationCode",
+        "kamermans\\OAuth2\\GrantType\\ClientCredentials",
+        "kamermans\\OAuth2\\GrantType\\GrantTypeInterface",
+        "kamermans\\OAuth2\\GrantType\\PasswordCredentials",
+        "kamermans\\OAuth2\\GrantType\\RefreshToken",
+        "kamermans\\OAuth2\\OAuth2Middleware",
+        "kamermans\\OAuth2\\Persistence\\TokenPersistenceInterface",
+        "kamermans\\OAuth2\\Signer\\AccessToken\\SignerInterface",
+        "kamermans\\OAuth2\\Signer\\ClientCredentials\\SignerInterface",
+        "kamermans\\OAuth2\\Token\\RawToken",
+        "kamermans\\OAuth2\\Token\\TokenInterface",
+        "kamermans\\OAuth2\\Token\\TokenSerializer"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "klapaudius/oauth-server-bundle",
+      "constraint": "6.0.0",
+      "locked_version": "6.0.0",
+      "type": "symfony-bundle",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "FOS\\OAuthServerBundle\\"
+      ],
+      "used_by": {
+        "ApiBundle": 7,
+        "UserBundle": 3,
+        "app": 1
+      },
+      "files": 11,
+      "test_files": 2,
+      "classes_used": [
+        "FOS\\OAuthServerBundle\\Controller\\AuthorizeController",
+        "FOS\\OAuthServerBundle\\Event\\OAuthEvent",
+        "FOS\\OAuthServerBundle\\FOSOAuthServerBundle",
+        "FOS\\OAuthServerBundle\\Form\\Handler\\AuthorizeFormHandler",
+        "FOS\\OAuthServerBundle\\Model\\AccessToken",
+        "FOS\\OAuthServerBundle\\Model\\AuthCode",
+        "FOS\\OAuthServerBundle\\Model\\Client",
+        "FOS\\OAuthServerBundle\\Model\\ClientInterface",
+        "FOS\\OAuthServerBundle\\Model\\RefreshToken",
+        "FOS\\OAuthServerBundle\\Model\\TokenInterface",
+        "FOS\\OAuthServerBundle\\Security\\Authenticator\\Oauth2Authenticator",
+        "FOS\\OAuthServerBundle\\Security\\Authenticator\\Passport\\Badge\\AccessTokenBadge",
+        "FOS\\OAuthServerBundle\\Security\\Authenticator\\Token\\OAuthToken"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "klapaudius/oauth2-php",
+      "locked_version": "2.0.0",
+      "type": "library",
+      "declared_in": [],
+      "direct": false,
+      "namespaces": [
+        "OAuth2\\"
+      ],
+      "used_by": {
+        "ApiBundle": 2,
+        "UserBundle": 2
+      },
+      "files": 4,
+      "test_files": 2,
+      "classes_used": [
+        "OAuth2\\OAuth2",
+        "OAuth2\\OAuth2AuthenticateException",
+        "OAuth2\\OAuth2ServerException",
+        "OAuth2\\OAuth2\\OAuth2",
+        "OAuth2\\OAuth2\\OAuth2AuthenticateException",
+        "OAuth2\\OAuth2\\OAuth2ServerException"
+      ],
+      "required_by": [
+        "klapaudius/oauth-server-bundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "knplabs/gaufrette",
+      "constraint": "~0.9.0",
+      "locked_version": "v0.9.0",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Gaufrette"
+      ],
+      "used_by": {
+        "AssetBundle": 2,
+        "MauticCloudStorageBundle": 2
+      },
+      "files": 4,
+      "test_files": 0,
+      "classes_used": [
+        "Gaufrette\\Adapter",
+        "Gaufrette\\Adapter\\AwsS3",
+        "Gaufrette\\Filesystem"
+      ],
+      "required_by": [
+        "gaufrette/aws-s3-adapter",
+        "gaufrette/extras",
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "knplabs/knp-menu",
+      "locked_version": "v3.8.0",
+      "type": "library",
+      "declared_in": [],
+      "direct": false,
+      "namespaces": [
+        "Knp\\Menu\\"
+      ],
+      "used_by": {
+        "CoreBundle": 5
+      },
+      "files": 5,
+      "test_files": 2,
+      "classes_used": [
+        "Knp\\Menu\\FactoryInterface",
+        "Knp\\Menu\\ItemInterface",
+        "Knp\\Menu\\Loader\\ArrayLoader",
+        "Knp\\Menu\\Matcher\\MatcherInterface",
+        "Knp\\Menu\\MenuItem",
+        "Knp\\Menu\\Renderer\\RendererInterface",
+        "Knp\\Menu\\Twig\\Helper"
+      ],
+      "required_by": [
+        "knplabs/knp-menu-bundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "knplabs/knp-menu-bundle",
+      "constraint": "^3.0",
+      "locked_version": "v3.7.0",
+      "type": "symfony-bundle",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Knp\\Bundle\\MenuBundle\\"
+      ],
+      "used_by": {
+        "app": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "classes_used": [
+        "Knp\\Bundle\\MenuBundle\\KnpMenuBundle"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "league/commonmark",
+      "constraint": "^2.7",
+      "locked_version": "2.10.7",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "League\\CommonMark\\"
+      ],
+      "used_by": {
+        "MarketplaceBundle": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "classes_used": [
+        "League\\CommonMark\\GithubFlavoredMarkdownConverter"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "league/flysystem",
+      "locked_version": "3.30.0",
+      "type": "library",
+      "declared_in": [],
+      "direct": false,
+      "namespaces": [
+        "League\\Flysystem\\"
+      ],
+      "used_by": {
+        "CoreBundle": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "classes_used": [
+        "League\\Flysystem\\Config",
+        "League\\Flysystem\\UnixVisibility\\PortableVisibilityConverter",
+        "League\\Flysystem\\Visibility"
+      ],
+      "required_by": [
+        "barryvdh/elfinder-flysystem-driver",
+        "league/flysystem-local"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "league/flysystem-local",
+      "locked_version": "3.30.0",
+      "type": "library",
+      "declared_in": [],
+      "direct": false,
+      "namespaces": [
+        "League\\Flysystem\\Local\\"
+      ],
+      "used_by": {
+        "CoreBundle": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "classes_used": [
+        "League\\Flysystem\\Local\\LocalFilesystemAdapter"
+      ],
+      "required_by": [
+        "league/flysystem"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "lightsaml2/lightsaml",
+      "locked_version": "3.0.1.1",
+      "type": "library",
+      "declared_in": [],
+      "direct": false,
+      "namespaces": [
+        "LightSaml\\"
+      ],
+      "used_by": {
+        "CoreBundle": 1,
+        "UserBundle": 9,
+        "app/config": 1
+      },
+      "files": 11,
+      "test_files": 7,
+      "classes_used": [
+        "LightSaml\\Builder\\EntityDescriptor\\SimpleEntityDescriptorBuilder",
+        "LightSaml\\Context\\Profile\\ProfileContext",
+        "LightSaml\\Credential\\KeyHelper",
+        "LightSaml\\Credential\\X509Certificate",
+        "LightSaml\\Credential\\X509Credential",
+        "LightSaml\\Error\\LightSamlContextException",
+        "LightSaml\\Error\\LightSamlException",
+        "LightSaml\\Meta\\TrustOptions\\TrustOptions",
+        "LightSaml\\Model\\Assertion\\Assertion",
+        "LightSaml\\Model\\Metadata\\EntityDescriptor",
+        "LightSaml\\Model\\Protocol\\Response",
+        "LightSaml\\Provider\\TimeProvider\\TimeProviderInterface",
+        "LightSaml\\State\\Request\\RequestState",
+        "LightSaml\\Store\\Credential\\CredentialStoreInterface",
+        "LightSaml\\Store\\EntityDescriptor\\EntityDescriptorStoreInterface",
+        "LightSaml\\Store\\Id\\IdStoreInterface",
+        "LightSaml\\Store\\Request\\AbstractRequestStateArrayStore",
+        "LightSaml\\Store\\TrustOptions\\TrustOptionsStoreInterface"
+      ],
+      "required_by": [
+        "lightsaml2/sp-bundle",
+        "lightsaml2/symfony-bridge"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "lightsaml2/sp-bundle",
+      "constraint": "^5.0",
+      "locked_version": "5.0.0",
+      "type": "symfony-bundle",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "LightSaml\\SpBundle\\",
+        "LightSaml\\SpBundle\\Tests\\"
+      ],
+      "used_by": {
+        "UserBundle": 3,
+        "app": 1
+      },
+      "files": 4,
+      "test_files": 0,
+      "classes_used": [
+        "LightSaml\\SpBundle\\Controller\\DefaultController",
+        "LightSaml\\SpBundle\\LightSamlSpBundle",
+        "LightSaml\\SpBundle\\Security\\User\\UserCreatorInterface",
+        "LightSaml\\SpBundle\\Security\\User\\UsernameMapperInterface"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "lightsaml2/symfony-bridge",
+      "constraint": "^6.0",
+      "locked_version": "6.0.0",
+      "type": "symfony-bundle",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "LightSaml\\SymfonyBridgeBundle\\",
+        "LightSaml\\SymfonyBridgeBundle\\Tests\\"
+      ],
+      "used_by": {
+        "app": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "classes_used": [
+        "LightSaml\\SymfonyBridgeBundle\\LightSamlSymfonyBridgeBundle"
+      ],
+      "required_by": [
+        "lightsaml2/sp-bundle",
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "liip/functional-test-bundle",
+      "constraint": "^4.16",
+      "locked_version": "4.16.0",
+      "type": "symfony-bundle",
+      "dev": true,
+      "declared_in": [
+        "composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Liip\\FunctionalTestBundle\\"
+      ],
+      "used_by": {
+        "app": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "classes_used": [
+        "Liip\\FunctionalTestBundle\\LiipFunctionalTestBundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "liip/test-fixtures-bundle",
+      "constraint": "^3.9",
+      "locked_version": "3.9.0",
+      "type": "symfony-bundle",
+      "dev": true,
+      "declared_in": [
+        "composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Liip\\TestFixturesBundle\\"
+      ],
+      "used_by": {
+        "app": 1
+      },
+      "files": 1,
+      "test_files": 1,
+      "classes_used": [
+        "Liip\\TestFixturesBundle\\LiipTestFixturesBundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "matomo/device-detector",
+      "constraint": "^6.5.0",
+      "locked_version": "6.5.1",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "DeviceDetector\\"
+      ],
+      "used_by": {
+        "CoreBundle": 1,
+        "DynamicContentBundle": 1,
+        "LeadBundle": 6
+      },
+      "files": 8,
+      "test_files": 4,
+      "classes_used": [
+        "DeviceDetector\\Cache\\PSR6Bridge",
+        "DeviceDetector\\DeviceDetector",
+        "DeviceDetector\\DeviceDetector\\Cache\\PSR6Bridge",
+        "DeviceDetector\\DeviceDetector\\DeviceDetector",
+        "DeviceDetector\\Parser\\Device\\AbstractDeviceParser",
+        "DeviceDetector\\Parser\\OperatingSystem"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "matthiasmullie/minify",
+      "constraint": "^1.3",
+      "locked_version": "1.3.71",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "MatthiasMullie\\Minify\\"
+      ],
+      "used_by": {
+        "CoreBundle": 3,
+        "MauticFocusBundle": 2
+      },
+      "files": 5,
+      "test_files": 0,
+      "classes_used": [
+        "MatthiasMullie\\Minify\\CSS",
+        "MatthiasMullie\\Minify\\JS"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "mautic/transifex",
+      "constraint": "^5.0",
+      "locked_version": "5.0.0",
+      "type": "library",
+      "dev": true,
+      "declared_in": [
+        "composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Mautic\\Transifex\\"
+      ],
+      "used_by": {
+        "CoreBundle": 3
+      },
+      "files": 3,
+      "test_files": 1,
+      "classes_used": [
+        "Mautic\\Transifex\\Config",
+        "Mautic\\Transifex\\Connector\\Resources",
+        "Mautic\\Transifex\\Connector\\Statistics",
+        "Mautic\\Transifex\\Connector\\Translations",
+        "Mautic\\Transifex\\Exception\\InvalidConfigurationException",
+        "Mautic\\Transifex\\Exception\\ResponseException",
+        "Mautic\\Transifex\\Exception\\TransifexException",
+        "Mautic\\Transifex\\Promise",
+        "Mautic\\Transifex\\Transifex",
+        "Mautic\\Transifex\\TransifexInterface"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "monolog/monolog",
+      "locked_version": "3.12.0",
+      "type": "library",
+      "declared_in": [],
+      "direct": false,
+      "namespaces": [
+        "Monolog\\"
+      ],
+      "used_by": {
+        "CoreBundle": 3,
+        "LeadBundle": 1,
+        "MauticFullContactBundle": 1,
+        "PluginBundle": 1,
+        "app/config": 1
+      },
+      "files": 7,
+      "test_files": 25,
+      "classes_used": [
+        "Monolog\\Formatter\\FormatterInterface",
+        "Monolog\\Formatter\\LineFormatter",
+        "Monolog\\Handler\\RotatingFileHandler",
+        "Monolog\\Level",
+        "Monolog\\LogRecord",
+        "Monolog\\Logger"
+      ],
+      "required_by": [
+        "symfony/monolog-bridge",
+        "symfony/monolog-bundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "oneup/uploader-bundle",
+      "constraint": "^5.1",
+      "locked_version": "5.1.2",
+      "type": "symfony-bundle",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Oneup\\UploaderBundle\\"
+      ],
+      "used_by": {
+        "AssetBundle": 5,
+        "app": 1
+      },
+      "files": 6,
+      "test_files": 0,
+      "classes_used": [
+        "Oneup\\UploaderBundle\\Controller\\DropzoneController",
+        "Oneup\\UploaderBundle\\Event\\PostUploadEvent",
+        "Oneup\\UploaderBundle\\Event\\ValidationEvent",
+        "Oneup\\UploaderBundle\\OneupUploaderBundle",
+        "Oneup\\UploaderBundle\\Templating\\Helper\\UploaderHelper",
+        "Oneup\\UploaderBundle\\UploadEvents",
+        "Oneup\\UploaderBundle\\Uploader\\ErrorHandler\\ErrorHandlerInterface",
+        "Oneup\\UploaderBundle\\Uploader\\Exception\\ValidationException",
+        "Oneup\\UploaderBundle\\Uploader\\Response\\AbstractResponse",
+        "Oneup\\UploaderBundle\\Uploader\\Response\\EmptyResponse"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "php",
+      "constraint": "~8.4",
+      "type": "platform",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "used_by": {},
+      "files": 0,
+      "test_files": 0,
+      "required_by": [
+        "api-platform/core",
+        "aws/aws-crt-php",
+        "aws/aws-sdk-php",
+        "barryvdh/elfinder-flysystem-driver",
+        "beberlei/doctrineextensions",
+        "behat/gherkin",
+        "bjeavons/zxcvbn-php",
+        "brianium/paratest",
+        "brick/math",
+        "codeception/codeception",
+        "codeception/lib-asserts",
+        "codeception/lib-web",
+        "codeception/module-asserts",
+        "codeception/module-db",
+        "codeception/module-webdriver",
+        "codeception/stub",
+        "composer/ca-bundle",
+        "composer/class-map-generator",
+        "composer/composer",
+        "composer/installers",
+        "composer/metadata-minifier",
+        "composer/package-versions-deprecated",
+        "composer/pcre",
+        "composer/semver",
+        "composer/spdx-licenses",
+        "composer/xdebug-handler",
+        "cweagans/composer-patches",
+        "dflydev/dot-access-data",
+        "dg/bypass-finals",
+        "dicebear/core",
+        "doctrine/collections",
+        "doctrine/data-fixtures",
+        "doctrine/dbal",
+        "doctrine/deprecations",
+        "doctrine/doctrine-bundle",
+        "doctrine/doctrine-fixtures-bundle",
+        "doctrine/doctrine-migrations-bundle",
+        "doctrine/event-manager",
+        "doctrine/inflector",
+        "doctrine/instantiator",
+        "doctrine/lexer",
+        "doctrine/migrations",
+        "doctrine/orm",
+        "doctrine/persistence",
+        "doctrine/sql-formatter",
+        "egulias/email-validator",
+        "entropy/entropy",
+        "exercise/htmlpurifier-bundle",
+        "ezyang/htmlpurifier",
+        "fidry/cpu-core-counter",
+        "friendsofsymfony/rest-bundle",
+        "geoip2/geoip2",
+        "giggsey/libphonenumber-for-php",
+        "giggsey/locale",
+        "guzzlehttp/guzzle",
+        "guzzlehttp/oauth-subscriber",
+        "guzzlehttp/promises",
+        "guzzlehttp/psr7",
+        "helios-ag/fm-elfinder-bundle",
+        "http-interop/http-factory-guzzle",
+        "illuminate/collections",
+        "illuminate/conditionable",
+        "illuminate/contracts",
+        "illuminate/macroable",
+        "intervention/image",
+        "jbroadway/urlify",
+        "jean85/pretty-package-versions",
+        "jms/metadata",
+        "jms/serializer",
+        "jms/serializer-bundle",
+        "joomla/filter",
+        "joomla/string",
+        "jumbojett/openid-connect-php",
+        "justinrainbow/json-schema",
+        "kamermans/guzzle-oauth2-subscriber",
+        "klapaudius/oauth-server-bundle",
+        "klapaudius/oauth2-php",
+        "knplabs/gaufrette",
+        "knplabs/knp-menu",
+        "knplabs/knp-menu-bundle",
+        "league/commonmark",
+        "league/config",
+        "league/flysystem",
+        "league/flysystem-local",
+        "league/mime-type-detection",
+        "lightsaml2/lightsaml",
+        "lightsaml2/sp-bundle",
+        "lightsaml2/symfony-bridge",
+        "liip/functional-test-bundle",
+        "liip/test-fixtures-bundle",
+        "marc-mabe/php-enum",
+        "markbaker/complex",
+        "markbaker/matrix",
+        "matomo/device-detector",
+        "matthiasmullie/minify",
+        "matthiasmullie/path-converter",
+        "mautic/core-lib",
+        "mautic/transifex",
+        "maxmind-db/reader",
+        "maxmind/web-service-common",
+        "monolog/monolog",
+        "mtdowling/jmespath.php",
+        "mustangostang/spyc",
+        "myclabs/deep-copy",
+        "nette/schema",
+        "nette/utils",
+        "nikic/php-parser",
+        "oneup/uploader-bundle",
+        "opis/json-schema",
+        "opis/string",
+        "opis/uri",
+        "paragonie/constant_time_encoding",
+        "paragonie/random_compat",
+        "phar-io/manifest",
+        "phar-io/version",
+        "php-http/guzzle7-adapter",
+        "php-http/httplug",
+        "php-http/promise",
+        "php-webdriver/webdriver",
+        "phpoffice/phpspreadsheet",
+        "phpseclib/phpseclib",
+        "phpstan/extension-installer",
+        "phpstan/phpdoc-parser",
+        "phpstan/phpstan",
+        "phpstan/phpstan-deprecation-rules",
+        "phpstan/phpstan-doctrine",
+        "phpstan/phpstan-phpunit",
+        "phpstan/phpstan-symfony",
+        "phpunit/php-code-coverage",
+        "phpunit/php-file-iterator",
+        "phpunit/php-invoker",
+        "phpunit/php-text-template",
+        "phpunit/php-timer",
+        "phpunit/phpunit",
+        "predis/predis",
+        "psr/cache",
+        "psr/clock",
+        "psr/container",
+        "psr/event-dispatcher",
+        "psr/http-client",
+        "psr/http-factory",
+        "psr/http-message",
+        "psr/link",
+        "psr/log",
+        "psr/simple-cache",
+        "psy/psysh",
+        "ralouphie/getallheaders",
+        "ramsey/collection",
+        "ramsey/uuid",
+        "react/promise",
+        "rector/rector",
+        "robrichards/xmlseclibs",
+        "sebastian/cli-parser",
+        "sebastian/comparator",
+        "sebastian/complexity",
+        "sebastian/diff",
+        "sebastian/environment",
+        "sebastian/exporter",
+        "sebastian/global-state",
+        "sebastian/lines-of-code",
+        "sebastian/object-enumerator",
+        "sebastian/object-reflector",
+        "sebastian/recursion-context",
+        "sebastian/type",
+        "sebastian/version",
+        "seld/jsonlint",
+        "seld/phar-utils",
+        "seld/signal-handler",
+        "simshaun/recurr",
+        "staabm/side-effects-detector",
+        "studio-42/elfinder",
+        "symfony/asset",
+        "symfony/asset-mapper",
+        "symfony/browser-kit",
+        "symfony/cache",
+        "symfony/cache-contracts",
+        "symfony/clock",
+        "symfony/config",
+        "symfony/console",
+        "symfony/css-selector",
+        "symfony/dependency-injection",
+        "symfony/deprecation-contracts",
+        "symfony/doctrine-bridge",
+        "symfony/doctrine-messenger",
+        "symfony/dom-crawler",
+        "symfony/dotenv",
+        "symfony/error-handler",
+        "symfony/event-dispatcher",
+        "symfony/event-dispatcher-contracts",
+        "symfony/expression-language",
+        "symfony/filesystem",
+        "symfony/finder",
+        "symfony/form",
+        "symfony/framework-bundle",
+        "symfony/http-client",
+        "symfony/http-client-contracts",
+        "symfony/http-foundation",
+        "symfony/http-kernel",
+        "symfony/intl",
+        "symfony/lock",
+        "symfony/mailer",
+        "symfony/maker-bundle",
+        "symfony/messenger",
+        "symfony/mime",
+        "symfony/monolog-bridge",
+        "symfony/monolog-bundle",
+        "symfony/options-resolver",
+        "symfony/password-hasher",
+        "symfony/phpunit-bridge",
+        "symfony/polyfill-ctype",
+        "symfony/polyfill-deepclone",
+        "symfony/polyfill-intl-grapheme",
+        "symfony/polyfill-intl-icu",
+        "symfony/polyfill-intl-idn",
+        "symfony/polyfill-intl-normalizer",
+        "symfony/polyfill-mbstring",
+        "symfony/polyfill-php73",
+        "symfony/polyfill-php80",
+        "symfony/polyfill-php81",
+        "symfony/polyfill-php84",
+        "symfony/polyfill-php85",
+        "symfony/polyfill-php86",
+        "symfony/process",
+        "symfony/property-access",
+        "symfony/property-info",
+        "symfony/rate-limiter",
+        "symfony/routing",
+        "symfony/security-bundle",
+        "symfony/security-core",
+        "symfony/security-csrf",
+        "symfony/security-http",
+        "symfony/serializer",
+        "symfony/service-contracts",
+        "symfony/stopwatch",
+        "symfony/string",
+        "symfony/translation",
+        "symfony/translation-contracts",
+        "symfony/twig-bridge",
+        "symfony/twig-bundle",
+        "symfony/type-info",
+        "symfony/validator",
+        "symfony/var-dumper",
+        "symfony/var-exporter",
+        "symfony/web-link",
+        "symfony/web-profiler-bundle",
+        "symfony/yaml",
+        "symfonycasts/sass-bundle",
+        "symplify/easy-coding-standard",
+        "symplify/phpstan-rules",
+        "theseer/tokenizer",
+        "tomasvotruba/class-leak",
+        "tomasvotruba/type-coverage",
+        "twig/string-extra",
+        "twig/twig",
+        "twilio/sdk",
+        "voku/portable-ascii",
+        "voku/stop-words",
+        "webmozart/assert",
+        "wikimedia/less.php",
+        "willdurand/jsonp-callback-validator",
+        "willdurand/negotiation"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "php-http/guzzle7-adapter",
+      "constraint": "^1.0",
+      "locked_version": "1.0.0",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Http\\Adapter\\Guzzle7\\"
+      ],
+      "used_by": {},
+      "files": 0,
+      "test_files": 0,
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "php-http/httplug",
+      "locked_version": "2.4.0",
+      "type": "library",
+      "declared_in": [],
+      "direct": false,
+      "namespaces": [
+        "Http\\Client\\"
+      ],
+      "used_by": {
+        "WebhookBundle": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "classes_used": [
+        "Http\\Client\\Exception"
+      ],
+      "required_by": [
+        "php-http/guzzle7-adapter"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "phpoffice/phpspreadsheet",
+      "constraint": "^5.0.0",
+      "locked_version": "5.9.0",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "PhpOffice\\PhpSpreadsheet\\"
+      ],
+      "used_by": {
+        "CoreBundle": 1,
+        "FormBundle": 1,
+        "ReportBundle": 2
+      },
+      "files": 4,
+      "test_files": 2,
+      "classes_used": [
+        "PhpOffice\\PhpSpreadsheet\\Exception",
+        "PhpOffice\\PhpSpreadsheet\\IOFactory",
+        "PhpOffice\\PhpSpreadsheet\\Spreadsheet",
+        "PhpOffice\\PhpSpreadsheet\\Worksheet\\Worksheet",
+        "PhpOffice\\PhpSpreadsheet\\Writer\\Csv"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "phpstan/extension-installer",
+      "constraint": "^1.4",
+      "locked_version": "1.4.3",
+      "type": "composer-plugin",
+      "dev": true,
+      "declared_in": [
+        "composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "PHPStan\\ExtensionInstaller\\"
+      ],
+      "used_by": {},
+      "files": 0,
+      "test_files": 0,
+      "go_replacement": ""
+    },
+    {
+      "package": "phpstan/phpstan",
+      "constraint": "^2.3.5",
+      "locked_version": "2.4.0",
+      "type": "library",
+      "dev": true,
+      "declared_in": [
+        "composer.json",
+        "plugins/GrapesJsBuilderBundle/composer.json"
+      ],
+      "direct": true,
+      "used_by": {},
+      "files": 0,
+      "test_files": 0,
+      "required_by": [
+        "phpstan/extension-installer",
+        "phpstan/phpstan-deprecation-rules",
+        "phpstan/phpstan-doctrine",
+        "phpstan/phpstan-phpunit",
+        "phpstan/phpstan-symfony",
+        "rector/rector",
+        "symplify/phpstan-rules",
+        "tomasvotruba/type-coverage"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "phpstan/phpstan-deprecation-rules",
+      "constraint": "^2.0.4",
+      "locked_version": "2.0.5",
+      "type": "phpstan-extension",
+      "dev": true,
+      "declared_in": [
+        "composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "PHPStan\\"
+      ],
+      "used_by": {},
+      "files": 0,
+      "test_files": 0,
+      "go_replacement": ""
+    },
+    {
+      "package": "phpstan/phpstan-doctrine",
+      "constraint": "^2.0.28",
+      "locked_version": "2.0.28",
+      "type": "phpstan-extension",
+      "dev": true,
+      "declared_in": [
+        "composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "PHPStan\\"
+      ],
+      "used_by": {},
+      "files": 0,
+      "test_files": 0,
+      "go_replacement": ""
+    },
+    {
+      "package": "phpstan/phpstan-phpunit",
+      "constraint": "^2.0.18",
+      "locked_version": "2.0.18",
+      "type": "phpstan-extension",
+      "dev": true,
+      "declared_in": [
+        "composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "PHPStan\\"
+      ],
+      "used_by": {},
+      "files": 0,
+      "test_files": 0,
+      "go_replacement": ""
+    },
+    {
+      "package": "phpstan/phpstan-symfony",
+      "constraint": "^2.0.20",
+      "locked_version": "2.0.20",
+      "type": "phpstan-extension",
+      "dev": true,
+      "declared_in": [
+        "composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "PHPStan\\"
+      ],
+      "used_by": {},
+      "files": 0,
+      "test_files": 0,
+      "go_replacement": ""
+    },
+    {
+      "package": "phpunit/phpunit",
+      "constraint": "^13.0",
+      "locked_version": "13.0.6",
+      "type": "library",
+      "dev": true,
+      "declared_in": [
+        "composer.json"
+      ],
+      "direct": true,
+      "used_by": {
+        "ReportBundle": 1
+      },
+      "files": 0,
+      "test_files": 1057,
+      "path_refs": [
+        "app/bundles/ReportBundle/Model/ReportModel.php"
+      ],
+      "required_by": [
+        "brianium/paratest",
+        "codeception/codeception",
+        "codeception/lib-asserts",
+        "codeception/lib-web",
+        "codeception/module-webdriver",
+        "codeception/stub",
+        "liip/functional-test-bundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "predis/predis",
+      "constraint": "^3.0",
+      "locked_version": "v3.0.1",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Predis\\"
+      ],
+      "used_by": {
+        "CacheBundle": 1,
+        "CoreBundle": 3
+      },
+      "files": 4,
+      "test_files": 1,
+      "classes_used": [
+        "Predis\\Client",
+        "Predis\\Cluster\\ClusterStrategy",
+        "Predis\\Command\\Command",
+        "Predis\\Command\\PrefixableCommandInterface",
+        "Predis\\Connection\\Cluster\\PredisCluster",
+        "Predis\\Connection\\Cluster\\RedisCluster",
+        "Predis\\Connection\\Replication\\SentinelReplication",
+        "Predis\\Replication\\ReplicationStrategy"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "psr/cache",
+      "locked_version": "3.0.0",
+      "type": "library",
+      "declared_in": [],
+      "direct": false,
+      "namespaces": [
+        "Psr\\Cache\\"
+      ],
+      "used_by": {
+        "CacheBundle": 1,
+        "CoreBundle": 1,
+        "DashboardBundle": 2,
+        "DynamicContentBundle": 1,
+        "LeadBundle": 2,
+        "PageBundle": 1
+      },
+      "files": 8,
+      "test_files": 2,
+      "classes_used": [
+        "Psr\\Cache\\CacheItemInterface",
+        "Psr\\Cache\\CacheItemPoolInterface",
+        "Psr\\Cache\\InvalidArgumentException"
+      ],
+      "required_by": [
+        "api-platform/core",
+        "doctrine/dbal",
+        "doctrine/orm",
+        "doctrine/persistence",
+        "symfony/cache",
+        "symfony/cache-contracts"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "psr/container",
+      "locked_version": "2.0.2",
+      "type": "library",
+      "declared_in": [],
+      "direct": false,
+      "namespaces": [
+        "Psr\\Container\\"
+      ],
+      "used_by": {},
+      "files": 0,
+      "test_files": 2,
+      "required_by": [
+        "api-platform/core",
+        "illuminate/contracts",
+        "symfony/dependency-injection",
+        "symfony/service-contracts",
+        "symfony/type-info"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "psr/event-dispatcher",
+      "locked_version": "1.0.0",
+      "type": "library",
+      "declared_in": [],
+      "direct": false,
+      "namespaces": [
+        "Psr\\EventDispatcher\\"
+      ],
+      "used_by": {},
+      "files": 0,
+      "test_files": 2,
+      "required_by": [
+        "klapaudius/oauth2-php",
+        "league/commonmark",
+        "symfony/event-dispatcher-contracts",
+        "symfony/mailer"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "psr/http-client",
+      "locked_version": "1.0.3",
+      "type": "library",
+      "declared_in": [],
+      "direct": false,
+      "namespaces": [
+        "Psr\\Http\\Client\\"
+      ],
+      "used_by": {
+        "CoreBundle": 3
+      },
+      "files": 3,
+      "test_files": 1,
+      "classes_used": [
+        "Psr\\Http\\Client\\ClientExceptionInterface",
+        "Psr\\Http\\Client\\ClientInterface"
+      ],
+      "required_by": [
+        "guzzlehttp/guzzle",
+        "mautic/transifex",
+        "php-http/guzzle7-adapter",
+        "php-http/httplug"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "psr/http-message",
+      "locked_version": "1.1",
+      "type": "library",
+      "declared_in": [],
+      "direct": false,
+      "namespaces": [
+        "Psr\\Http\\Message\\"
+      ],
+      "used_by": {
+        "CoreBundle": 3,
+        "FormBundle": 1,
+        "IntegrationsBundle": 1,
+        "MarketplaceBundle": 1,
+        "MauticCrmBundle": 3,
+        "NotificationBundle": 3,
+        "PluginBundle": 2,
+        "WebhookBundle": 1
+      },
+      "files": 15,
+      "test_files": 12,
+      "classes_used": [
+        "Psr\\Http\\Message\\RequestInterface",
+        "Psr\\Http\\Message\\ResponseInterface",
+        "Psr\\Http\\Message\\UriInterface"
+      ],
+      "required_by": [
+        "aws/aws-sdk-php",
+        "guzzlehttp/psr7",
+        "mautic/transifex",
+        "php-http/httplug",
+        "predis/predis",
+        "psr/http-client",
+        "psr/http-factory"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "psr/log",
+      "locked_version": "3.0.2",
+      "type": "library",
+      "declared_in": [],
+      "direct": false,
+      "namespaces": [
+        "Psr\\Log\\"
+      ],
+      "used_by": {
+        "AssetBundle": 1,
+        "CacheBundle": 1,
+        "CampaignBundle": 23,
+        "ChannelBundle": 2,
+        "CoreBundle": 16,
+        "DashboardBundle": 1,
+        "EmailBundle": 9,
+        "FormBundle": 4,
+        "GrapesJsBuilderBundle": 2,
+        "IntegrationsBundle": 3,
+        "LeadBundle": 20,
+        "MarketplaceBundle": 4,
+        "MauticCrmBundle": 2,
+        "MauticFocusBundle": 1,
+        "MauticFullContactBundle": 1,
+        "MessengerBundle": 1,
+        "PageBundle": 2,
+        "PluginBundle": 4,
+        "PointBundle": 2,
+        "ReportBundle": 1,
+        "SmsBundle": 4,
+        "UserBundle": 9,
+        "WebhookBundle": 1
+      },
+      "files": 114,
+      "test_files": 78,
+      "classes_used": [
+        "Psr\\Log\\LogLevel",
+        "Psr\\Log\\LoggerInterface"
+      ],
+      "required_by": [
+        "composer/composer",
+        "composer/xdebug-handler",
+        "doctrine/data-fixtures",
+        "doctrine/dbal",
+        "doctrine/doctrine-fixtures-bundle",
+        "doctrine/doctrine-migrations-bundle",
+        "doctrine/migrations",
+        "lightsaml2/lightsaml",
+        "monolog/monolog",
+        "symfony/cache",
+        "symfony/error-handler",
+        "symfony/http-client",
+        "symfony/http-kernel",
+        "symfony/lock",
+        "symfony/mailer",
+        "symfony/messenger"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "psr/simple-cache",
+      "locked_version": "2.0.0",
+      "type": "library",
+      "declared_in": [],
+      "direct": false,
+      "namespaces": [
+        "Psr\\SimpleCache\\"
+      ],
+      "used_by": {
+        "EmailBundle": 1,
+        "MauticCrmBundle": 1,
+        "PluginBundle": 1
+      },
+      "files": 3,
+      "test_files": 1,
+      "classes_used": [
+        "Psr\\SimpleCache\\CacheInterface",
+        "Psr\\SimpleCache\\InvalidArgumentException"
+      ],
+      "required_by": [
+        "illuminate/contracts",
+        "phpoffice/phpspreadsheet"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "ramsey/uuid",
+      "constraint": "^4.7",
+      "locked_version": "4.7.5",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Ramsey\\Uuid\\"
+      ],
+      "used_by": {
+        "CoreBundle": 1,
+        "EmailBundle": 1,
+        "MarketplaceBundle": 1
+      },
+      "files": 3,
+      "test_files": 3,
+      "classes_used": [
+        "Ramsey\\Uuid\\Uuid"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "rector/rector",
+      "constraint": "^2.9.3",
+      "locked_version": "2.9.3",
+      "type": "library",
+      "dev": true,
+      "declared_in": [
+        "composer.json"
+      ],
+      "direct": true,
+      "used_by": {},
+      "files": 0,
+      "test_files": 0,
+      "go_replacement": ""
+    },
+    {
+      "package": "robrichards/xmlseclibs",
+      "locked_version": "4.0.2",
+      "type": "library",
+      "declared_in": [],
+      "direct": false,
+      "namespaces": [
+        "RobRichards\\XMLSecLibs\\"
+      ],
+      "used_by": {
+        "UserBundle": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "classes_used": [
+        "RobRichards\\XMLSecLibs\\XMLSecurityKey"
+      ],
+      "required_by": [
+        "lightsaml2/lightsaml"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "simshaun/recurr",
+      "constraint": "^5.0",
+      "locked_version": "v5.0.3",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Recurr\\"
+      ],
+      "used_by": {
+        "ReportBundle": 6
+      },
+      "files": 6,
+      "test_files": 6,
+      "classes_used": [
+        "Recurr\\Exception\\InvalidArgument",
+        "Recurr\\Exception\\InvalidRRule",
+        "Recurr\\Exception\\InvalidWeekday",
+        "Recurr\\Recurrence",
+        "Recurr\\RecurrenceCollection",
+        "Recurr\\Rule",
+        "Recurr\\Transformer\\ArrayTransformer"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/asset",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.0",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\Asset\\"
+      ],
+      "used_by": {
+        "CoreBundle": 1
+      },
+      "files": 1,
+      "test_files": 7,
+      "classes_used": [
+        "Symfony\\Component\\Asset\\Packages"
+      ],
+      "required_by": [
+        "api-platform/core",
+        "helios-ag/fm-elfinder-bundle",
+        "mautic/core-lib",
+        "oneup/uploader-bundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/asset-mapper",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.7",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\AssetMapper\\"
+      ],
+      "used_by": {
+        "app/config": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "required_by": [
+        "mautic/core-lib",
+        "symfonycasts/sass-bundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/browser-kit",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.5",
+      "type": "library",
+      "dev": true,
+      "declared_in": [
+        "composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\BrowserKit\\"
+      ],
+      "used_by": {},
+      "files": 0,
+      "test_files": 8,
+      "required_by": [
+        "liip/functional-test-bundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/cache",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.7",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\Cache\\"
+      ],
+      "used_by": {
+        "CacheBundle": 10,
+        "CoreBundle": 2,
+        "PluginBundle": 1
+      },
+      "files": 13,
+      "test_files": 9,
+      "classes_used": [
+        "Symfony\\Component\\Cache\\Adapter\\AdapterInterface",
+        "Symfony\\Component\\Cache\\Adapter\\FilesystemAdapter",
+        "Symfony\\Component\\Cache\\Adapter\\MemcachedAdapter",
+        "Symfony\\Component\\Cache\\Adapter\\ProxyAdapter",
+        "Symfony\\Component\\Cache\\Adapter\\RedisAdapter",
+        "Symfony\\Component\\Cache\\Adapter\\TagAwareAdapter",
+        "Symfony\\Component\\Cache\\Adapter\\TagAwareAdapterInterface",
+        "Symfony\\Component\\Cache\\CacheItem",
+        "Symfony\\Component\\Cache\\Exception\\InvalidArgumentException",
+        "Symfony\\Component\\Cache\\Psr16Cache"
+      ],
+      "required_by": [
+        "doctrine/doctrine-bundle",
+        "mautic/core-lib",
+        "symfony/expression-language",
+        "symfony/framework-bundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/config",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.5",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\Config\\"
+      ],
+      "used_by": {
+        "ApiBundle": 1,
+        "AssetBundle": 1,
+        "CacheBundle": 1,
+        "CampaignBundle": 1,
+        "CategoryBundle": 1,
+        "ChannelBundle": 1,
+        "ConfigBundle": 1,
+        "CoreBundle": 4,
+        "DashboardBundle": 1,
+        "DynamicContentBundle": 1,
+        "EmailBundle": 1,
+        "FormBundle": 1,
+        "GrapesJsBuilderBundle": 1,
+        "InstallBundle": 1,
+        "IntegrationsBundle": 1,
+        "LeadBundle": 1,
+        "MarketplaceBundle": 1,
+        "MauticCloudStorageBundle": 1,
+        "MauticCrmBundle": 1,
+        "MauticEmailMarketingBundle": 1,
+        "MauticFocusBundle": 1,
+        "MauticFullContactBundle": 1,
+        "MauticGmailBundle": 1,
+        "MauticOutlookBundle": 1,
+        "MauticTagManagerBundle": 1,
+        "MauticZapierBundle": 1,
+        "MessengerBundle": 1,
+        "NotificationBundle": 1,
+        "PageBundle": 1,
+        "PluginBundle": 1,
+        "PointBundle": 1,
+        "ProjectBundle": 1,
+        "ReportBundle": 1,
+        "SmsBundle": 1,
+        "StageBundle": 1,
+        "StatsBundle": 1,
+        "UserBundle": 2,
+        "WebhookBundle": 1,
+        "app": 1
+      },
+      "files": 43,
+      "test_files": 0,
+      "classes_used": [
+        "Symfony\\Component\\Config\\Definition\\Builder\\NodeDefinition",
+        "Symfony\\Component\\Config\\FileLocator",
+        "Symfony\\Component\\Config\\Loader\\Loader",
+        "Symfony\\Component\\Config\\Loader\\LoaderInterface",
+        "Symfony\\Component\\Config\\Resource\\FileExistenceResource"
+      ],
+      "required_by": [
+        "doctrine/doctrine-bundle",
+        "doctrine/doctrine-fixtures-bundle",
+        "doctrine/doctrine-migrations-bundle",
+        "exercise/htmlpurifier-bundle",
+        "friendsofsymfony/rest-bundle",
+        "jms/serializer-bundle",
+        "knplabs/knp-menu-bundle",
+        "mautic/core-lib",
+        "symfony/framework-bundle",
+        "symfony/maker-bundle",
+        "symfony/monolog-bundle",
+        "symfony/security-bundle",
+        "symfony/twig-bundle",
+        "symfony/web-profiler-bundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/console",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.8",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\Console\\"
+      ],
+      "used_by": {
+        "CacheBundle": 1,
+        "CampaignBundle": 16,
+        "ChannelBundle": 3,
+        "CoreBundle": 36,
+        "EmailBundle": 3,
+        "FormBundle": 2,
+        "InstallBundle": 3,
+        "IntegrationsBundle": 2,
+        "LeadBundle": 19,
+        "MarketplaceBundle": 4,
+        "MauticCrmBundle": 3,
+        "PluginBundle": 4,
+        "ReportBundle": 1,
+        "WebhookBundle": 2,
+        "app": 1,
+        "app/migrations": 2
+      },
+      "files": 102,
+      "test_files": 42,
+      "classes_used": [
+        "Symfony\\Component\\Console\\Attribute\\AsCommand",
+        "Symfony\\Component\\Console\\Attribute\\Option",
+        "Symfony\\Component\\Console\\Command\\Command",
+        "Symfony\\Component\\Console\\ConsoleEvents",
+        "Symfony\\Component\\Console\\Event\\ConsoleErrorEvent",
+        "Symfony\\Component\\Console\\Event\\ConsoleTerminateEvent",
+        "Symfony\\Component\\Console\\Helper\\Helper",
+        "Symfony\\Component\\Console\\Helper\\ProgressBar",
+        "Symfony\\Component\\Console\\Helper\\QuestionHelper",
+        "Symfony\\Component\\Console\\Helper\\SymfonyQuestionHelper",
+        "Symfony\\Component\\Console\\Helper\\Table",
+        "Symfony\\Component\\Console\\Input\\ArgvInput",
+        "Symfony\\Component\\Console\\Input\\ArrayInput",
+        "Symfony\\Component\\Console\\Input\\InputArgument",
+        "Symfony\\Component\\Console\\Input\\InputInterface",
+        "Symfony\\Component\\Console\\Input\\InputOption",
+        "Symfony\\Component\\Console\\Output\\BufferedOutput",
+        "Symfony\\Component\\Console\\Output\\ConsoleOutput",
+        "Symfony\\Component\\Console\\Output\\NullOutput",
+        "Symfony\\Component\\Console\\Output\\OutputInterface",
+        "Symfony\\Component\\Console\\Output\\StreamOutput",
+        "Symfony\\Component\\Console\\Question\\ConfirmationQuestion",
+        "Symfony\\Component\\Console\\Style\\SymfonyStyle"
+      ],
+      "required_by": [
+        "brianium/paratest",
+        "codeception/codeception",
+        "composer/composer",
+        "doctrine/doctrine-bundle",
+        "doctrine/doctrine-fixtures-bundle",
+        "doctrine/doctrine-migrations-bundle",
+        "doctrine/migrations",
+        "doctrine/orm",
+        "helios-ag/fm-elfinder-bundle",
+        "mautic/core-lib",
+        "psy/psysh",
+        "symfony/maker-bundle",
+        "symfonycasts/sass-bundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/css-selector",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.6",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\CssSelector\\"
+      ],
+      "used_by": {},
+      "files": 0,
+      "test_files": 0,
+      "required_by": [
+        "codeception/codeception",
+        "codeception/lib-web",
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/dependency-injection",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.7",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\DependencyInjection\\"
+      ],
+      "used_by": {
+        "ApiBundle": 5,
+        "AssetBundle": 2,
+        "CacheBundle": 5,
+        "CampaignBundle": 6,
+        "CategoryBundle": 2,
+        "ChannelBundle": 2,
+        "ConfigBundle": 2,
+        "CoreBundle": 29,
+        "DashboardBundle": 2,
+        "DynamicContentBundle": 2,
+        "EmailBundle": 5,
+        "FormBundle": 2,
+        "GrapesJsBuilderBundle": 2,
+        "InstallBundle": 4,
+        "IntegrationsBundle": 10,
+        "LeadBundle": 5,
+        "MarketplaceBundle": 3,
+        "MauticCloudStorageBundle": 2,
+        "MauticCrmBundle": 2,
+        "MauticEmailMarketingBundle": 2,
+        "MauticFocusBundle": 2,
+        "MauticFullContactBundle": 2,
+        "MauticGmailBundle": 2,
+        "MauticOutlookBundle": 2,
+        "MauticTagManagerBundle": 2,
+        "MauticZapierBundle": 2,
+        "MessengerBundle": 3,
+        "NotificationBundle": 2,
+        "PageBundle": 2,
+        "PluginBundle": 5,
+        "PointBundle": 3,
+        "ProjectBundle": 3,
+        "ReportBundle": 3,
+        "SmsBundle": 5,
+        "StageBundle": 3,
+        "StatsBundle": 2,
+        "UserBundle": 17,
+        "WebhookBundle": 2,
+        "app": 2,
+        "app/config": 9
+      },
+      "files": 167,
+      "test_files": 25,
+      "classes_used": [
+        "Symfony\\Component\\DependencyInjection\\Attribute\\AsAlias",
+        "Symfony\\Component\\DependencyInjection\\Attribute\\AsDecorator",
+        "Symfony\\Component\\DependencyInjection\\Attribute\\Autowire",
+        "Symfony\\Component\\DependencyInjection\\Attribute\\AutowireIterator",
+        "Symfony\\Component\\DependencyInjection\\Attribute\\AutowireLocator",
+        "Symfony\\Component\\DependencyInjection\\Attribute\\Exclude",
+        "Symfony\\Component\\DependencyInjection\\ChildDefinition",
+        "Symfony\\Component\\DependencyInjection\\Compiler\\CompilerPassInterface",
+        "Symfony\\Component\\DependencyInjection\\Compiler\\PassConfig",
+        "Symfony\\Component\\DependencyInjection\\ContainerBuilder",
+        "Symfony\\Component\\DependencyInjection\\ContainerInterface",
+        "Symfony\\Component\\DependencyInjection\\Definition",
+        "Symfony\\Component\\DependencyInjection\\EnvVarProcessorInterface",
+        "Symfony\\Component\\DependencyInjection\\Exception\\InvalidArgumentException",
+        "Symfony\\Component\\DependencyInjection\\Exception\\RuntimeException",
+        "Symfony\\Component\\DependencyInjection\\Exception\\ServiceNotFoundException",
+        "Symfony\\Component\\DependencyInjection\\Extension\\Extension",
+        "Symfony\\Component\\DependencyInjection\\Loader\\Configurator\\ContainerConfigurator",
+        "Symfony\\Component\\DependencyInjection\\Loader\\Configurator\\Mautic\\CoreBundle\\DependencyInjection\\MauticCoreExtension",
+        "Symfony\\Component\\DependencyInjection\\Loader\\Configurator\\Symfony\\Component\\DependencyInjection\\ContainerBuilder",
+        "Symfony\\Component\\DependencyInjection\\Loader\\Configurator\\abstract_arg",
+        "Symfony\\Component\\DependencyInjection\\Loader\\Configurator\\expr",
+        "Symfony\\Component\\DependencyInjection\\Loader\\Configurator\\param",
+        "Symfony\\Component\\DependencyInjection\\Loader\\Configurator\\service",
+        "Symfony\\Component\\DependencyInjection\\Loader\\PhpFileLoader",
+        "Symfony\\Component\\DependencyInjection\\ParameterBag\\ParameterBagInterface",
+        "Symfony\\Component\\DependencyInjection\\Reference",
+        "Symfony\\Component\\DependencyInjection\\ServiceLocator"
+      ],
+      "required_by": [
+        "doctrine/doctrine-bundle",
+        "doctrine/doctrine-fixtures-bundle",
+        "doctrine/doctrine-migrations-bundle",
+        "exercise/htmlpurifier-bundle",
+        "friendsofsymfony/rest-bundle",
+        "jms/serializer-bundle",
+        "klapaudius/oauth-server-bundle",
+        "knplabs/knp-menu-bundle",
+        "lightsaml2/symfony-bridge",
+        "mautic/core-lib",
+        "symfony/framework-bundle",
+        "symfony/maker-bundle",
+        "symfony/monolog-bundle",
+        "symfony/security-bundle",
+        "symfony/twig-bundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/doctrine-bridge",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.7",
+      "type": "symfony-bridge",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Bridge\\Doctrine\\"
+      ],
+      "used_by": {
+        "EmailBundle": 1,
+        "LeadBundle": 3,
+        "MauticTagManagerBundle": 1,
+        "ProjectBundle": 1,
+        "StageBundle": 1,
+        "UserBundle": 3
+      },
+      "files": 10,
+      "test_files": 4,
+      "classes_used": [
+        "Symfony\\Bridge\\Doctrine\\Form\\Type\\EntityType",
+        "Symfony\\Bridge\\Doctrine\\Validator\\Constraints\\UniqueEntity"
+      ],
+      "required_by": [
+        "doctrine/doctrine-bundle",
+        "doctrine/doctrine-fixtures-bundle",
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/doctrine-messenger",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.7",
+      "type": "symfony-messenger-bridge",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\Messenger\\Bridge\\Doctrine\\"
+      ],
+      "used_by": {},
+      "files": 0,
+      "test_files": 0,
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/dom-crawler",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.5",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\DomCrawler\\"
+      ],
+      "used_by": {
+        "EmailBundle": 1
+      },
+      "files": 1,
+      "test_files": 66,
+      "classes_used": [
+        "Symfony\\Component\\DomCrawler\\Crawler"
+      ],
+      "required_by": [
+        "mautic/core-lib",
+        "symfony/browser-kit"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/dotenv",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.6",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\Dotenv\\"
+      ],
+      "used_by": {
+        "CoreBundle": 1,
+        "app/config": 1
+      },
+      "files": 2,
+      "test_files": 1,
+      "classes_used": [
+        "Symfony\\Component\\Dotenv\\Dotenv"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/error-handler",
+      "locked_version": "v8.1.5",
+      "type": "library",
+      "declared_in": [],
+      "direct": false,
+      "namespaces": [
+        "Symfony\\Component\\ErrorHandler\\"
+      ],
+      "used_by": {
+        "CoreBundle": 2,
+        "app": 1
+      },
+      "files": 3,
+      "test_files": 0,
+      "classes_used": [
+        "Symfony\\Component\\ErrorHandler\\Debug",
+        "Symfony\\Component\\ErrorHandler\\Error\\FatalError",
+        "Symfony\\Component\\ErrorHandler\\Error\\OutOfMemoryError",
+        "Symfony\\Component\\ErrorHandler\\Exception\\FlattenException"
+      ],
+      "required_by": [
+        "symfony/framework-bundle",
+        "symfony/http-kernel"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/event-dispatcher",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.5",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\EventDispatcher\\"
+      ],
+      "used_by": {
+        "ApiBundle": 10,
+        "AssetBundle": 17,
+        "CampaignBundle": 33,
+        "CategoryBundle": 4,
+        "ChannelBundle": 8,
+        "ConfigBundle": 1,
+        "CoreBundle": 33,
+        "DashboardBundle": 4,
+        "DynamicContentBundle": 10,
+        "EmailBundle": 42,
+        "FormBundle": 27,
+        "GrapesJsBuilderBundle": 5,
+        "IntegrationsBundle": 18,
+        "LeadBundle": 84,
+        "MarketplaceBundle": 2,
+        "MauticCloudStorageBundle": 1,
+        "MauticCrmBundle": 2,
+        "MauticFocusBundle": 10,
+        "MauticFullContactBundle": 2,
+        "MauticTagManagerBundle": 1,
+        "MessengerBundle": 1,
+        "NotificationBundle": 10,
+        "PageBundle": 19,
+        "PluginBundle": 9,
+        "PointBundle": 15,
+        "ProjectBundle": 2,
+        "ReportBundle": 12,
+        "SmsBundle": 18,
+        "StageBundle": 6,
+        "StatsBundle": 1,
+        "UserBundle": 21,
+        "WebhookBundle": 6
+      },
+      "files": 434,
+      "test_files": 166,
+      "classes_used": [
+        "Symfony\\Component\\EventDispatcher\\Attribute\\AsEventListener",
+        "Symfony\\Component\\EventDispatcher\\EventDispatcherInterface",
+        "Symfony\\Component\\EventDispatcher\\EventSubscriberInterface"
+      ],
+      "required_by": [
+        "codeception/codeception",
+        "friendsofsymfony/rest-bundle",
+        "lightsaml2/lightsaml",
+        "liip/test-fixtures-bundle",
+        "mautic/core-lib",
+        "symfony/doctrine-messenger",
+        "symfony/form",
+        "symfony/framework-bundle",
+        "symfony/http-kernel",
+        "symfony/mailer",
+        "symfony/security-bundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/event-dispatcher-contracts",
+      "locked_version": "v3.7.1",
+      "type": "library",
+      "declared_in": [],
+      "direct": false,
+      "namespaces": [
+        "Symfony\\Contracts\\EventDispatcher\\"
+      ],
+      "used_by": {
+        "ApiBundle": 2,
+        "CampaignBundle": 17,
+        "ChannelBundle": 4,
+        "ConfigBundle": 1,
+        "CoreBundle": 32,
+        "DynamicContentBundle": 1,
+        "EmailBundle": 10,
+        "FormBundle": 2,
+        "IntegrationsBundle": 18,
+        "LeadBundle": 35,
+        "MauticFocusBundle": 1,
+        "PageBundle": 4,
+        "PluginBundle": 4,
+        "PointBundle": 3,
+        "ProjectBundle": 4,
+        "ReportBundle": 3,
+        "SmsBundle": 5,
+        "StageBundle": 1,
+        "StatsBundle": 1,
+        "UserBundle": 5,
+        "WebhookBundle": 4
+      },
+      "files": 157,
+      "test_files": 19,
+      "classes_used": [
+        "Symfony\\Contracts\\EventDispatcher\\Event",
+        "Symfony\\Contracts\\EventDispatcher\\EventDispatcherInterface"
+      ],
+      "required_by": [
+        "liip/test-fixtures-bundle",
+        "oneup/uploader-bundle",
+        "symfony/event-dispatcher",
+        "symfony/security-core"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/expression-language",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.6",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\ExpressionLanguage\\"
+      ],
+      "used_by": {},
+      "files": 0,
+      "test_files": 0,
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/filesystem",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.6",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\Filesystem\\"
+      ],
+      "used_by": {
+        "AssetBundle": 1,
+        "CampaignBundle": 2,
+        "CoreBundle": 9,
+        "DashboardBundle": 2,
+        "EmailBundle": 1,
+        "FormBundle": 1,
+        "GrapesJsBuilderBundle": 1,
+        "InstallBundle": 1,
+        "LeadBundle": 2,
+        "MarketplaceBundle": 1
+      },
+      "files": 21,
+      "test_files": 19,
+      "classes_used": [
+        "Symfony\\Component\\Filesystem\\Exception\\IOException",
+        "Symfony\\Component\\Filesystem\\Filesystem",
+        "Symfony\\Component\\Filesystem\\Path"
+      ],
+      "required_by": [
+        "aws/aws-sdk-php",
+        "composer/composer",
+        "mautic/core-lib",
+        "symfony/asset-mapper",
+        "symfony/config",
+        "symfony/framework-bundle",
+        "symfony/maker-bundle",
+        "symfonycasts/sass-bundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/finder",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.7",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\Finder\\"
+      ],
+      "used_by": {
+        "CoreBundle": 10,
+        "GrapesJsBuilderBundle": 1,
+        "PluginBundle": 1,
+        "app": 1
+      },
+      "files": 13,
+      "test_files": 4,
+      "classes_used": [
+        "Symfony\\Component\\Finder\\Finder",
+        "Symfony\\Component\\Finder\\SplFileInfo"
+      ],
+      "required_by": [
+        "codeception/codeception",
+        "composer/class-map-generator",
+        "composer/composer",
+        "mautic/core-lib",
+        "oneup/uploader-bundle",
+        "symfony/framework-bundle",
+        "symfony/maker-bundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/form",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.7",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\Form\\"
+      ],
+      "used_by": {
+        "ApiBundle": 6,
+        "AssetBundle": 9,
+        "CampaignBundle": 19,
+        "CategoryBundle": 6,
+        "ChannelBundle": 8,
+        "ConfigBundle": 7,
+        "CoreBundle": 60,
+        "DashboardBundle": 5,
+        "DynamicContentBundle": 8,
+        "EmailBundle": 29,
+        "FormBundle": 39,
+        "InstallBundle": 4,
+        "IntegrationsBundle": 10,
+        "LeadBundle": 97,
+        "MarketplaceBundle": 1,
+        "MauticCloudStorageBundle": 1,
+        "MauticCrmBundle": 8,
+        "MauticEmailMarketingBundle": 5,
+        "MauticFocusBundle": 10,
+        "MauticFullContactBundle": 3,
+        "MauticGmailBundle": 1,
+        "MauticOutlookBundle": 1,
+        "MauticTagManagerBundle": 6,
+        "MessengerBundle": 1,
+        "NotificationBundle": 13,
+        "PageBundle": 17,
+        "PluginBundle": 14,
+        "PointBundle": 18,
+        "ProjectBundle": 8,
+        "ReportBundle": 15,
+        "SmsBundle": 9,
+        "StageBundle": 11,
+        "UserBundle": 24,
+        "WebhookBundle": 7
+      },
+      "files": 480,
+      "test_files": 67,
+      "classes_used": [
+        "Symfony\\Component\\Form\\AbstractType",
+        "Symfony\\Component\\Form\\AbstractTypeExtension",
+        "Symfony\\Component\\Form\\CallbackTransformer",
+        "Symfony\\Component\\Form\\ChoiceList\\ArrayChoiceList",
+        "Symfony\\Component\\Form\\ChoiceList\\ChoiceListInterface",
+        "Symfony\\Component\\Form\\ChoiceList\\Loader\\ChoiceLoaderInterface",
+        "Symfony\\Component\\Form\\ChoiceList\\View\\ChoiceView",
+        "Symfony\\Component\\Form\\ClickableInterface",
+        "Symfony\\Component\\Form\\DataTransformerInterface",
+        "Symfony\\Component\\Form\\Event\\PreSubmitEvent",
+        "Symfony\\Component\\Form\\Exception\\LogicException",
+        "Symfony\\Component\\Form\\Exception\\TransformationFailedException",
+        "Symfony\\Component\\Form\\Exception\\UnexpectedTypeException",
+        "Symfony\\Component\\Form\\Extension\\Core\\Type\\ButtonType",
+        "Symfony\\Component\\Form\\Extension\\Core\\Type\\CheckboxType",
+        "Symfony\\Component\\Form\\Extension\\Core\\Type\\ChoiceType",
+        "Symfony\\Component\\Form\\Extension\\Core\\Type\\CollectionType",
+        "Symfony\\Component\\Form\\Extension\\Core\\Type\\DateTimeType",
+        "Symfony\\Component\\Form\\Extension\\Core\\Type\\DateType",
+        "Symfony\\Component\\Form\\Extension\\Core\\Type\\EmailType",
+        "Symfony\\Component\\Form\\Extension\\Core\\Type\\FileType",
+        "Symfony\\Component\\Form\\Extension\\Core\\Type\\FormType",
+        "Symfony\\Component\\Form\\Extension\\Core\\Type\\HiddenType",
+        "Symfony\\Component\\Form\\Extension\\Core\\Type\\IntegerType",
+        "Symfony\\Component\\Form\\Extension\\Core\\Type\\LocaleType",
+        "Symfony\\Component\\Form\\Extension\\Core\\Type\\MoneyType",
+        "Symfony\\Component\\Form\\Extension\\Core\\Type\\NumberType",
+        "Symfony\\Component\\Form\\Extension\\Core\\Type\\PasswordType",
+        "Symfony\\Component\\Form\\Extension\\Core\\Type\\RepeatedType",
+        "Symfony\\Component\\Form\\Extension\\Core\\Type\\SubmitType",
+        "Symfony\\Component\\Form\\Extension\\Core\\Type\\TextType",
+        "Symfony\\Component\\Form\\Extension\\Core\\Type\\TextareaType",
+        "Symfony\\Component\\Form\\Extension\\Core\\Type\\TimeType",
+        "Symfony\\Component\\Form\\Extension\\Core\\Type\\TimezoneType",
+        "Symfony\\Component\\Form\\Extension\\Core\\Type\\UrlType",
+        "Symfony\\Component\\Form\\Form",
+        "Symfony\\Component\\Form\\FormBuilder",
+        "Symfony\\Component\\Form\\FormBuilderInterface",
+        "Symfony\\Component\\Form\\FormError",
+        "Symfony\\Component\\Form\\FormEvent",
+        "Symfony\\Component\\Form\\FormEvents",
+        "Symfony\\Component\\Form\\FormFactoryInterface",
+        "Symfony\\Component\\Form\\FormInterface",
+        "Symfony\\Component\\Form\\FormRendererInterface",
+        "Symfony\\Component\\Form\\FormTypeInterface",
+        "Symfony\\Component\\Form\\FormView",
+        "Symfony\\Component\\Form\\SubmitButton"
+      ],
+      "required_by": [
+        "helios-ag/fm-elfinder-bundle",
+        "klapaudius/oauth-server-bundle",
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/framework-bundle",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.7",
+      "type": "symfony-bundle",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Bundle\\FrameworkBundle\\"
+      ],
+      "used_by": {
+        "CampaignBundle": 2,
+        "CoreBundle": 4,
+        "EmailBundle": 2,
+        "InstallBundle": 1,
+        "MauticFullContactBundle": 1,
+        "SmsBundle": 1,
+        "app": 2
+      },
+      "files": 13,
+      "test_files": 17,
+      "classes_used": [
+        "Symfony\\Bundle\\FrameworkBundle\\Console\\Application",
+        "Symfony\\Bundle\\FrameworkBundle\\Controller\\AbstractController",
+        "Symfony\\Bundle\\FrameworkBundle\\FrameworkBundle",
+        "Symfony\\Bundle\\FrameworkBundle\\Routing\\Router"
+      ],
+      "required_by": [
+        "doctrine/doctrine-bundle",
+        "doctrine/doctrine-migrations-bundle",
+        "friendsofsymfony/rest-bundle",
+        "helios-ag/fm-elfinder-bundle",
+        "jms/serializer-bundle",
+        "klapaudius/oauth-server-bundle",
+        "lightsaml2/sp-bundle",
+        "lightsaml2/symfony-bridge",
+        "liip/functional-test-bundle",
+        "liip/test-fixtures-bundle",
+        "mautic/core-lib",
+        "oneup/uploader-bundle",
+        "symfony/maker-bundle",
+        "symfony/web-profiler-bundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/http-client",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.7",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\HttpClient\\"
+      ],
+      "used_by": {
+        "CoreBundle": 2,
+        "app/config": 1
+      },
+      "files": 3,
+      "test_files": 6,
+      "classes_used": [
+        "Symfony\\Component\\HttpClient\\HttpClient",
+        "Symfony\\Component\\HttpClient\\MockHttpClient"
+      ],
+      "required_by": [
+        "mautic/core-lib",
+        "symfony/asset-mapper",
+        "symfonycasts/sass-bundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/http-client-contracts",
+      "locked_version": "v3.7.3",
+      "type": "library",
+      "declared_in": [],
+      "direct": false,
+      "namespaces": [
+        "Symfony\\Contracts\\HttpClient\\"
+      ],
+      "used_by": {
+        "CoreBundle": 4,
+        "MauticEmailMarketingBundle": 3
+      },
+      "files": 7,
+      "test_files": 2,
+      "classes_used": [
+        "Symfony\\Contracts\\HttpClient\\Exception\\ExceptionInterface",
+        "Symfony\\Contracts\\HttpClient\\Exception\\TransportExceptionInterface",
+        "Symfony\\Contracts\\HttpClient\\HttpClientInterface"
+      ],
+      "required_by": [
+        "symfony/http-client"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/http-foundation",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.7",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\HttpFoundation\\"
+      ],
+      "used_by": {
+        "ApiBundle": 14,
+        "AssetBundle": 12,
+        "CampaignBundle": 12,
+        "CategoryBundle": 6,
+        "ChannelBundle": 4,
+        "ConfigBundle": 4,
+        "CoreBundle": 57,
+        "DashboardBundle": 5,
+        "DynamicContentBundle": 4,
+        "EmailBundle": 13,
+        "FormBundle": 16,
+        "GrapesJsBuilderBundle": 6,
+        "InstallBundle": 3,
+        "IntegrationsBundle": 5,
+        "LeadBundle": 37,
+        "MarketplaceBundle": 6,
+        "MauticCrmBundle": 1,
+        "MauticFocusBundle": 6,
+        "MauticFullContactBundle": 2,
+        "MauticTagManagerBundle": 2,
+        "MessengerBundle": 4,
+        "NotificationBundle": 7,
+        "PageBundle": 12,
+        "PluginBundle": 6,
+        "PointBundle": 11,
+        "ProjectBundle": 3,
+        "ReportBundle": 6,
+        "SmsBundle": 8,
+        "StageBundle": 3,
+        "UserBundle": 28,
+        "WebhookBundle": 3,
+        "app": 1,
+        "app/config": 2,
+        "app/middlewares": 7
+      },
+      "files": 316,
+      "test_files": 411,
+      "classes_used": [
+        "Symfony\\Component\\HttpFoundation\\BinaryFileResponse",
+        "Symfony\\Component\\HttpFoundation\\Cookie",
+        "Symfony\\Component\\HttpFoundation\\Exception\\BadRequestException",
+        "Symfony\\Component\\HttpFoundation\\Exception\\SessionNotFoundException",
+        "Symfony\\Component\\HttpFoundation\\File\\Exception\\FileException",
+        "Symfony\\Component\\HttpFoundation\\File\\Exception\\FileNotFoundException",
+        "Symfony\\Component\\HttpFoundation\\File\\Exception\\UploadException",
+        "Symfony\\Component\\HttpFoundation\\File\\File",
+        "Symfony\\Component\\HttpFoundation\\File\\UploadedFile",
+        "Symfony\\Component\\HttpFoundation\\HeaderUtils",
+        "Symfony\\Component\\HttpFoundation\\InputBag",
+        "Symfony\\Component\\HttpFoundation\\JsonResponse",
+        "Symfony\\Component\\HttpFoundation\\ParameterBag",
+        "Symfony\\Component\\HttpFoundation\\RedirectResponse",
+        "Symfony\\Component\\HttpFoundation\\Request",
+        "Symfony\\Component\\HttpFoundation\\RequestStack",
+        "Symfony\\Component\\HttpFoundation\\Response",
+        "Symfony\\Component\\HttpFoundation\\ResponseHeaderBag",
+        "Symfony\\Component\\HttpFoundation\\ServerBag",
+        "Symfony\\Component\\HttpFoundation\\Session\\Session",
+        "Symfony\\Component\\HttpFoundation\\Session\\SessionFactoryInterface",
+        "Symfony\\Component\\HttpFoundation\\Session\\SessionInterface",
+        "Symfony\\Component\\HttpFoundation\\StreamedResponse"
+      ],
+      "required_by": [
+        "api-platform/core",
+        "doctrine/doctrine-migrations-bundle",
+        "friendsofsymfony/rest-bundle",
+        "klapaudius/oauth2-php",
+        "lightsaml2/lightsaml",
+        "mautic/core-lib",
+        "symfony/framework-bundle",
+        "symfony/http-kernel",
+        "symfony/security-bundle",
+        "symfony/security-http",
+        "symfony/twig-bundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/http-kernel",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.7",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\HttpKernel\\"
+      ],
+      "used_by": {
+        "ApiBundle": 5,
+        "AssetBundle": 2,
+        "CacheBundle": 2,
+        "CampaignBundle": 4,
+        "CategoryBundle": 2,
+        "ChannelBundle": 2,
+        "ConfigBundle": 1,
+        "CoreBundle": 20,
+        "DashboardBundle": 4,
+        "DynamicContentBundle": 2,
+        "EmailBundle": 7,
+        "FormBundle": 2,
+        "GrapesJsBuilderBundle": 1,
+        "InstallBundle": 2,
+        "IntegrationsBundle": 1,
+        "LeadBundle": 13,
+        "MauticFocusBundle": 2,
+        "MauticTagManagerBundle": 1,
+        "MessengerBundle": 1,
+        "NotificationBundle": 2,
+        "PageBundle": 3,
+        "PluginBundle": 2,
+        "PointBundle": 6,
+        "ProjectBundle": 2,
+        "ReportBundle": 2,
+        "SmsBundle": 5,
+        "StageBundle": 3,
+        "StatsBundle": 1,
+        "UserBundle": 10,
+        "WebhookBundle": 2,
+        "app": 1,
+        "app/middlewares": 7
+      },
+      "files": 120,
+      "test_files": 24,
+      "classes_used": [
+        "Symfony\\Component\\HttpKernel\\Bundle\\Bundle",
+        "Symfony\\Component\\HttpKernel\\CacheClearer\\CacheClearerInterface",
+        "Symfony\\Component\\HttpKernel\\CacheWarmer\\CacheWarmerInterface",
+        "Symfony\\Component\\HttpKernel\\CacheWarmer\\WarmableInterface",
+        "Symfony\\Component\\HttpKernel\\Controller\\ArgumentResolverInterface",
+        "Symfony\\Component\\HttpKernel\\Controller\\ControllerResolverInterface",
+        "Symfony\\Component\\HttpKernel\\EventListener\\ErrorListener",
+        "Symfony\\Component\\HttpKernel\\Event\\ControllerEvent",
+        "Symfony\\Component\\HttpKernel\\Event\\ExceptionEvent",
+        "Symfony\\Component\\HttpKernel\\Event\\RequestEvent",
+        "Symfony\\Component\\HttpKernel\\Event\\ResponseEvent",
+        "Symfony\\Component\\HttpKernel\\Event\\ViewEvent",
+        "Symfony\\Component\\HttpKernel\\Exception\\AccessDeniedHttpException",
+        "Symfony\\Component\\HttpKernel\\Exception\\BadRequestHttpException",
+        "Symfony\\Component\\HttpKernel\\Exception\\ConflictHttpException",
+        "Symfony\\Component\\HttpKernel\\Exception\\HttpException",
+        "Symfony\\Component\\HttpKernel\\Exception\\MethodNotAllowedHttpException",
+        "Symfony\\Component\\HttpKernel\\Exception\\NotFoundHttpException",
+        "Symfony\\Component\\HttpKernel\\Exception\\PreconditionRequiredHttpException",
+        "Symfony\\Component\\HttpKernel\\HttpKernelInterface",
+        "Symfony\\Component\\HttpKernel\\Kernel",
+        "Symfony\\Component\\HttpKernel\\KernelEvents",
+        "Symfony\\Component\\HttpKernel\\KernelInterface",
+        "Symfony\\Component\\HttpKernel\\Log\\DebugLoggerInterface",
+        "Symfony\\Component\\HttpKernel\\TerminableInterface"
+      ],
+      "required_by": [
+        "api-platform/core",
+        "doctrine/doctrine-fixtures-bundle",
+        "doctrine/doctrine-migrations-bundle",
+        "exercise/htmlpurifier-bundle",
+        "friendsofsymfony/rest-bundle",
+        "knplabs/knp-menu-bundle",
+        "mautic/core-lib",
+        "symfony/framework-bundle",
+        "symfony/maker-bundle",
+        "symfony/monolog-bridge",
+        "symfony/monolog-bundle",
+        "symfony/security-bundle",
+        "symfony/security-http",
+        "symfony/twig-bundle",
+        "symfony/web-profiler-bundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/intl",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.5",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\Intl\\"
+      ],
+      "used_by": {
+        "CampaignBundle": 1,
+        "CoreBundle": 4,
+        "LeadBundle": 2
+      },
+      "files": 7,
+      "test_files": 0,
+      "classes_used": [
+        "Symfony\\Component\\Intl\\Countries",
+        "Symfony\\Component\\Intl\\Languages",
+        "Symfony\\Component\\Intl\\Locales"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/lock",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.6",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\Lock\\"
+      ],
+      "used_by": {
+        "CoreBundle": 1
+      },
+      "files": 1,
+      "test_files": 2,
+      "classes_used": [
+        "Symfony\\Component\\Lock\\LockFactory",
+        "Symfony\\Component\\Lock\\LockInterface",
+        "Symfony\\Component\\Lock\\Store\\FlockStore",
+        "Symfony\\Component\\Lock\\Store\\RedisStore"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/mailer",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.7",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\Mailer\\"
+      ],
+      "used_by": {
+        "EmailBundle": 7,
+        "MessengerBundle": 1,
+        "app/config": 1
+      },
+      "files": 9,
+      "test_files": 14,
+      "classes_used": [
+        "Symfony\\Component\\Mailer\\Envelope",
+        "Symfony\\Component\\Mailer\\Exception\\ExceptionInterface",
+        "Symfony\\Component\\Mailer\\Exception\\InvalidArgumentException",
+        "Symfony\\Component\\Mailer\\Exception\\TransportException",
+        "Symfony\\Component\\Mailer\\Exception\\TransportExceptionInterface",
+        "Symfony\\Component\\Mailer\\Exception\\UnsupportedSchemeException",
+        "Symfony\\Component\\Mailer\\MailerInterface",
+        "Symfony\\Component\\Mailer\\Messenger\\SendEmailMessage",
+        "Symfony\\Component\\Mailer\\SentMessage",
+        "Symfony\\Component\\Mailer\\Transport",
+        "Symfony\\Component\\Mailer\\Transport\\Dsn",
+        "Symfony\\Component\\Mailer\\Transport\\TransportInterface",
+        "Symfony\\Component\\Mailer\\Transport\\Transports"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/maker-bundle",
+      "constraint": "^1.64",
+      "locked_version": "1.68.0",
+      "type": "symfony-bundle",
+      "dev": true,
+      "declared_in": [
+        "composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Bundle\\MakerBundle\\"
+      ],
+      "used_by": {
+        "app": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "classes_used": [
+        "Symfony\\Bundle\\MakerBundle\\MakerBundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/messenger",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.7",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\Messenger\\"
+      ],
+      "used_by": {
+        "EmailBundle": 1,
+        "MessengerBundle": 10,
+        "PageBundle": 1
+      },
+      "files": 12,
+      "test_files": 3,
+      "classes_used": [
+        "Symfony\\Component\\Messenger\\Attribute\\AsMessageHandler",
+        "Symfony\\Component\\Messenger\\Envelope",
+        "Symfony\\Component\\Messenger\\Exception\\RecoverableMessageHandlingException",
+        "Symfony\\Component\\Messenger\\Exception\\UnrecoverableExceptionInterface",
+        "Symfony\\Component\\Messenger\\Handler\\Acknowledger",
+        "Symfony\\Component\\Messenger\\MessageBusInterface",
+        "Symfony\\Component\\Messenger\\Retry\\MultiplierRetryStrategy",
+        "Symfony\\Component\\Messenger\\Retry\\RetryStrategyInterface",
+        "Symfony\\Component\\Messenger\\Transport\\Serialization\\SerializerInterface",
+        "Symfony\\Component\\Messenger\\Transport\\TransportFactory",
+        "Symfony\\Component\\Messenger\\Transport\\TransportFactoryInterface",
+        "Symfony\\Component\\Messenger\\Transport\\TransportInterface"
+      ],
+      "required_by": [
+        "mautic/core-lib",
+        "symfony/doctrine-messenger"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/mime",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.7",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\Mime\\"
+      ],
+      "used_by": {
+        "CoreBundle": 1,
+        "EmailBundle": 8,
+        "MessengerBundle": 1
+      },
+      "files": 10,
+      "test_files": 10,
+      "classes_used": [
+        "Symfony\\Component\\Mime\\Address",
+        "Symfony\\Component\\Mime\\Crypto\\SMimeSigner",
+        "Symfony\\Component\\Mime\\Email",
+        "Symfony\\Component\\Mime\\Exception\\RfcComplianceException",
+        "Symfony\\Component\\Mime\\Header\\HeaderInterface",
+        "Symfony\\Component\\Mime\\Header\\MailboxListHeader",
+        "Symfony\\Component\\Mime\\Header\\UnstructuredHeader",
+        "Symfony\\Component\\Mime\\Message",
+        "Symfony\\Component\\Mime\\MimeTypes",
+        "Symfony\\Component\\Mime\\RawMessage"
+      ],
+      "required_by": [
+        "mautic/core-lib",
+        "oneup/uploader-bundle",
+        "symfony/mailer"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/monolog-bridge",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.6",
+      "type": "symfony-bridge",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Bridge\\Monolog\\"
+      ],
+      "used_by": {},
+      "files": 0,
+      "test_files": 0,
+      "required_by": [
+        "mautic/core-lib",
+        "symfony/monolog-bundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/monolog-bundle",
+      "constraint": "~4.0.2",
+      "locked_version": "v4.0.2",
+      "type": "symfony-bundle",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Bundle\\MonologBundle\\"
+      ],
+      "used_by": {
+        "app": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "classes_used": [
+        "Symfony\\Bundle\\MonologBundle\\MonologBundle"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/options-resolver",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.0",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\OptionsResolver\\"
+      ],
+      "used_by": {
+        "ApiBundle": 1,
+        "AssetBundle": 2,
+        "CampaignBundle": 8,
+        "CategoryBundle": 3,
+        "ChannelBundle": 4,
+        "ConfigBundle": 2,
+        "CoreBundle": 29,
+        "DynamicContentBundle": 4,
+        "EmailBundle": 12,
+        "FormBundle": 9,
+        "IntegrationsBundle": 7,
+        "LeadBundle": 27,
+        "MauticEmailMarketingBundle": 2,
+        "MauticFocusBundle": 6,
+        "MauticGmailBundle": 1,
+        "MauticOutlookBundle": 1,
+        "MauticTagManagerBundle": 1,
+        "NotificationBundle": 8,
+        "PageBundle": 5,
+        "PluginBundle": 9,
+        "PointBundle": 7,
+        "ProjectBundle": 4,
+        "ReportBundle": 6,
+        "SmsBundle": 3,
+        "StageBundle": 6,
+        "UserBundle": 7,
+        "WebhookBundle": 1
+      },
+      "files": 175,
+      "test_files": 7,
+      "classes_used": [
+        "Symfony\\Component\\OptionsResolver\\Exception\\AccessException",
+        "Symfony\\Component\\OptionsResolver\\Options",
+        "Symfony\\Component\\OptionsResolver\\OptionsResolver"
+      ],
+      "required_by": [
+        "mautic/core-lib",
+        "symfony/form",
+        "symfony/rate-limiter"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/password-hasher",
+      "locked_version": "v8.1.0",
+      "type": "library",
+      "declared_in": [],
+      "direct": false,
+      "namespaces": [
+        "Symfony\\Component\\PasswordHasher\\"
+      ],
+      "used_by": {
+        "InstallBundle": 1,
+        "UserBundle": 5
+      },
+      "files": 6,
+      "test_files": 32,
+      "classes_used": [
+        "Symfony\\Component\\PasswordHasher\\Hasher\\PasswordHasherFactoryInterface",
+        "Symfony\\Component\\PasswordHasher\\Hasher\\UserPasswordHasherInterface"
+      ],
+      "required_by": [
+        "symfony/security-bundle",
+        "symfony/security-core"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/phpunit-bridge",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.6",
+      "type": "symfony-bridge",
+      "dev": true,
+      "declared_in": [
+        "composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Bridge\\PhpUnit\\"
+      ],
+      "used_by": {},
+      "files": 0,
+      "test_files": 0,
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/polyfill-mbstring",
+      "constraint": "~1.0",
+      "locked_version": "v1.43.0",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Polyfill\\Mbstring\\"
+      ],
+      "used_by": {},
+      "files": 0,
+      "test_files": 0,
+      "required_by": [
+        "bjeavons/zxcvbn-php",
+        "giggsey/libphonenumber-for-php",
+        "mautic/core-lib",
+        "mtdowling/jmespath.php",
+        "php-webdriver/webdriver",
+        "symfony/console",
+        "symfony/doctrine-bridge",
+        "symfony/dom-crawler",
+        "symfony/filesystem",
+        "symfony/form",
+        "symfony/framework-bundle",
+        "symfony/http-foundation",
+        "symfony/mime",
+        "symfony/security-http",
+        "symfony/string",
+        "symfony/translation",
+        "symfony/validator",
+        "symfony/var-dumper",
+        "twig/twig"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/process",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.7",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\Process\\"
+      ],
+      "used_by": {
+        "CampaignBundle": 1,
+        "CoreBundle": 3,
+        "LeadBundle": 1,
+        "PointBundle": 2,
+        "StageBundle": 1,
+        "WebhookBundle": 1
+      },
+      "files": 9,
+      "test_files": 2,
+      "classes_used": [
+        "Symfony\\Component\\Process\\Exception\\InvalidArgumentException",
+        "Symfony\\Component\\Process\\Exception\\RuntimeException",
+        "Symfony\\Component\\Process\\Process"
+      ],
+      "required_by": [
+        "brianium/paratest",
+        "composer/composer",
+        "mautic/core-lib",
+        "php-webdriver/webdriver",
+        "symfony/maker-bundle",
+        "symfonycasts/sass-bundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/property-access",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.4",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\PropertyAccess\\"
+      ],
+      "used_by": {
+        "CoreBundle": 2,
+        "LeadBundle": 1
+      },
+      "files": 3,
+      "test_files": 0,
+      "classes_used": [
+        "Symfony\\Component\\PropertyAccess\\PropertyAccess"
+      ],
+      "required_by": [
+        "api-platform/core",
+        "mautic/core-lib",
+        "symfony/form",
+        "symfony/security-http"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/rate-limiter",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.6",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\RateLimiter\\"
+      ],
+      "used_by": {},
+      "files": 0,
+      "test_files": 0,
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/routing",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.6",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\Routing\\"
+      ],
+      "used_by": {
+        "ApiBundle": 5,
+        "AssetBundle": 6,
+        "CampaignBundle": 16,
+        "CategoryBundle": 5,
+        "ChannelBundle": 7,
+        "ConfigBundle": 2,
+        "CoreBundle": 19,
+        "DashboardBundle": 3,
+        "DynamicContentBundle": 6,
+        "EmailBundle": 13,
+        "FormBundle": 14,
+        "GrapesJsBuilderBundle": 1,
+        "IntegrationsBundle": 7,
+        "LeadBundle": 30,
+        "MarketplaceBundle": 6,
+        "MauticCrmBundle": 2,
+        "MauticEmailMarketingBundle": 1,
+        "MauticFocusBundle": 8,
+        "MauticFullContactBundle": 3,
+        "NotificationBundle": 10,
+        "PageBundle": 7,
+        "PluginBundle": 3,
+        "PointBundle": 11,
+        "ProjectBundle": 2,
+        "ReportBundle": 5,
+        "SmsBundle": 6,
+        "StageBundle": 3,
+        "UserBundle": 15,
+        "WebhookBundle": 3,
+        "app/config": 2
+      },
+      "files": 221,
+      "test_files": 90,
+      "classes_used": [
+        "Symfony\\Component\\Routing\\Attribute\\Route",
+        "Symfony\\Component\\Routing\\Generator\\UrlGeneratorInterface",
+        "Symfony\\Component\\Routing\\Loader\\PhpFileLoader",
+        "Symfony\\Component\\Routing\\Requirement\\Requirement",
+        "Symfony\\Component\\Routing\\Route",
+        "Symfony\\Component\\Routing\\RouteCollection",
+        "Symfony\\Component\\Routing\\RouterInterface"
+      ],
+      "required_by": [
+        "friendsofsymfony/rest-bundle",
+        "mautic/core-lib",
+        "symfony/framework-bundle",
+        "symfony/web-profiler-bundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/security-bundle",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.7",
+      "type": "symfony-bundle",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Bundle\\SecurityBundle\\"
+      ],
+      "used_by": {
+        "ApiBundle": 1,
+        "CoreBundle": 1,
+        "UserBundle": 3,
+        "app": 1
+      },
+      "files": 6,
+      "test_files": 2,
+      "classes_used": [
+        "Symfony\\Bundle\\SecurityBundle\\DependencyInjection\\SecurityExtension",
+        "Symfony\\Bundle\\SecurityBundle\\DependencyInjection\\Security\\Factory\\AbstractFactory",
+        "Symfony\\Bundle\\SecurityBundle\\DependencyInjection\\Security\\Factory\\AuthenticatorFactoryInterface",
+        "Symfony\\Bundle\\SecurityBundle\\Security",
+        "Symfony\\Bundle\\SecurityBundle\\SecurityBundle"
+      ],
+      "required_by": [
+        "klapaudius/oauth-server-bundle",
+        "lightsaml2/sp-bundle",
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/security-core",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.6",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\Security\\Core\\"
+      ],
+      "used_by": {
+        "ApiBundle": 10,
+        "ConfigBundle": 1,
+        "CoreBundle": 5,
+        "DashboardBundle": 1,
+        "LeadBundle": 5,
+        "MauticTagManagerBundle": 1,
+        "UserBundle": 26,
+        "app/config": 3
+      },
+      "files": 52,
+      "test_files": 24,
+      "classes_used": [
+        "Symfony\\Component\\Security\\Core\\Authentication\\Token\\AbstractToken",
+        "Symfony\\Component\\Security\\Core\\Authentication\\Token\\Storage\\TokenStorageInterface",
+        "Symfony\\Component\\Security\\Core\\Authentication\\Token\\TokenInterface",
+        "Symfony\\Component\\Security\\Core\\Authentication\\Token\\UsernamePasswordToken",
+        "Symfony\\Component\\Security\\Core\\Authorization\\AuthorizationCheckerInterface",
+        "Symfony\\Component\\Security\\Core\\Authorization\\Voter\\AuthenticatedVoter",
+        "Symfony\\Component\\Security\\Core\\Authorization\\Voter\\Vote",
+        "Symfony\\Component\\Security\\Core\\Authorization\\Voter\\Voter",
+        "Symfony\\Component\\Security\\Core\\Exception\\AccessDeniedException",
+        "Symfony\\Component\\Security\\Core\\Exception\\AccountStatusException",
+        "Symfony\\Component\\Security\\Core\\Exception\\AuthenticationException",
+        "Symfony\\Component\\Security\\Core\\Exception\\BadCredentialsException",
+        "Symfony\\Component\\Security\\Core\\Exception\\DisabledException",
+        "Symfony\\Component\\Security\\Core\\Exception\\LazyResponseException",
+        "Symfony\\Component\\Security\\Core\\Exception\\LogoutException",
+        "Symfony\\Component\\Security\\Core\\Exception\\SessionUnavailableException",
+        "Symfony\\Component\\Security\\Core\\Exception\\UnsupportedUserException",
+        "Symfony\\Component\\Security\\Core\\Exception\\UserNotFoundException",
+        "Symfony\\Component\\Security\\Core\\User\\ChainUserProvider",
+        "Symfony\\Component\\Security\\Core\\User\\EquatableInterface",
+        "Symfony\\Component\\Security\\Core\\User\\PasswordAuthenticatedUserInterface",
+        "Symfony\\Component\\Security\\Core\\User\\PasswordUpgraderInterface",
+        "Symfony\\Component\\Security\\Core\\User\\UserInterface",
+        "Symfony\\Component\\Security\\Core\\User\\UserProviderInterface"
+      ],
+      "required_by": [
+        "friendsofsymfony/rest-bundle",
+        "mautic/core-lib",
+        "symfony/security-bundle",
+        "symfony/security-csrf",
+        "symfony/security-http"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/security-csrf",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.0",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\Security\\Csrf\\"
+      ],
+      "used_by": {
+        "AssetBundle": 1,
+        "CoreBundle": 2,
+        "app/config": 1
+      },
+      "files": 4,
+      "test_files": 4,
+      "classes_used": [
+        "Symfony\\Component\\Security\\Csrf\\CsrfToken",
+        "Symfony\\Component\\Security\\Csrf\\CsrfTokenManager",
+        "Symfony\\Component\\Security\\Csrf\\CsrfTokenManagerInterface"
+      ],
+      "required_by": [
+        "mautic/core-lib",
+        "symfony/security-bundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/security-http",
+      "locked_version": "v8.1.7",
+      "type": "library",
+      "declared_in": [],
+      "direct": false,
+      "namespaces": [
+        "Symfony\\Component\\Security\\Http\\"
+      ],
+      "used_by": {
+        "ApiBundle": 1,
+        "CoreBundle": 2,
+        "UserBundle": 14
+      },
+      "files": 17,
+      "test_files": 9,
+      "classes_used": [
+        "Symfony\\Component\\Security\\Http\\Authentication\\AuthenticationFailureHandlerInterface",
+        "Symfony\\Component\\Security\\Http\\Authentication\\AuthenticationSuccessHandlerInterface",
+        "Symfony\\Component\\Security\\Http\\Authentication\\AuthenticationUtils",
+        "Symfony\\Component\\Security\\Http\\Authenticator\\AbstractAuthenticator",
+        "Symfony\\Component\\Security\\Http\\Authenticator\\AuthenticatorInterface",
+        "Symfony\\Component\\Security\\Http\\Authenticator\\FormLoginAuthenticator",
+        "Symfony\\Component\\Security\\Http\\Authenticator\\InteractiveAuthenticatorInterface",
+        "Symfony\\Component\\Security\\Http\\Authenticator\\Passport\\Badge\\BadgeInterface",
+        "Symfony\\Component\\Security\\Http\\Authenticator\\Passport\\Badge\\CsrfTokenBadge",
+        "Symfony\\Component\\Security\\Http\\Authenticator\\Passport\\Badge\\PasswordUpgradeBadge",
+        "Symfony\\Component\\Security\\Http\\Authenticator\\Passport\\Badge\\RememberMeBadge",
+        "Symfony\\Component\\Security\\Http\\Authenticator\\Passport\\Badge\\UserBadge",
+        "Symfony\\Component\\Security\\Http\\Authenticator\\Passport\\Credentials\\PasswordCredentials",
+        "Symfony\\Component\\Security\\Http\\Authenticator\\Passport\\Passport",
+        "Symfony\\Component\\Security\\Http\\Authenticator\\Passport\\SelfValidatingPassport",
+        "Symfony\\Component\\Security\\Http\\EntryPoint\\AuthenticationEntryPointInterface",
+        "Symfony\\Component\\Security\\Http\\Event\\AuthenticationTokenCreatedEvent",
+        "Symfony\\Component\\Security\\Http\\Event\\CheckPassportEvent",
+        "Symfony\\Component\\Security\\Http\\Event\\InteractiveLoginEvent",
+        "Symfony\\Component\\Security\\Http\\Event\\LogoutEvent",
+        "Symfony\\Component\\Security\\Http\\HttpUtils",
+        "Symfony\\Component\\Security\\Http\\SecurityEvents",
+        "Symfony\\Component\\Security\\Http\\SecurityRequestAttributes"
+      ],
+      "required_by": [
+        "symfony/security-bundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/serializer",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.7",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\Serializer\\"
+      ],
+      "used_by": {
+        "AssetBundle": 2,
+        "CampaignBundle": 2,
+        "CategoryBundle": 1,
+        "ChannelBundle": 2,
+        "CoreBundle": 9,
+        "DynamicContentBundle": 1,
+        "EmailBundle": 1,
+        "FormBundle": 3,
+        "LeadBundle": 6,
+        "MauticFocusBundle": 1,
+        "NotificationBundle": 1,
+        "PageBundle": 1,
+        "PointBundle": 3,
+        "ProjectBundle": 1,
+        "ReportBundle": 1,
+        "SmsBundle": 1,
+        "StageBundle": 1,
+        "UserBundle": 3,
+        "WebhookBundle": 1,
+        "app/config": 1
+      },
+      "files": 42,
+      "test_files": 1,
+      "classes_used": [
+        "Symfony\\Component\\Serializer\\Annotation\\Groups",
+        "Symfony\\Component\\Serializer\\Attribute\\Groups",
+        "Symfony\\Component\\Serializer\\Exception\\ExceptionInterface",
+        "Symfony\\Component\\Serializer\\Normalizer\\DenormalizerInterface"
+      ],
+      "required_by": [
+        "api-platform/core",
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/service-contracts",
+      "locked_version": "v3.7.3",
+      "type": "library",
+      "declared_in": [],
+      "direct": false,
+      "namespaces": [
+        "Symfony\\Contracts\\Service\\"
+      ],
+      "used_by": {
+        "ApiBundle": 3,
+        "AssetBundle": 4,
+        "CampaignBundle": 9,
+        "CategoryBundle": 4,
+        "ChannelBundle": 5,
+        "ConfigBundle": 2,
+        "CoreBundle": 14,
+        "DashboardBundle": 2,
+        "DynamicContentBundle": 3,
+        "EmailBundle": 5,
+        "FormBundle": 8,
+        "GrapesJsBuilderBundle": 1,
+        "InstallBundle": 1,
+        "LeadBundle": 23,
+        "MarketplaceBundle": 6,
+        "MauticCrmBundle": 3,
+        "MauticFocusBundle": 3,
+        "MauticFullContactBundle": 2,
+        "MauticTagManagerBundle": 3,
+        "NotificationBundle": 4,
+        "PageBundle": 5,
+        "PluginBundle": 6,
+        "PointBundle": 8,
+        "ProjectBundle": 1,
+        "ReportBundle": 3,
+        "SmsBundle": 2,
+        "StageBundle": 3,
+        "UserBundle": 6
+      },
+      "files": 139,
+      "test_files": 1,
+      "classes_used": [
+        "Symfony\\Contracts\\Service\\Attribute\\Required",
+        "Symfony\\Contracts\\Service\\ResetInterface"
+      ],
+      "required_by": [
+        "doctrine/doctrine-bundle",
+        "doctrine/doctrine-migrations-bundle",
+        "symfony/cache",
+        "symfony/console",
+        "symfony/dependency-injection",
+        "symfony/doctrine-bridge",
+        "symfony/doctrine-messenger",
+        "symfony/expression-language",
+        "symfony/form",
+        "symfony/framework-bundle",
+        "symfony/http-client",
+        "symfony/mailer",
+        "symfony/monolog-bridge",
+        "symfony/security-bundle",
+        "symfony/security-core",
+        "symfony/security-http",
+        "symfony/stopwatch"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/stopwatch",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.0",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\Stopwatch\\"
+      ],
+      "used_by": {
+        "CoreBundle": 1,
+        "LeadBundle": 2,
+        "MarketplaceBundle": 1
+      },
+      "files": 4,
+      "test_files": 0,
+      "classes_used": [
+        "Symfony\\Component\\Stopwatch\\Stopwatch"
+      ],
+      "required_by": [
+        "doctrine/migrations",
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/translation",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.5",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\Translation\\"
+      ],
+      "used_by": {
+        "CoreBundle": 3
+      },
+      "files": 3,
+      "test_files": 6,
+      "classes_used": [
+        "Symfony\\Component\\Translation\\Exception\\InvalidArgumentException",
+        "Symfony\\Component\\Translation\\Loader\\ArrayLoader",
+        "Symfony\\Component\\Translation\\Loader\\LoaderInterface",
+        "Symfony\\Component\\Translation\\MessageCatalogue",
+        "Symfony\\Component\\Translation\\MessageCatalogueInterface",
+        "Symfony\\Component\\Translation\\Translator",
+        "Symfony\\Component\\Translation\\TranslatorBagInterface"
+      ],
+      "required_by": [
+        "mautic/core-lib",
+        "oneup/uploader-bundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/translation-contracts",
+      "locked_version": "v3.7.1",
+      "type": "library",
+      "declared_in": [],
+      "direct": false,
+      "namespaces": [
+        "Symfony\\Contracts\\Translation\\"
+      ],
+      "used_by": {
+        "ApiBundle": 3,
+        "AssetBundle": 7,
+        "CampaignBundle": 22,
+        "CategoryBundle": 4,
+        "ChannelBundle": 7,
+        "ConfigBundle": 2,
+        "CoreBundle": 50,
+        "DashboardBundle": 3,
+        "DynamicContentBundle": 5,
+        "EmailBundle": 23,
+        "FormBundle": 19,
+        "InstallBundle": 3,
+        "IntegrationsBundle": 8,
+        "LeadBundle": 55,
+        "MauticCrmBundle": 1,
+        "MauticEmailMarketingBundle": 5,
+        "MauticFocusBundle": 1,
+        "MauticFullContactBundle": 1,
+        "MauticTagManagerBundle": 1,
+        "MessengerBundle": 1,
+        "NotificationBundle": 2,
+        "PageBundle": 7,
+        "PluginBundle": 4,
+        "PointBundle": 8,
+        "ProjectBundle": 3,
+        "ReportBundle": 9,
+        "SmsBundle": 5,
+        "StageBundle": 4,
+        "UserBundle": 8,
+        "WebhookBundle": 5
+      },
+      "files": 276,
+      "test_files": 182,
+      "classes_used": [
+        "Symfony\\Contracts\\Translation\\LocaleAwareInterface",
+        "Symfony\\Contracts\\Translation\\TranslatorInterface"
+      ],
+      "required_by": [
+        "api-platform/core",
+        "oneup/uploader-bundle",
+        "symfony/translation",
+        "symfony/twig-bridge",
+        "symfony/validator",
+        "twig/string-extra"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/twig-bridge",
+      "locked_version": "v8.1.7",
+      "type": "symfony-bridge",
+      "declared_in": [],
+      "direct": false,
+      "namespaces": [
+        "Symfony\\Bridge\\Twig\\"
+      ],
+      "used_by": {},
+      "files": 0,
+      "test_files": 4,
+      "required_by": [
+        "symfony/twig-bundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/twig-bundle",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.7",
+      "type": "symfony-bundle",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Bundle\\TwigBundle\\"
+      ],
+      "used_by": {
+        "app": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "classes_used": [
+        "Symfony\\Bundle\\TwigBundle\\TwigBundle"
+      ],
+      "required_by": [
+        "helios-ag/fm-elfinder-bundle",
+        "klapaudius/oauth-server-bundle",
+        "mautic/core-lib",
+        "symfony/web-profiler-bundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/validator",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.7",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\Validator\\"
+      ],
+      "used_by": {
+        "ApiBundle": 5,
+        "AssetBundle": 5,
+        "CampaignBundle": 11,
+        "CategoryBundle": 1,
+        "ChannelBundle": 4,
+        "CoreBundle": 15,
+        "DashboardBundle": 1,
+        "DynamicContentBundle": 7,
+        "EmailBundle": 27,
+        "FormBundle": 22,
+        "InstallBundle": 3,
+        "LeadBundle": 49,
+        "MauticCrmBundle": 2,
+        "MauticEmailMarketingBundle": 2,
+        "MauticFocusBundle": 2,
+        "MauticGmailBundle": 1,
+        "MauticOutlookBundle": 1,
+        "MauticTagManagerBundle": 3,
+        "MessengerBundle": 3,
+        "NotificationBundle": 5,
+        "PageBundle": 6,
+        "PluginBundle": 4,
+        "PointBundle": 4,
+        "ProjectBundle": 3,
+        "ReportBundle": 3,
+        "SmsBundle": 4,
+        "StageBundle": 3,
+        "UserBundle": 12,
+        "WebhookBundle": 3
+      },
+      "files": 211,
+      "test_files": 42,
+      "classes_used": [
+        "Symfony\\Component\\Validator\\Attribute\\HasNamedArguments",
+        "Symfony\\Component\\Validator\\Constraint",
+        "Symfony\\Component\\Validator\\ConstraintValidator",
+        "Symfony\\Component\\Validator\\ConstraintViolation",
+        "Symfony\\Component\\Validator\\ConstraintViolationInterface",
+        "Symfony\\Component\\Validator\\ConstraintViolationList",
+        "Symfony\\Component\\Validator\\ConstraintViolationListInterface",
+        "Symfony\\Component\\Validator\\Constraints",
+        "Symfony\\Component\\Validator\\Constraints\\Blank",
+        "Symfony\\Component\\Validator\\Constraints\\Callback",
+        "Symfony\\Component\\Validator\\Constraints\\Choice",
+        "Symfony\\Component\\Validator\\Constraints\\Count",
+        "Symfony\\Component\\Validator\\Constraints\\Date",
+        "Symfony\\Component\\Validator\\Constraints\\Email",
+        "Symfony\\Component\\Validator\\Constraints\\EqualTo",
+        "Symfony\\Component\\Validator\\Constraints\\File",
+        "Symfony\\Component\\Validator\\Constraints\\GreaterThan",
+        "Symfony\\Component\\Validator\\Constraints\\GreaterThanOrEqual",
+        "Symfony\\Component\\Validator\\Constraints\\GroupSequence",
+        "Symfony\\Component\\Validator\\Constraints\\IsFalse",
+        "Symfony\\Component\\Validator\\Constraints\\Length",
+        "Symfony\\Component\\Validator\\Constraints\\LengthValidator",
+        "Symfony\\Component\\Validator\\Constraints\\LessThanOrEqual",
+        "Symfony\\Component\\Validator\\Constraints\\NotBlank",
+        "Symfony\\Component\\Validator\\Constraints\\NotEqualTo",
+        "Symfony\\Component\\Validator\\Constraints\\Positive",
+        "Symfony\\Component\\Validator\\Constraints\\PositiveOrZero",
+        "Symfony\\Component\\Validator\\Constraints\\Range",
+        "Symfony\\Component\\Validator\\Constraints\\Regex",
+        "Symfony\\Component\\Validator\\Constraints\\Sequentially",
+        "Symfony\\Component\\Validator\\Constraints\\Type",
+        "Symfony\\Component\\Validator\\Constraints\\Url",
+        "Symfony\\Component\\Validator\\Constraints\\Valid",
+        "Symfony\\Component\\Validator\\Context\\ExecutionContextInterface",
+        "Symfony\\Component\\Validator\\Exception\\ConstraintDefinitionException",
+        "Symfony\\Component\\Validator\\Exception\\InvalidOptionsException",
+        "Symfony\\Component\\Validator\\Exception\\MissingOptionsException",
+        "Symfony\\Component\\Validator\\Exception\\UnexpectedTypeException",
+        "Symfony\\Component\\Validator\\Exception\\UnexpectedValueException",
+        "Symfony\\Component\\Validator\\Mapping\\ClassMetadata",
+        "Symfony\\Component\\Validator\\Validation",
+        "Symfony\\Component\\Validator\\Validator\\ValidatorInterface"
+      ],
+      "required_by": [
+        "api-platform/core",
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/var-dumper",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.7",
+      "type": "library",
+      "dev": true,
+      "declared_in": [
+        "composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Component\\VarDumper\\"
+      ],
+      "used_by": {},
+      "files": 0,
+      "test_files": 0,
+      "required_by": [
+        "codeception/codeception",
+        "psy/psysh",
+        "symfony/error-handler"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfony/web-profiler-bundle",
+      "constraint": "~8.1.0",
+      "locked_version": "v8.1.7",
+      "type": "symfony-bundle",
+      "dev": true,
+      "declared_in": [
+        "composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfony\\Bundle\\WebProfilerBundle\\"
+      ],
+      "used_by": {
+        "app": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "classes_used": [
+        "Symfony\\Bundle\\WebProfilerBundle\\WebProfilerBundle"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symfonycasts/sass-bundle",
+      "constraint": "^0.9",
+      "locked_version": "v0.9.0",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symfonycasts\\SassBundle\\"
+      ],
+      "used_by": {
+        "app": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "classes_used": [
+        "Symfonycasts\\SassBundle\\SymfonycastsSassBundle"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symplify/easy-coding-standard",
+      "constraint": "^13.3.17",
+      "locked_version": "13.3.17",
+      "type": "library",
+      "dev": true,
+      "declared_in": [
+        "composer.json",
+        "plugins/GrapesJsBuilderBundle/composer.json"
+      ],
+      "direct": true,
+      "used_by": {
+        "GrapesJsBuilderBundle": 1
+      },
+      "files": 0,
+      "test_files": 0,
+      "path_refs": [
+        "plugins/GrapesJsBuilderBundle/easy-coding-standard.yml"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "symplify/phpstan-rules",
+      "constraint": "^14.19",
+      "locked_version": "14.19.0",
+      "type": "phpstan-extension",
+      "dev": true,
+      "declared_in": [
+        "composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Symplify\\PHPStanRules\\"
+      ],
+      "used_by": {},
+      "files": 0,
+      "test_files": 0,
+      "go_replacement": ""
+    },
+    {
+      "package": "tomasvotruba/class-leak",
+      "constraint": "^2.3.5",
+      "locked_version": "2.3.5",
+      "type": "library",
+      "dev": true,
+      "declared_in": [
+        "composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "TomasVotruba\\ClassLeak\\"
+      ],
+      "used_by": {},
+      "files": 0,
+      "test_files": 0,
+      "go_replacement": ""
+    },
+    {
+      "package": "tomasvotruba/type-coverage",
+      "constraint": "^2.4",
+      "locked_version": "2.4.1",
+      "type": "phpstan-extension",
+      "dev": true,
+      "declared_in": [
+        "composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Rector\\TypePerfect\\",
+        "TomasVotruba\\TypeCoverage\\"
+      ],
+      "used_by": {},
+      "files": 0,
+      "test_files": 0,
+      "go_replacement": ""
+    },
+    {
+      "package": "twbs/bootstrap",
+      "constraint": "5.3.8",
+      "locked_version": "v5.3.8",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "used_by": {
+        "CoreBundle": 1,
+        "app/config": 1
+      },
+      "files": 0,
+      "test_files": 0,
+      "path_refs": [
+        "app/bundles/CoreBundle/Helper/AssetGenerationHelper.php",
+        "app/config/config.php"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "twig/string-extra",
+      "constraint": "^3.21",
+      "locked_version": "v3.24.0",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Twig\\Extra\\String\\"
+      ],
+      "used_by": {
+        "CoreBundle": 1
+      },
+      "files": 1,
+      "test_files": 1,
+      "classes_used": [
+        "Twig\\Extra\\String\\StringExtension"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "twig/twig",
+      "locked_version": "v3.28.0",
+      "type": "library",
+      "declared_in": [],
+      "direct": false,
+      "namespaces": [
+        "Twig\\"
+      ],
+      "used_by": {
+        "ApiBundle": 1,
+        "CampaignBundle": 2,
+        "ChannelBundle": 1,
+        "CoreBundle": 45,
+        "DashboardBundle": 1,
+        "EmailBundle": 2,
+        "FormBundle": 4,
+        "GrapesJsBuilderBundle": 1,
+        "InstallBundle": 1,
+        "LeadBundle": 4,
+        "MarketplaceBundle": 1,
+        "MauticFocusBundle": 2,
+        "PageBundle": 2,
+        "PluginBundle": 1,
+        "ReportBundle": 1,
+        "StageBundle": 1,
+        "UserBundle": 2,
+        "WebhookBundle": 1
+      },
+      "files": 73,
+      "test_files": 41,
+      "classes_used": [
+        "Twig\\Attribute\\AsTwigFilter",
+        "Twig\\Attribute\\AsTwigFunction",
+        "Twig\\Environment",
+        "Twig\\Error\\LoaderError",
+        "Twig\\Error\\RuntimeError",
+        "Twig\\Error\\SyntaxError",
+        "Twig\\Extension\\AbstractExtension",
+        "Twig\\Extension\\CoreExtension",
+        "Twig\\Extension\\SandboxExtension",
+        "Twig\\Loader\\FilesystemLoader",
+        "Twig\\Markup",
+        "Twig\\RuntimeLoader\\RuntimeLoaderInterface",
+        "Twig\\Runtime\\EscaperRuntime",
+        "Twig\\Sandbox\\SecurityError",
+        "Twig\\Sandbox\\SecurityNotAllowedFilterError",
+        "Twig\\Sandbox\\SecurityNotAllowedFunctionError",
+        "Twig\\Sandbox\\SecurityNotAllowedMethodError",
+        "Twig\\Sandbox\\SecurityNotAllowedPropertyError",
+        "Twig\\Sandbox\\SecurityPolicyInterface",
+        "Twig\\TwigFilter",
+        "Twig\\TwigFunction",
+        "Twig\\TwigTest"
+      ],
+      "required_by": [
+        "oneup/uploader-bundle",
+        "symfony/twig-bridge",
+        "twig/string-extra"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "twilio/sdk",
+      "constraint": "^5.25",
+      "locked_version": "5.42.2",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Twilio\\"
+      ],
+      "used_by": {
+        "SmsBundle": 3
+      },
+      "files": 3,
+      "test_files": 1,
+      "classes_used": [
+        "Twilio\\Exceptions\\ConfigurationException",
+        "Twilio\\Exceptions\\TwilioException",
+        "Twilio\\Rest\\Client"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    },
+    {
+      "package": "wikimedia/less.php",
+      "constraint": "^5.5",
+      "locked_version": "v5.5.0",
+      "type": "library",
+      "declared_in": [
+        "app/composer.json"
+      ],
+      "direct": true,
+      "namespaces": [
+        "Less"
+      ],
+      "used_by": {
+        "MauticFocusBundle": 1
+      },
+      "files": 1,
+      "test_files": 0,
+      "classes_used": [
+        "Less_Parser"
+      ],
+      "required_by": [
+        "mautic/core-lib"
+      ],
+      "go_replacement": ""
+    }
+  ],
+  "kind": "composer",
+  "locked_dev_total": 60,
+  "locked_total": 208,
+  "manifests": [
+    "composer.json",
+    "app/composer.json",
+    "plugins/GrapesJsBuilderBundle/composer.json",
+    "plugins/MauticCloudStorageBundle/composer.json",
+    "plugins/MauticCrmBundle/composer.json",
+    "plugins/MauticEmailMarketingBundle/composer.json",
+    "plugins/MauticFocusBundle/composer.json",
+    "plugins/MauticFullContactBundle/composer.json",
+    "plugins/MauticGmailBundle/composer.json",
+    "plugins/MauticOutlookBundle/composer.json",
+    "plugins/MauticTagManagerBundle/composer.json",
+    "plugins/MauticZapierBundle/composer.json"
+  ],
+  "per_bundle": {
+    "ApiBundle": 26,
+    "AssetBundle": 27,
+    "CacheBundle": 9,
+    "CampaignBundle": 30,
+    "CategoryBundle": 16,
+    "ChannelBundle": 21,
+    "ConfigBundle": 14,
+    "CoreBundle": 79,
+    "DashboardBundle": 18,
+    "DynamicContentBundle": 21,
+    "EmailBundle": 36,
+    "FormBundle": 31,
+    "GrapesJsBuilderBundle": 18,
+    "InstallBundle": 21,
+    "IntegrationsBundle": 22,
+    "LeadBundle": 37,
+    "MarketplaceBundle": 17,
+    "MauticCloudStorageBundle": 7,
+    "MauticCrmBundle": 16,
+    "MauticEmailMarketingBundle": 8,
+    "MauticFocusBundle": 21,
+    "MauticFullContactBundle": 12,
+    "MauticGmailBundle": 5,
+    "MauticOutlookBundle": 5,
+    "MauticTagManagerBundle": 16,
+    "MauticZapierBundle": 2,
+    "MessengerBundle": 13,
+    "NotificationBundle": 19,
+    "PageBundle": 26,
+    "PluginBundle": 25,
+    "PointBundle": 20,
+    "ProjectBundle": 19,
+    "ReportBundle": 24,
+    "SmsBundle": 22,
+    "StageBundle": 21,
+    "StatsBundle": 5,
+    "UserBundle": 41,
+    "WebhookBundle": 28,
+    "app": 29,
+    "app/config": 22,
+    "app/middlewares": 2,
+    "app/migrations": 4,
+    "app/tests": 1
+  },
+  "prod_dep_used_in_tests": null,
+  "used_but_not_declared": [
+    "doctrine/collections",
+    "doctrine/migrations",
+    "doctrine/persistence",
+    "ext-curl",
+    "ext-gd",
+    "ext-intl",
+    "ext-mbstring",
+    "ext-openssl",
+    "guzzlehttp/psr7",
+    "jms/metadata",
+    "jms/serializer",
+    "klapaudius/oauth2-php",
+    "knplabs/knp-menu",
+    "league/flysystem",
+    "league/flysystem-local",
+    "lightsaml2/lightsaml",
+    "monolog/monolog",
+    "php-http/httplug",
+    "psr/cache",
+    "psr/http-client",
+    "psr/http-message",
+    "psr/log",
+    "psr/simple-cache",
+    "robrichards/xmlseclibs",
+    "symfony/error-handler",
+    "symfony/event-dispatcher-contracts",
+    "symfony/http-client-contracts",
+    "symfony/password-hasher",
+    "symfony/security-http",
+    "symfony/service-contracts",
+    "symfony/translation-contracts",
+    "twig/twig"
+  ]
+}

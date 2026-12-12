@@ -1,0 +1,12 @@
+// Package service holds the use cases of the {{.Name}} module.
+package service
+
+import "{{.Import}}/internal/store"
+
+// Service gives the use cases of the module.
+type Service struct {
+	store *store.Store
+}
+
+// New returns a Service.
+func New(st *store.Store) *Service { return &Service{store: st} }

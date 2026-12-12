@@ -1,0 +1,41 @@
+// Package {{.Name}} is the Go side of the PHP bundle that it ports.
+// TODO: name the bundle and say what the module does now.
+package {{.Name}}
+
+import (
+	"mauticgo/internal/platform/module"
+	"{{.Import}}/internal/cli"
+	"{{.Import}}/internal/listeners"
+	"{{.Import}}/internal/service"
+	"{{.Import}}/internal/store"
+)
+
+// Module is the {{.Name}} module.
+type Module struct{}
+
+// New returns the {{.Name}} module. Add it to internal/app/modules.go.
+func New() *Module { return &Module{} }
+
+// Name implements module.Module.
+func (*Module) Name() string { return Name }
+
+// DependsOn implements module.Module. List each module whose root package
+// (api.go) this module imports. The arch test fails on an import that is not
+// listed here.
+func (*Module) DependsOn() []string { return nil }
+
+// Register implements module.Module.
+func (*Module) Register(r *module.Registry) error {
+	d := r.Deps()
+	svc := service.New(store.New(d.DB))
+	for _, c := range cli.Commands(svc) {
+		if err := r.Command(c); err != nil {
+			return err
+		}
+	}
+	// To serve HTTP, call
+	//   r.Route(RoutePrefix, modhttp.Routes(svc))
+	// with modhttp "{{.Import}}/internal/http", and add the prefix to
+	// port/proxy/routes.caddy when the Go routes are ready.
+	return listeners.Register(r, svc)
+}

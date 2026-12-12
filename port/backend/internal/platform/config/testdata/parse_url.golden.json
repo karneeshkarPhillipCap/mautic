@@ -1,0 +1,388 @@
+[
+ [
+  "http://localhost:18500",
+  {
+   "scheme": "http",
+   "host": "localhost",
+   "port": 18500
+  }
+ ],
+ [
+  "https://example.com/mautic/index.php/",
+  {
+   "scheme": "https",
+   "host": "example.com",
+   "path": "/mautic/index.php/"
+  }
+ ],
+ [
+  "http://",
+  false
+ ],
+ [
+  "mautic",
+  {
+   "path": "mautic"
+  }
+ ],
+ [
+  "example.com:8080/x",
+  {
+   "host": "example.com",
+   "port": 8080,
+   "path": "/x"
+  }
+ ],
+ [
+  "//h/p",
+  {
+   "host": "h",
+   "path": "/p"
+  }
+ ],
+ [
+  "HTTP://Ex.com:0/a",
+  {
+   "scheme": "HTTP",
+   "host": "Ex.com",
+   "port": 0,
+   "path": "/a"
+  }
+ ],
+ [
+  "http://user:pw@host:99999/p",
+  false
+ ],
+ [
+  "http://[::1]:8080/a?b#c",
+  {
+   "scheme": "http",
+   "host": "[::1]",
+   "port": 8080,
+   "path": "/a",
+   "query": "b",
+   "fragment": "c"
+  }
+ ],
+ [
+  "http://h:/p",
+  {
+   "scheme": "http",
+   "host": "h",
+   "path": "/p"
+  }
+ ],
+ [
+  "mailto:a@b",
+  {
+   "scheme": "mailto",
+   "path": "a@b"
+  }
+ ],
+ [
+  "a:65535",
+  {
+   "host": "a",
+   "port": 65535
+  }
+ ],
+ [
+  "a:123456",
+  {
+   "scheme": "a",
+   "path": "123456"
+  }
+ ],
+ [
+  "http://h?x:1",
+  {
+   "scheme": "http",
+   "host": "h",
+   "query": "x:1"
+  }
+ ],
+ [
+  "http://a\u0001b/p q",
+  {
+   "scheme": "http",
+   "host": "a_b",
+   "path": "/p q"
+  }
+ ],
+ [
+  "file:///etc/x",
+  {
+   "scheme": "file",
+   "path": "/etc/x"
+  }
+ ],
+ [
+  "http://h#",
+  {
+   "scheme": "http",
+   "host": "h",
+   "fragment": ""
+  }
+ ],
+ [
+  "http://h?",
+  {
+   "scheme": "http",
+   "host": "h",
+   "query": ""
+  }
+ ],
+ [
+  "",
+  {
+   "path": ""
+  }
+ ],
+ [
+  "http:",
+  {
+   "scheme": "http"
+  }
+ ],
+ [
+  ":80",
+  false
+ ],
+ [
+  "/a:b",
+  {
+   "path": "/a:b"
+  }
+ ],
+ [
+  "http://@h/",
+  {
+   "scheme": "http",
+   "host": "h",
+   "user": "",
+   "path": "/"
+  }
+ ],
+ [
+  "http://h:8a/",
+  {
+   "scheme": "http",
+   "host": "h",
+   "port": 8,
+   "path": "/"
+  }
+ ],
+ [
+  "host:80",
+  {
+   "host": "host",
+   "port": 80
+  }
+ ],
+ [
+  "x://h:1/p?q#f",
+  {
+   "scheme": "x",
+   "host": "h",
+   "port": 1,
+   "path": "/p",
+   "query": "q",
+   "fragment": "f"
+  }
+ ],
+ [
+  "//:80",
+  false
+ ],
+ [
+  "https://example.com:443",
+  {
+   "scheme": "https",
+   "host": "example.com",
+   "port": 443
+  }
+ ],
+ [
+  "a b:80",
+  {
+   "host": "a b",
+   "port": 80
+  }
+ ],
+ [
+  "a b:80?x",
+  {
+   "path": "a b:80",
+   "query": "x"
+  }
+ ],
+ [
+  "x?a b:80",
+  {
+   "path": "x",
+   "query": "a b:80"
+  }
+ ],
+ [
+  "a b:80#x",
+  {
+   "path": "a b:80",
+   "fragment": "x"
+  }
+ ],
+ [
+  "a b:x",
+  {
+   "path": "a b:x"
+  }
+ ],
+ [
+  "a b:",
+  {
+   "path": "a b:"
+  }
+ ],
+ [
+  "h:0",
+  {
+   "host": "h",
+   "port": 0
+  }
+ ],
+ [
+  "//h:0",
+  {
+   "host": "h",
+   "port": 0
+  }
+ ],
+ [
+  "http://h:00080/",
+  {
+   "scheme": "http",
+   "host": "h",
+   "port": 80,
+   "path": "/"
+  }
+ ],
+ [
+  "http://h:+80/",
+  {
+   "scheme": "http",
+   "host": "h",
+   "port": 80,
+   "path": "/"
+  }
+ ],
+ [
+  "http://h: 80/",
+  {
+   "scheme": "http",
+   "host": "h",
+   "port": 80,
+   "path": "/"
+  }
+ ],
+ [
+  "http://h:-1/",
+  false
+ ],
+ [
+  "http://[::1]/",
+  {
+   "scheme": "http",
+   "host": "[::1]",
+   "path": "/"
+  }
+ ],
+ [
+  "http://[::1",
+  {
+   "scheme": "http",
+   "host": "[:",
+   "port": 1
+  }
+ ],
+ [
+  "http://u@[::1]:80/",
+  {
+   "scheme": "http",
+   "host": "[::1]",
+   "port": 80,
+   "user": "u",
+   "path": "/"
+  }
+ ],
+ [
+  "file:///c:/x",
+  {
+   "scheme": "file",
+   "path": "c:/x"
+  }
+ ],
+ [
+  "file://h/x",
+  {
+   "scheme": "file",
+   "host": "h",
+   "path": "/x"
+  }
+ ],
+ [
+  "http:/a",
+  {
+   "scheme": "http",
+   "path": "/a"
+  }
+ ],
+ [
+  "https:",
+  {
+   "scheme": "https"
+  }
+ ],
+ [
+  "1a:80",
+  {
+   "host": "1a",
+   "port": 80
+  }
+ ],
+ [
+  "a.b+c-d:9/x",
+  {
+   "host": "a.b+c-d",
+   "port": 9,
+   "path": "/x"
+  }
+ ],
+ [
+  "http://h/p?q=1#f?g",
+  {
+   "scheme": "http",
+   "host": "h",
+   "path": "/p",
+   "query": "q=1",
+   "fragment": "f?g"
+  }
+ ],
+ [
+  "http://a@b@c/",
+  {
+   "scheme": "http",
+   "host": "c",
+   "user": "a@b",
+   "path": "/"
+  }
+ ],
+ [
+  "http://u:p:q@h/",
+  {
+   "scheme": "http",
+   "host": "h",
+   "user": "u",
+   "pass": "p:q",
+   "path": "/"
+  }
+ ]
+]

@@ -1,0 +1,63 @@
+# Front proxy for the step-by-step Go port of Mautic.
+# Route groups listed in routes.caddy go to the Go backend.
+# All other requests go to PHP Mautic.
+# Change an address with an environment variable, see README.md.
+{
+	admin {$MAUTIC_PROXY_ADMIN:127.0.0.1:18719}
+	auto_https off
+}
+
+# One moved route group. routes.caddy calls it once per line.
+# Arguments: one or more path patterns.
+# The first pattern also names the matcher, so a duplicate line fails at load time.
+(go_route) {
+	@go{args[0]} path {args[:]}
+	handle @go{args[0]} {
+		import backend go {$MAUTIC_GO_UPSTREAM:127.0.0.1:18600}
+	}
+}
+
+# Proxy to one upstream. Arguments: backend name (php or go), upstream address.
+(backend) {
+	vars backend {args[0]}
+	reverse_proxy {args[1]} {
+		# Replace the header from the upstream, so the response has exactly one value.
+		header_down X-Mautic-Backend {args[0]}
+	}
+}
+
+http://:{$MAUTIC_PROXY_PORT:18700} {
+	bind {$MAUTIC_PROXY_BIND:127.0.0.1}
+
+	# Keep a valid incoming X-Request-Id. Replace a missing, malformed or repeated one.
+	# A repeated header joins into one value with a comma, which the pattern refuses.
+	map {http.request.header.X-Request-Id} {mautic_request_id} {
+		~^[A-Za-z0-9._:-]{8,128}$ "${0}"
+		default {http.request.uuid}
+	}
+	request_header X-Request-Id {mautic_request_id}
+
+	# reverse_proxy sets X-Forwarded-For, -Proto and -Host itself and drops the client values.
+	# Remove the other client IP headers, because Mautic reads them without a trust check.
+	request_header -Client-IP
+	request_header -X-Real-IP
+	request_header -X-Forwarded
+	request_header -X-Cluster-Client-IP
+	request_header -Forwarded-For
+	request_header -Forwarded
+	request_header -X-Forwarded-Port
+	request_header -X-Forwarded-Prefix
+
+	import routes.caddy
+
+	handle {
+		import backend php {$MAUTIC_PHP_UPSTREAM:127.0.0.1:18500}
+	}
+
+	# Upstream down or failed: answer the proxy error with the backend that failed.
+	# There is no fallback to the other backend.
+	handle_errors {
+		header X-Mautic-Backend {vars.backend}
+		respond "{err.status_code} {err.status_text}: {vars.backend} backend unavailable" {err.status_code}
+	}
+}

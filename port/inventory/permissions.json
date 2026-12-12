@@ -1,0 +1,2725 @@
+{
+  "check_strings": [
+    "api:access:full",
+    "api:clients:view",
+    "api:clients:edit",
+    "api:clients:create",
+    "api:clients:delete",
+    "api:clients:full",
+    "asset:assets:viewown",
+    "asset:assets:viewother",
+    "asset:assets:editown",
+    "asset:assets:editother",
+    "asset:assets:create",
+    "asset:assets:deleteown",
+    "asset:assets:deleteother",
+    "asset:assets:full",
+    "asset:assets:publishown",
+    "asset:assets:publishother",
+    "asset:categories:view",
+    "asset:categories:edit",
+    "asset:categories:create",
+    "asset:categories:delete",
+    "asset:categories:full",
+    "asset:categories:publish",
+    "campaign:campaigns:viewown",
+    "campaign:campaigns:viewother",
+    "campaign:campaigns:editown",
+    "campaign:campaigns:editother",
+    "campaign:campaigns:create",
+    "campaign:campaigns:deleteown",
+    "campaign:campaigns:deleteother",
+    "campaign:campaigns:full",
+    "campaign:campaigns:publishown",
+    "campaign:campaigns:publishother",
+    "campaign:categories:view",
+    "campaign:categories:edit",
+    "campaign:categories:create",
+    "campaign:categories:delete",
+    "campaign:categories:full",
+    "campaign:categories:publish",
+    "campaign:imports:view",
+    "campaign:imports:edit",
+    "campaign:imports:create",
+    "campaign:imports:delete",
+    "campaign:imports:full",
+    "campaign:imports:publish",
+    "campaign:export:enable",
+    "category:categories:view",
+    "category:categories:edit",
+    "category:categories:create",
+    "category:categories:delete",
+    "category:categories:full",
+    "category:categories:publish",
+    "channel:categories:view",
+    "channel:categories:edit",
+    "channel:categories:create",
+    "channel:categories:delete",
+    "channel:categories:full",
+    "channel:categories:publish",
+    "channel:messages:viewown",
+    "channel:messages:viewother",
+    "channel:messages:editown",
+    "channel:messages:editother",
+    "channel:messages:create",
+    "channel:messages:deleteown",
+    "channel:messages:deleteother",
+    "channel:messages:full",
+    "channel:messages:publishown",
+    "channel:messages:publishother",
+    "core:themes:view",
+    "core:themes:edit",
+    "core:themes:create",
+    "core:themes:delete",
+    "core:themes:full",
+    "core:themes:publish",
+    "core:file_manager:full",
+    "dynamiccontent:categories:view",
+    "dynamiccontent:categories:edit",
+    "dynamiccontent:categories:create",
+    "dynamiccontent:categories:delete",
+    "dynamiccontent:categories:full",
+    "dynamiccontent:categories:publish",
+    "dynamiccontent:dynamiccontents:viewown",
+    "dynamiccontent:dynamiccontents:viewother",
+    "dynamiccontent:dynamiccontents:editown",
+    "dynamiccontent:dynamiccontents:editother",
+    "dynamiccontent:dynamiccontents:create",
+    "dynamiccontent:dynamiccontents:deleteown",
+    "dynamiccontent:dynamiccontents:deleteother",
+    "dynamiccontent:dynamiccontents:full",
+    "dynamiccontent:dynamiccontents:publishown",
+    "dynamiccontent:dynamiccontents:publishother",
+    "email:categories:view",
+    "email:categories:edit",
+    "email:categories:create",
+    "email:categories:delete",
+    "email:categories:full",
+    "email:categories:publish",
+    "email:emails:viewown",
+    "email:emails:viewother",
+    "email:emails:editown",
+    "email:emails:editother",
+    "email:emails:create",
+    "email:emails:deleteown",
+    "email:emails:deleteother",
+    "email:emails:full",
+    "email:emails:publishown",
+    "email:emails:publishother",
+    "email:emails:sendtodnc",
+    "focus:categories:view",
+    "focus:categories:edit",
+    "focus:categories:create",
+    "focus:categories:delete",
+    "focus:categories:full",
+    "focus:categories:publish",
+    "focus:items:viewown",
+    "focus:items:viewother",
+    "focus:items:editown",
+    "focus:items:editother",
+    "focus:items:create",
+    "focus:items:deleteown",
+    "focus:items:deleteother",
+    "focus:items:full",
+    "focus:items:publishown",
+    "focus:items:publishother",
+    "form:export:enable",
+    "form:forms:viewown",
+    "form:forms:viewother",
+    "form:forms:editown",
+    "form:forms:editother",
+    "form:forms:create",
+    "form:forms:deleteown",
+    "form:forms:deleteother",
+    "form:forms:full",
+    "form:forms:publishown",
+    "form:forms:publishother",
+    "form:categories:view",
+    "form:categories:edit",
+    "form:categories:create",
+    "form:categories:delete",
+    "form:categories:full",
+    "form:categories:publish",
+    "lead:fields:full",
+    "lead:fields:view",
+    "lead:leads:viewown",
+    "lead:leads:viewother",
+    "lead:leads:editown",
+    "lead:leads:editother",
+    "lead:leads:create",
+    "lead:leads:deleteown",
+    "lead:leads:deleteother",
+    "lead:leads:full",
+    "lead:notes:viewown",
+    "lead:notes:viewother",
+    "lead:notes:editown",
+    "lead:notes:editother",
+    "lead:notes:create",
+    "lead:notes:deleteown",
+    "lead:notes:deleteother",
+    "lead:notes:full",
+    "lead:lists:viewown",
+    "lead:lists:viewother",
+    "lead:lists:editown",
+    "lead:lists:editother",
+    "lead:lists:create",
+    "lead:lists:deleteown",
+    "lead:lists:deleteother",
+    "lead:lists:full",
+    "lead:lists:publishown",
+    "lead:lists:publishother",
+    "lead:imports:view",
+    "lead:imports:edit",
+    "lead:imports:create",
+    "lead:imports:delete",
+    "lead:imports:full",
+    "lead:imports:publish",
+    "lead:export:enable",
+    "marketplace:packages:view",
+    "marketplace:packages:edit",
+    "marketplace:packages:create",
+    "marketplace:packages:delete",
+    "marketplace:packages:full",
+    "notification:categories:view",
+    "notification:categories:edit",
+    "notification:categories:create",
+    "notification:categories:delete",
+    "notification:categories:full",
+    "notification:categories:publish",
+    "notification:notifications:viewown",
+    "notification:notifications:viewother",
+    "notification:notifications:editown",
+    "notification:notifications:editother",
+    "notification:notifications:create",
+    "notification:notifications:deleteown",
+    "notification:notifications:deleteother",
+    "notification:notifications:full",
+    "notification:notifications:publishown",
+    "notification:notifications:publishother",
+    "notification:mobile_notifications:viewown",
+    "notification:mobile_notifications:viewother",
+    "notification:mobile_notifications:editown",
+    "notification:mobile_notifications:editother",
+    "notification:mobile_notifications:create",
+    "notification:mobile_notifications:deleteown",
+    "notification:mobile_notifications:deleteother",
+    "notification:mobile_notifications:full",
+    "notification:mobile_notifications:publishown",
+    "notification:mobile_notifications:publishother",
+    "page:pages:viewown",
+    "page:pages:viewother",
+    "page:pages:editown",
+    "page:pages:editother",
+    "page:pages:create",
+    "page:pages:deleteown",
+    "page:pages:deleteother",
+    "page:pages:full",
+    "page:pages:publishown",
+    "page:pages:publishother",
+    "page:categories:view",
+    "page:categories:edit",
+    "page:categories:create",
+    "page:categories:delete",
+    "page:categories:full",
+    "page:categories:publish",
+    "page:preference_center:viewown",
+    "page:preference_center:viewother",
+    "page:preference_center:editown",
+    "page:preference_center:editother",
+    "page:preference_center:create",
+    "page:preference_center:deleteown",
+    "page:preference_center:deleteother",
+    "page:preference_center:full",
+    "page:preference_center:publishown",
+    "page:preference_center:publishother",
+    "plugin:plugins:manage",
+    "point:points:view",
+    "point:points:edit",
+    "point:points:create",
+    "point:points:delete",
+    "point:points:full",
+    "point:points:publish",
+    "point:triggers:view",
+    "point:triggers:edit",
+    "point:triggers:create",
+    "point:triggers:delete",
+    "point:triggers:full",
+    "point:triggers:publish",
+    "point:groups:view",
+    "point:groups:edit",
+    "point:groups:create",
+    "point:groups:delete",
+    "point:groups:full",
+    "point:groups:publish",
+    "point:categories:view",
+    "point:categories:edit",
+    "point:categories:create",
+    "point:categories:delete",
+    "point:categories:full",
+    "point:categories:publish",
+    "point:insights:view",
+    "point:insights:edit",
+    "point:insights:create",
+    "point:insights:delete",
+    "point:insights:full",
+    "point:insights:publish",
+    "project:project:view",
+    "project:project:edit",
+    "project:project:create",
+    "project:project:delete",
+    "project:project:full",
+    "project:project:associate",
+    "report:reports:viewown",
+    "report:reports:viewother",
+    "report:reports:editown",
+    "report:reports:editother",
+    "report:reports:create",
+    "report:reports:deleteown",
+    "report:reports:deleteother",
+    "report:reports:full",
+    "report:reports:publishown",
+    "report:reports:publishother",
+    "report:export:enable",
+    "sms:categories:view",
+    "sms:categories:edit",
+    "sms:categories:create",
+    "sms:categories:delete",
+    "sms:categories:full",
+    "sms:categories:publish",
+    "sms:smses:viewown",
+    "sms:smses:viewother",
+    "sms:smses:editown",
+    "sms:smses:editother",
+    "sms:smses:create",
+    "sms:smses:deleteown",
+    "sms:smses:deleteother",
+    "sms:smses:full",
+    "sms:smses:publishown",
+    "sms:smses:publishother",
+    "stage:stages:view",
+    "stage:stages:edit",
+    "stage:stages:create",
+    "stage:stages:delete",
+    "stage:stages:full",
+    "stage:stages:publish",
+    "stage:categories:view",
+    "stage:categories:edit",
+    "stage:categories:create",
+    "stage:categories:delete",
+    "stage:categories:full",
+    "stage:categories:publish",
+    "tagManager:tagManager:view",
+    "tagManager:tagManager:edit",
+    "tagManager:tagManager:create",
+    "tagManager:tagManager:delete",
+    "tagManager:tagManager:full",
+    "user:profile:editusername",
+    "user:profile:editemail",
+    "user:profile:editposition",
+    "user:profile:editname",
+    "user:profile:full",
+    "user:users:view",
+    "user:users:edit",
+    "user:users:create",
+    "user:users:delete",
+    "user:users:full",
+    "user:roles:view",
+    "user:roles:edit",
+    "user:roles:create",
+    "user:roles:delete",
+    "user:roles:full",
+    "webhook:webhooks:viewown",
+    "webhook:webhooks:viewother",
+    "webhook:webhooks:editown",
+    "webhook:webhooks:editother",
+    "webhook:webhooks:create",
+    "webhook:webhooks:deleteown",
+    "webhook:webhooks:deleteother",
+    "webhook:webhooks:full",
+    "webhook:webhooks:publishown",
+    "webhook:webhooks:publishother",
+    "webhook:categories:view",
+    "webhook:categories:edit",
+    "webhook:categories:create",
+    "webhook:categories:delete",
+    "webhook:categories:full",
+    "webhook:categories:publish"
+  ],
+  "count": 23,
+  "description": "Permission classes with bitwise levels",
+  "gaps": [
+    {
+      "kind": "permissions",
+      "source": {
+        "file": "app/bundles/CoreBundle/Security/Permissions/CorePermissions.php"
+      },
+      "note": "CorePermissions adds run-time rules (admin bypass, the 'own' vs 'other' choice from the entity owner, categories view access in analyzePermissions); only the class names are listed in overrides, the logic is not modeled"
+    },
+    {
+      "kind": "permissions",
+      "source": {
+        "file": "app/bundles/UserBundle"
+      },
+      "note": "role permissions are stored as bitwise sums per bundle:name in the permissions table; the stored rows are data, not code, and are not listed"
+    },
+    {
+      "kind": "permissions",
+      "source": {
+        "file": "plugins"
+      },
+      "note": "integration plugins without a Permissions class are covered by plugin:plugins:manage; no extra names come from them"
+    }
+  ],
+  "items": [
+    {
+      "class": "Mautic\\ApiBundle\\Security\\Permissions\\ApiPermissions",
+      "bundle": "api",
+      "permissions": [
+        {
+          "name": "access",
+          "key": "api:access",
+          "levels": [
+            {
+              "level": "full",
+              "bit": 1024
+            }
+          ],
+          "via": [
+            "direct"
+          ],
+          "line": 13
+        },
+        {
+          "name": "clients",
+          "key": "api:clients",
+          "levels": [
+            {
+              "level": "view",
+              "bit": 4
+            },
+            {
+              "level": "edit",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "delete",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            }
+          ],
+          "via": [
+            "standard"
+          ],
+          "line": 18
+        }
+      ],
+      "form_calls": [
+        "add(api:access, Mautic\\UserBundle\\Form\\Type\\PermissionListType)",
+        "addStandardFormFields(api, clients)"
+      ],
+      "overrides": [
+        "getValue",
+        "isEnabled",
+        "getSynonym"
+      ],
+      "code_bundle": "ApiBundle",
+      "source": {
+        "file": "app/bundles/ApiBundle/Security/Permissions/ApiPermissions.php",
+        "line": 9
+      }
+    },
+    {
+      "class": "Mautic\\AssetBundle\\Security\\Permissions\\AssetPermissions",
+      "bundle": "asset",
+      "permissions": [
+        {
+          "name": "assets",
+          "key": "asset:assets",
+          "levels": [
+            {
+              "level": "viewown",
+              "bit": 2
+            },
+            {
+              "level": "viewother",
+              "bit": 4
+            },
+            {
+              "level": "editown",
+              "bit": 8
+            },
+            {
+              "level": "editother",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "deleteown",
+              "bit": 64
+            },
+            {
+              "level": "deleteother",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publishown",
+              "bit": 256
+            },
+            {
+              "level": "publishother",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "extended"
+          ],
+          "line": 14
+        },
+        {
+          "name": "categories",
+          "key": "asset:categories",
+          "levels": [
+            {
+              "level": "view",
+              "bit": 4
+            },
+            {
+              "level": "edit",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "delete",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publish",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "standard"
+          ],
+          "line": 15
+        }
+      ],
+      "form_calls": [
+        "addStandardFormFields(asset, categories)",
+        "addExtendedFormFields(asset, assets)"
+      ],
+      "code_bundle": "AssetBundle",
+      "source": {
+        "file": "app/bundles/AssetBundle/Security/Permissions/AssetPermissions.php",
+        "line": 10
+      }
+    },
+    {
+      "class": "Mautic\\CampaignBundle\\Security\\Permissions\\CampaignPermissions",
+      "bundle": "campaign",
+      "permissions": [
+        {
+          "name": "campaigns",
+          "key": "campaign:campaigns",
+          "levels": [
+            {
+              "level": "viewown",
+              "bit": 2
+            },
+            {
+              "level": "viewother",
+              "bit": 4
+            },
+            {
+              "level": "editown",
+              "bit": 8
+            },
+            {
+              "level": "editother",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "deleteown",
+              "bit": 64
+            },
+            {
+              "level": "deleteother",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publishown",
+              "bit": 256
+            },
+            {
+              "level": "publishother",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "extended"
+          ],
+          "line": 14
+        },
+        {
+          "name": "categories",
+          "key": "campaign:categories",
+          "levels": [
+            {
+              "level": "view",
+              "bit": 4
+            },
+            {
+              "level": "edit",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "delete",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publish",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "standard"
+          ],
+          "line": 15
+        },
+        {
+          "name": "imports",
+          "key": "campaign:imports",
+          "levels": [
+            {
+              "level": "view",
+              "bit": 4
+            },
+            {
+              "level": "edit",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "delete",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publish",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "standard"
+          ],
+          "line": 16
+        },
+        {
+          "name": "export",
+          "key": "campaign:export",
+          "levels": [
+            {
+              "level": "enable",
+              "bit": 1024
+            }
+          ],
+          "via": [
+            "custom"
+          ],
+          "line": 17
+        }
+      ],
+      "form_calls": [
+        "addStandardFormFields(campaign, categories)",
+        "addExtendedFormFields(campaign, campaigns)",
+        "addCustomFormFields(campaign, export)",
+        "addStandardFormFields(campaign, imports)"
+      ],
+      "code_bundle": "CampaignBundle",
+      "source": {
+        "file": "app/bundles/CampaignBundle/Security/Permissions/CampaignPermissions.php",
+        "line": 10
+      }
+    },
+    {
+      "class": "Mautic\\CategoryBundle\\Security\\Permissions\\CategoryPermissions",
+      "bundle": "category",
+      "permissions": [
+        {
+          "name": "categories",
+          "key": "category:categories",
+          "levels": [
+            {
+              "level": "view",
+              "bit": 4
+            },
+            {
+              "level": "edit",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "delete",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publish",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "standard"
+          ],
+          "line": 14
+        }
+      ],
+      "form_calls": [
+        "addStandardFormFields(category, categories)"
+      ],
+      "code_bundle": "CategoryBundle",
+      "source": {
+        "file": "app/bundles/CategoryBundle/Security/Permissions/CategoryPermissions.php",
+        "line": 10
+      }
+    },
+    {
+      "class": "Mautic\\ChannelBundle\\Security\\Permissions\\ChannelPermissions",
+      "bundle": "channel",
+      "permissions": [
+        {
+          "name": "categories",
+          "key": "channel:categories",
+          "levels": [
+            {
+              "level": "view",
+              "bit": 4
+            },
+            {
+              "level": "edit",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "delete",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publish",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "standard"
+          ],
+          "line": 14
+        },
+        {
+          "name": "messages",
+          "key": "channel:messages",
+          "levels": [
+            {
+              "level": "viewown",
+              "bit": 2
+            },
+            {
+              "level": "viewother",
+              "bit": 4
+            },
+            {
+              "level": "editown",
+              "bit": 8
+            },
+            {
+              "level": "editother",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "deleteown",
+              "bit": 64
+            },
+            {
+              "level": "deleteother",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publishown",
+              "bit": 256
+            },
+            {
+              "level": "publishother",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "extended"
+          ],
+          "line": 15
+        }
+      ],
+      "form_calls": [
+        "addStandardFormFields(channel, categories)",
+        "addExtendedFormFields(channel, messages)"
+      ],
+      "code_bundle": "ChannelBundle",
+      "source": {
+        "file": "app/bundles/ChannelBundle/Security/Permissions/ChannelPermissions.php",
+        "line": 10
+      }
+    },
+    {
+      "class": "Mautic\\CoreBundle\\Security\\Permissions\\SystemPermissions",
+      "bundle": "core",
+      "permissions": [
+        {
+          "name": "themes",
+          "key": "core:themes",
+          "levels": [
+            {
+              "level": "view",
+              "bit": 4
+            },
+            {
+              "level": "edit",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "delete",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publish",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "standard"
+          ],
+          "line": 14
+        },
+        {
+          "name": "file_manager",
+          "key": "core:file_manager",
+          "levels": [
+            {
+              "level": "full",
+              "bit": 1024
+            }
+          ],
+          "via": [
+            "direct"
+          ],
+          "line": 15
+        }
+      ],
+      "form_calls": [
+        "addStandardFormFields(core, themes)",
+        "addExtendedFormFields(core, file_manager)"
+      ],
+      "overrides": [
+        "addExtendedFormFields"
+      ],
+      "code_bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Security/Permissions/SystemPermissions.php",
+        "line": 10
+      }
+    },
+    {
+      "class": "Mautic\\DynamicContentBundle\\Security\\Permissions\\DynamicContentPermissions",
+      "bundle": "dynamiccontent",
+      "permissions": [
+        {
+          "name": "categories",
+          "key": "dynamiccontent:categories",
+          "levels": [
+            {
+              "level": "view",
+              "bit": 4
+            },
+            {
+              "level": "edit",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "delete",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publish",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "standard"
+          ],
+          "line": 14
+        },
+        {
+          "name": "dynamiccontents",
+          "key": "dynamiccontent:dynamiccontents",
+          "levels": [
+            {
+              "level": "viewown",
+              "bit": 2
+            },
+            {
+              "level": "viewother",
+              "bit": 4
+            },
+            {
+              "level": "editown",
+              "bit": 8
+            },
+            {
+              "level": "editother",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "deleteown",
+              "bit": 64
+            },
+            {
+              "level": "deleteother",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publishown",
+              "bit": 256
+            },
+            {
+              "level": "publishother",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "extended"
+          ],
+          "line": 15
+        }
+      ],
+      "form_calls": [
+        "addStandardFormFields(dynamiccontent, categories)",
+        "addExtendedFormFields(dynamiccontent, dynamiccontents)"
+      ],
+      "code_bundle": "DynamicContentBundle",
+      "source": {
+        "file": "app/bundles/DynamicContentBundle/Security/Permissions/DynamicContentPermissions.php",
+        "line": 10
+      }
+    },
+    {
+      "class": "Mautic\\EmailBundle\\Security\\Permissions\\EmailPermissions",
+      "bundle": "email",
+      "permissions": [
+        {
+          "name": "categories",
+          "key": "email:categories",
+          "levels": [
+            {
+              "level": "view",
+              "bit": 4
+            },
+            {
+              "level": "edit",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "delete",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publish",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "standard"
+          ],
+          "line": 13
+        },
+        {
+          "name": "emails",
+          "key": "email:emails",
+          "levels": [
+            {
+              "level": "viewown",
+              "bit": 2
+            },
+            {
+              "level": "viewother",
+              "bit": 4
+            },
+            {
+              "level": "editown",
+              "bit": 8
+            },
+            {
+              "level": "editother",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "deleteown",
+              "bit": 64
+            },
+            {
+              "level": "deleteother",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publishown",
+              "bit": 256
+            },
+            {
+              "level": "publishother",
+              "bit": 512
+            },
+            {
+              "level": "sendtodnc",
+              "bit": 1
+            }
+          ],
+          "via": [
+            "extended",
+            "direct"
+          ],
+          "line": 14
+        }
+      ],
+      "form_calls": [
+        "addStandardFormFields(email, categories)",
+        "addExtendedFormFields(email, emails)"
+      ],
+      "overrides": [
+        "addExtendedFormFields"
+      ],
+      "code_bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Security/Permissions/EmailPermissions.php",
+        "line": 9
+      }
+    },
+    {
+      "class": "MauticPlugin\\MauticFocusBundle\\Security\\Permissions\\FocusPermissions",
+      "bundle": "focus",
+      "permissions": [
+        {
+          "name": "categories",
+          "key": "focus:categories",
+          "levels": [
+            {
+              "level": "view",
+              "bit": 4
+            },
+            {
+              "level": "edit",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "delete",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publish",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "standard"
+          ],
+          "line": 14
+        },
+        {
+          "name": "items",
+          "key": "focus:items",
+          "levels": [
+            {
+              "level": "viewown",
+              "bit": 2
+            },
+            {
+              "level": "viewother",
+              "bit": 4
+            },
+            {
+              "level": "editown",
+              "bit": 8
+            },
+            {
+              "level": "editother",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "deleteown",
+              "bit": 64
+            },
+            {
+              "level": "deleteother",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publishown",
+              "bit": 256
+            },
+            {
+              "level": "publishother",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "extended"
+          ],
+          "line": 15
+        }
+      ],
+      "form_calls": [
+        "addStandardFormFields(focus, categories)",
+        "addExtendedFormFields(focus, items)"
+      ],
+      "code_bundle": "MauticFocusBundle",
+      "source": {
+        "file": "plugins/MauticFocusBundle/Security/Permissions/FocusPermissions.php",
+        "line": 10
+      }
+    },
+    {
+      "class": "Mautic\\FormBundle\\Security\\Permissions\\FormPermissions",
+      "bundle": "form",
+      "permissions": [
+        {
+          "name": "export",
+          "key": "form:export",
+          "levels": [
+            {
+              "level": "enable",
+              "bit": 1024
+            }
+          ],
+          "via": [
+            "custom"
+          ],
+          "line": 14
+        },
+        {
+          "name": "forms",
+          "key": "form:forms",
+          "levels": [
+            {
+              "level": "viewown",
+              "bit": 2
+            },
+            {
+              "level": "viewother",
+              "bit": 4
+            },
+            {
+              "level": "editown",
+              "bit": 8
+            },
+            {
+              "level": "editother",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "deleteown",
+              "bit": 64
+            },
+            {
+              "level": "deleteother",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publishown",
+              "bit": 256
+            },
+            {
+              "level": "publishother",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "extended"
+          ],
+          "line": 15
+        },
+        {
+          "name": "categories",
+          "key": "form:categories",
+          "levels": [
+            {
+              "level": "view",
+              "bit": 4
+            },
+            {
+              "level": "edit",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "delete",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publish",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "standard"
+          ],
+          "line": 16
+        }
+      ],
+      "form_calls": [
+        "addStandardFormFields(form, categories)",
+        "addExtendedFormFields(form, forms)",
+        "addCustomFormFields(form, export)"
+      ],
+      "code_bundle": "FormBundle",
+      "source": {
+        "file": "app/bundles/FormBundle/Security/Permissions/FormPermissions.php",
+        "line": 10
+      }
+    },
+    {
+      "class": "Mautic\\LeadBundle\\Security\\Permissions\\LeadPermissions",
+      "bundle": "lead",
+      "permissions": [
+        {
+          "name": "fields",
+          "key": "lead:fields",
+          "levels": [
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "view",
+              "bit": 1
+            }
+          ],
+          "via": [
+            "direct"
+          ],
+          "line": 31
+        },
+        {
+          "name": "leads",
+          "key": "lead:leads",
+          "levels": [
+            {
+              "level": "viewown",
+              "bit": 2
+            },
+            {
+              "level": "viewother",
+              "bit": 4
+            },
+            {
+              "level": "editown",
+              "bit": 8
+            },
+            {
+              "level": "editother",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "deleteown",
+              "bit": 64
+            },
+            {
+              "level": "deleteother",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            }
+          ],
+          "via": [
+            "extended"
+          ],
+          "line": 38
+        },
+        {
+          "name": "notes",
+          "key": "lead:notes",
+          "levels": [
+            {
+              "level": "viewown",
+              "bit": 2
+            },
+            {
+              "level": "viewother",
+              "bit": 4
+            },
+            {
+              "level": "editown",
+              "bit": 8
+            },
+            {
+              "level": "editother",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "deleteown",
+              "bit": 64
+            },
+            {
+              "level": "deleteother",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            }
+          ],
+          "via": [
+            "extended"
+          ],
+          "line": 39
+        },
+        {
+          "name": "lists",
+          "key": "lead:lists",
+          "levels": [
+            {
+              "level": "viewown",
+              "bit": 2
+            },
+            {
+              "level": "viewother",
+              "bit": 4
+            },
+            {
+              "level": "editown",
+              "bit": 8
+            },
+            {
+              "level": "editother",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "deleteown",
+              "bit": 64
+            },
+            {
+              "level": "deleteother",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publishown",
+              "bit": 256
+            },
+            {
+              "level": "publishother",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "extended"
+          ],
+          "line": 40
+        },
+        {
+          "name": "imports",
+          "key": "lead:imports",
+          "levels": [
+            {
+              "level": "view",
+              "bit": 4
+            },
+            {
+              "level": "edit",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "delete",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publish",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "standard"
+          ],
+          "line": 41
+        },
+        {
+          "name": "export",
+          "key": "lead:export",
+          "levels": [
+            {
+              "level": "enable",
+              "bit": 1024
+            }
+          ],
+          "via": [
+            "custom"
+          ],
+          "line": 42
+        }
+      ],
+      "form_calls": [
+        "addExtendedFormFields(lead, leads)",
+        "addExtendedFormFields(lead, notes)",
+        "addExtendedFormFields(lead, lists)",
+        "add(lead:fields, Mautic\\UserBundle\\Form\\Type\\PermissionListType)",
+        "addCustomFormFields(lead, export)",
+        "addStandardFormFields(lead, imports)"
+      ],
+      "overrides": [
+        "analyzePermissions",
+        "getSynonym"
+      ],
+      "constants": {
+        "LISTS_VIEW": "lead:lists:view",
+        "LISTS_VIEW_OWN": "lead:lists:viewown",
+        "LISTS_VIEW_OTHER": "lead:lists:viewother",
+        "LISTS_EDIT_OWN": "lead:lists:editown",
+        "LISTS_EDIT_OTHER": "lead:lists:editother",
+        "LISTS_CREATE": "lead:lists:create",
+        "LISTS_DELETE_OWN": "lead:lists:deleteown",
+        "LISTS_DELETE_OTHER": "lead:lists:deleteother",
+        "LISTS_FULL": "lead:lists:full"
+      },
+      "code_bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Security/Permissions/LeadPermissions.php",
+        "line": 9
+      }
+    },
+    {
+      "class": "Mautic\\MarketplaceBundle\\Security\\Permissions\\MarketplacePermissions",
+      "bundle": "marketplace",
+      "permissions": [
+        {
+          "name": "packages",
+          "key": "marketplace:packages",
+          "levels": [
+            {
+              "level": "view",
+              "bit": 4
+            },
+            {
+              "level": "edit",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "delete",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            }
+          ],
+          "via": [
+            "standard"
+          ],
+          "line": 26
+        }
+      ],
+      "form_calls": [
+        "addStandardFormFields(marketplace, packages)"
+      ],
+      "overrides": [
+        "isEnabled"
+      ],
+      "constants": {
+        "BASE": "marketplace",
+        "PACKAGES": "packages",
+        "CAN_VIEW_PACKAGES": "marketplace:packages:view",
+        "CAN_INSTALL_PACKAGES": "marketplace:packages:create",
+        "CAN_REMOVE_PACKAGES": "marketplace:packages:remove"
+      },
+      "code_bundle": "MarketplaceBundle",
+      "source": {
+        "file": "app/bundles/MarketplaceBundle/Security/Permissions/MarketplacePermissions.php",
+        "line": 11
+      }
+    },
+    {
+      "class": "Mautic\\NotificationBundle\\Security\\Permissions\\NotificationPermissions",
+      "bundle": "notification",
+      "permissions": [
+        {
+          "name": "categories",
+          "key": "notification:categories",
+          "levels": [
+            {
+              "level": "view",
+              "bit": 4
+            },
+            {
+              "level": "edit",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "delete",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publish",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "standard"
+          ],
+          "line": 14
+        },
+        {
+          "name": "notifications",
+          "key": "notification:notifications",
+          "levels": [
+            {
+              "level": "viewown",
+              "bit": 2
+            },
+            {
+              "level": "viewother",
+              "bit": 4
+            },
+            {
+              "level": "editown",
+              "bit": 8
+            },
+            {
+              "level": "editother",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "deleteown",
+              "bit": 64
+            },
+            {
+              "level": "deleteother",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publishown",
+              "bit": 256
+            },
+            {
+              "level": "publishother",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "extended"
+          ],
+          "line": 15
+        },
+        {
+          "name": "mobile_notifications",
+          "key": "notification:mobile_notifications",
+          "levels": [
+            {
+              "level": "viewown",
+              "bit": 2
+            },
+            {
+              "level": "viewother",
+              "bit": 4
+            },
+            {
+              "level": "editown",
+              "bit": 8
+            },
+            {
+              "level": "editother",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "deleteown",
+              "bit": 64
+            },
+            {
+              "level": "deleteother",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publishown",
+              "bit": 256
+            },
+            {
+              "level": "publishother",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "extended"
+          ],
+          "line": 16
+        }
+      ],
+      "form_calls": [
+        "addStandardFormFields(notification, categories)",
+        "addExtendedFormFields(notification, notifications)",
+        "addExtendedFormFields(notification, mobile_notifications)"
+      ],
+      "code_bundle": "NotificationBundle",
+      "source": {
+        "file": "app/bundles/NotificationBundle/Security/Permissions/NotificationPermissions.php",
+        "line": 10
+      }
+    },
+    {
+      "class": "Mautic\\PageBundle\\Security\\Permissions\\PagePermissions",
+      "bundle": "page",
+      "permissions": [
+        {
+          "name": "pages",
+          "key": "page:pages",
+          "levels": [
+            {
+              "level": "viewown",
+              "bit": 2
+            },
+            {
+              "level": "viewother",
+              "bit": 4
+            },
+            {
+              "level": "editown",
+              "bit": 8
+            },
+            {
+              "level": "editother",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "deleteown",
+              "bit": 64
+            },
+            {
+              "level": "deleteother",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publishown",
+              "bit": 256
+            },
+            {
+              "level": "publishother",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "extended"
+          ],
+          "line": 14
+        },
+        {
+          "name": "categories",
+          "key": "page:categories",
+          "levels": [
+            {
+              "level": "view",
+              "bit": 4
+            },
+            {
+              "level": "edit",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "delete",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publish",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "standard"
+          ],
+          "line": 15
+        },
+        {
+          "name": "preference_center",
+          "key": "page:preference_center",
+          "levels": [
+            {
+              "level": "viewown",
+              "bit": 2
+            },
+            {
+              "level": "viewother",
+              "bit": 4
+            },
+            {
+              "level": "editown",
+              "bit": 8
+            },
+            {
+              "level": "editother",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "deleteown",
+              "bit": 64
+            },
+            {
+              "level": "deleteother",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publishown",
+              "bit": 256
+            },
+            {
+              "level": "publishother",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "extended"
+          ],
+          "line": 16
+        }
+      ],
+      "form_calls": [
+        "addStandardFormFields(page, categories)",
+        "addExtendedFormFields(page, pages)",
+        "addExtendedFormFields(page, preference_center)"
+      ],
+      "code_bundle": "PageBundle",
+      "source": {
+        "file": "app/bundles/PageBundle/Security/Permissions/PagePermissions.php",
+        "line": 10
+      }
+    },
+    {
+      "class": "Mautic\\PluginBundle\\Security\\Permissions\\PluginPermissions",
+      "bundle": "plugin",
+      "permissions": [
+        {
+          "name": "plugins",
+          "key": "plugin:plugins",
+          "levels": [
+            {
+              "level": "manage",
+              "bit": 1024
+            }
+          ],
+          "via": [
+            "manage"
+          ],
+          "line": 14
+        }
+      ],
+      "form_calls": [
+        "addManageFormFields(plugin, plugins)"
+      ],
+      "code_bundle": "PluginBundle",
+      "source": {
+        "file": "app/bundles/PluginBundle/Security/Permissions/PluginPermissions.php",
+        "line": 10
+      }
+    },
+    {
+      "class": "Mautic\\PointBundle\\Security\\Permissions\\PointPermissions",
+      "bundle": "point",
+      "permissions": [
+        {
+          "name": "points",
+          "key": "point:points",
+          "levels": [
+            {
+              "level": "view",
+              "bit": 4
+            },
+            {
+              "level": "edit",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "delete",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publish",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "standard"
+          ],
+          "line": 14
+        },
+        {
+          "name": "triggers",
+          "key": "point:triggers",
+          "levels": [
+            {
+              "level": "view",
+              "bit": 4
+            },
+            {
+              "level": "edit",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "delete",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publish",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "standard"
+          ],
+          "line": 14
+        },
+        {
+          "name": "groups",
+          "key": "point:groups",
+          "levels": [
+            {
+              "level": "view",
+              "bit": 4
+            },
+            {
+              "level": "edit",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "delete",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publish",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "standard"
+          ],
+          "line": 14
+        },
+        {
+          "name": "categories",
+          "key": "point:categories",
+          "levels": [
+            {
+              "level": "view",
+              "bit": 4
+            },
+            {
+              "level": "edit",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "delete",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publish",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "standard"
+          ],
+          "line": 14
+        },
+        {
+          "name": "insights",
+          "key": "point:insights",
+          "levels": [
+            {
+              "level": "view",
+              "bit": 4
+            },
+            {
+              "level": "edit",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "delete",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publish",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "standard"
+          ],
+          "line": 14
+        }
+      ],
+      "form_calls": [
+        "addStandardFormFields(point, categories)",
+        "addStandardFormFields(point, points)",
+        "addStandardFormFields(point, triggers)",
+        "addStandardFormFields(point, groups)",
+        "addStandardFormFields(point, insights)"
+      ],
+      "code_bundle": "PointBundle",
+      "source": {
+        "file": "app/bundles/PointBundle/Security/Permissions/PointPermissions.php",
+        "line": 10
+      }
+    },
+    {
+      "class": "Mautic\\ProjectBundle\\Security\\Permissions\\ProjectPermissions",
+      "bundle": "project",
+      "permissions": [
+        {
+          "name": "project",
+          "key": "project:project",
+          "levels": [
+            {
+              "level": "view",
+              "bit": 4
+            },
+            {
+              "level": "edit",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "delete",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "associate",
+              "bit": 8
+            }
+          ],
+          "via": [
+            "standard",
+            "direct"
+          ],
+          "line": 27
+        }
+      ],
+      "form_calls": [
+        "add(project:project, Mautic\\UserBundle\\Form\\Type\\PermissionListType)"
+      ],
+      "constants": {
+        "PERMISSION_BASE": "project:project",
+        "CAN_VIEW": "project:project:view",
+        "CAN_EDIT": "project:project:edit",
+        "CAN_CREATE": "project:project:create",
+        "CAN_DELETE": "project:project:delete",
+        "CAN_ASSOCIATE": "project:project:associate"
+      },
+      "code_bundle": "ProjectBundle",
+      "source": {
+        "file": "app/bundles/ProjectBundle/Security/Permissions/ProjectPermissions.php",
+        "line": 11
+      }
+    },
+    {
+      "class": "Mautic\\ReportBundle\\Security\\Permissions\\ReportPermissions",
+      "bundle": "report",
+      "permissions": [
+        {
+          "name": "reports",
+          "key": "report:reports",
+          "levels": [
+            {
+              "level": "viewown",
+              "bit": 2
+            },
+            {
+              "level": "viewother",
+              "bit": 4
+            },
+            {
+              "level": "editown",
+              "bit": 8
+            },
+            {
+              "level": "editother",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "deleteown",
+              "bit": 64
+            },
+            {
+              "level": "deleteother",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publishown",
+              "bit": 256
+            },
+            {
+              "level": "publishother",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "extended"
+          ],
+          "line": 14
+        },
+        {
+          "name": "export",
+          "key": "report:export",
+          "levels": [
+            {
+              "level": "enable",
+              "bit": 1024
+            }
+          ],
+          "via": [
+            "custom"
+          ],
+          "line": 15
+        }
+      ],
+      "form_calls": [
+        "addExtendedFormFields(report, reports)",
+        "addCustomFormFields(report, export)"
+      ],
+      "code_bundle": "ReportBundle",
+      "source": {
+        "file": "app/bundles/ReportBundle/Security/Permissions/ReportPermissions.php",
+        "line": 10
+      }
+    },
+    {
+      "class": "Mautic\\SmsBundle\\Security\\Permissions\\SmsPermissions",
+      "bundle": "sms",
+      "permissions": [
+        {
+          "name": "categories",
+          "key": "sms:categories",
+          "levels": [
+            {
+              "level": "view",
+              "bit": 4
+            },
+            {
+              "level": "edit",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "delete",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publish",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "standard"
+          ],
+          "line": 14
+        },
+        {
+          "name": "smses",
+          "key": "sms:smses",
+          "levels": [
+            {
+              "level": "viewown",
+              "bit": 2
+            },
+            {
+              "level": "viewother",
+              "bit": 4
+            },
+            {
+              "level": "editown",
+              "bit": 8
+            },
+            {
+              "level": "editother",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "deleteown",
+              "bit": 64
+            },
+            {
+              "level": "deleteother",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publishown",
+              "bit": 256
+            },
+            {
+              "level": "publishother",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "extended"
+          ],
+          "line": 15
+        }
+      ],
+      "form_calls": [
+        "addStandardFormFields(sms, categories)",
+        "addExtendedFormFields(sms, smses)"
+      ],
+      "code_bundle": "SmsBundle",
+      "source": {
+        "file": "app/bundles/SmsBundle/Security/Permissions/SmsPermissions.php",
+        "line": 10
+      }
+    },
+    {
+      "class": "Mautic\\StageBundle\\Security\\Permissions\\StagePermissions",
+      "bundle": "stage",
+      "permissions": [
+        {
+          "name": "stages",
+          "key": "stage:stages",
+          "levels": [
+            {
+              "level": "view",
+              "bit": 4
+            },
+            {
+              "level": "edit",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "delete",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publish",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "standard"
+          ],
+          "line": 24
+        },
+        {
+          "name": "categories",
+          "key": "stage:categories",
+          "levels": [
+            {
+              "level": "view",
+              "bit": 4
+            },
+            {
+              "level": "edit",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "delete",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publish",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "standard"
+          ],
+          "line": 25
+        }
+      ],
+      "form_calls": [
+        "addStandardFormFields(stage, categories)",
+        "addStandardFormFields(stage, stages)"
+      ],
+      "constants": {
+        "PERMISSION_VIEW": "stage:stages:view",
+        "PERMISSION_CREATE": "stage:stages:create",
+        "PERMISSION_EDIT": "stage:stages:edit",
+        "PERMISSION_DELETE": "stage:stages:delete",
+        "PERMISSION_PUBLISH": "stage:stages:publish"
+      },
+      "code_bundle": "StageBundle",
+      "source": {
+        "file": "app/bundles/StageBundle/Security/Permissions/StagePermissions.php",
+        "line": 10
+      }
+    },
+    {
+      "class": "MauticPlugin\\MauticTagManagerBundle\\Security\\Permissions\\TagManagerPermissions",
+      "bundle": "tagManager",
+      "permissions": [
+        {
+          "name": "tagManager",
+          "key": "tagManager:tagManager",
+          "levels": [
+            {
+              "level": "view",
+              "bit": 4
+            },
+            {
+              "level": "edit",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "delete",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            }
+          ],
+          "via": [
+            "standard"
+          ],
+          "line": 14
+        }
+      ],
+      "form_calls": [
+        "addStandardFormFields(tagManager, tagManager)"
+      ],
+      "code_bundle": "MauticTagManagerBundle",
+      "source": {
+        "file": "plugins/MauticTagManagerBundle/Security/Permissions/TagManagerPermissions.php",
+        "line": 10
+      }
+    },
+    {
+      "class": "Mautic\\UserBundle\\Security\\Permissions\\UserPermissions",
+      "bundle": "user",
+      "permissions": [
+        {
+          "name": "profile",
+          "key": "user:profile",
+          "levels": [
+            {
+              "level": "editusername",
+              "bit": 1
+            },
+            {
+              "level": "editemail",
+              "bit": 2
+            },
+            {
+              "level": "editposition",
+              "bit": 4
+            },
+            {
+              "level": "editname",
+              "bit": 8
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            }
+          ],
+          "via": [
+            "direct"
+          ],
+          "line": 15
+        },
+        {
+          "name": "users",
+          "key": "user:users",
+          "levels": [
+            {
+              "level": "view",
+              "bit": 4
+            },
+            {
+              "level": "edit",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "delete",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            }
+          ],
+          "via": [
+            "standard"
+          ],
+          "line": 24
+        },
+        {
+          "name": "roles",
+          "key": "user:roles",
+          "levels": [
+            {
+              "level": "view",
+              "bit": 4
+            },
+            {
+              "level": "edit",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "delete",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            }
+          ],
+          "via": [
+            "standard"
+          ],
+          "line": 25
+        }
+      ],
+      "form_calls": [
+        "addStandardFormFields(user, users)",
+        "addStandardFormFields(user, roles)",
+        "add(user:profile, Mautic\\UserBundle\\Form\\Type\\PermissionListType)"
+      ],
+      "code_bundle": "UserBundle",
+      "source": {
+        "file": "app/bundles/UserBundle/Security/Permissions/UserPermissions.php",
+        "line": 11
+      }
+    },
+    {
+      "class": "Mautic\\WebhookBundle\\Security\\Permissions\\WebhookPermissions",
+      "bundle": "webhook",
+      "permissions": [
+        {
+          "name": "webhooks",
+          "key": "webhook:webhooks",
+          "levels": [
+            {
+              "level": "viewown",
+              "bit": 2
+            },
+            {
+              "level": "viewother",
+              "bit": 4
+            },
+            {
+              "level": "editown",
+              "bit": 8
+            },
+            {
+              "level": "editother",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "deleteown",
+              "bit": 64
+            },
+            {
+              "level": "deleteother",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publishown",
+              "bit": 256
+            },
+            {
+              "level": "publishother",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "extended"
+          ],
+          "line": 14
+        },
+        {
+          "name": "categories",
+          "key": "webhook:categories",
+          "levels": [
+            {
+              "level": "view",
+              "bit": 4
+            },
+            {
+              "level": "edit",
+              "bit": 16
+            },
+            {
+              "level": "create",
+              "bit": 32
+            },
+            {
+              "level": "delete",
+              "bit": 128
+            },
+            {
+              "level": "full",
+              "bit": 1024
+            },
+            {
+              "level": "publish",
+              "bit": 512
+            }
+          ],
+          "via": [
+            "standard"
+          ],
+          "line": 15
+        }
+      ],
+      "form_calls": [
+        "addStandardFormFields(webhook, categories)",
+        "addExtendedFormFields(webhook, webhooks)"
+      ],
+      "code_bundle": "WebhookBundle",
+      "source": {
+        "file": "app/bundles/WebhookBundle/Security/Permissions/WebhookPermissions.php",
+        "line": 10
+      }
+    }
+  ],
+  "kind": "permissions",
+  "per_bundle": {
+    "ApiBundle": 1,
+    "AssetBundle": 1,
+    "CampaignBundle": 1,
+    "CategoryBundle": 1,
+    "ChannelBundle": 1,
+    "CoreBundle": 1,
+    "DynamicContentBundle": 1,
+    "EmailBundle": 1,
+    "FormBundle": 1,
+    "LeadBundle": 1,
+    "MarketplaceBundle": 1,
+    "MauticFocusBundle": 1,
+    "MauticTagManagerBundle": 1,
+    "NotificationBundle": 1,
+    "PageBundle": 1,
+    "PluginBundle": 1,
+    "PointBundle": 1,
+    "ProjectBundle": 1,
+    "ReportBundle": 1,
+    "SmsBundle": 1,
+    "StageBundle": 1,
+    "UserBundle": 1,
+    "WebhookBundle": 1
+  },
+  "permission_levels_total": 344,
+  "permission_names_total": 54
+}

@@ -1,0 +1,12 @@
+package {{.Name}}
+
+// This file is the public API of the module. Other modules import only this
+// package, and only when they list "{{.Name}}" in DependsOn. Put interfaces,
+// DTOs and event types here; keep the rest in internal/.
+
+// Name is the module name.
+const Name = "{{.Name}}"
+
+// RoutePrefix is the route group of the module, for example "/api/{{.Name}}".
+// TODO: set it before the module registers routes.
+const RoutePrefix = ""
