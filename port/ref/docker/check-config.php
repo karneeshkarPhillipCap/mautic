@@ -47,42 +47,79 @@ if (!$errors) {
         fwrite(STDERR, 'cannot read the local config: '.$e->getMessage()."\n");
         exit(1);
     }
-    // AppKernel reads these keys from the local config as they are, before the env and
-    // "getenv(NAME)" steps: cache_path and log_path for the kernel dirs, tmp_path for the Twig
-    // cache dir, db_table_prefix for the table prefix. The container reads the same keys from
-    // the MAUTIC_* variables. Check both views.
-    $rawKeys = ['cache_path', 'log_path', 'tmp_path', 'db_table_prefix'];
-    $norm    = static fn ($v): string => str_replace(['%mautic.application_dir%', '%kernel.project_dir%'], $root, (string) $v);
+    // The env view: the container reads each key from MAUTIC_<KEY>. ParameterLoader does not
+    // replace a MAUTIC_<KEY> that is already in the environment, so that value wins over the
+    // local config, and a "getenv(NAME)" value becomes the value of NAME (ConfigEnvVars::load).
+    $norm = static fn ($v): string => str_replace(['%mautic.application_dir%', '%kernel.project_dir%'], $root, (string) $v);
     foreach ($want as $key => $value) {
-        $value = (string) $value;
-        $raw   = $bag->get($key);
-        if (in_array($key, $rawKeys, true) && null !== $raw && $norm($raw) !== $value) {
-            $errors[] = sprintf('%s in the local config is "%s", want "%s"', $key, $norm($raw), $value);
-        }
-        // ParameterLoader::loadIntoEnvironment does not replace a MAUTIC_<KEY> that is already
-        // in the environment, so that value wins over the local config.
         $name = 'MAUTIC_'.strtoupper($key);
         $env  = $_SERVER[$name] ?? getenv($name);
         if (false !== $env) {
             $have = $env;
         } else {
-            $have = $raw;
+            $have = $bag->get($key);
             if (null === $have) {
                 continue; // Not set yet: up.sh sets it, or Mautic uses the default.
             }
-            // ConfigEnvVars::load: a value with "getenv(NAME)" becomes the value of NAME.
             if (!empty($have) && is_string($have) && preg_match('/getenv\((.*?)\)/', $have, $m)) {
                 $have = (string) getenv($m[1]);
             }
         }
-        if ($norm($have) !== $value) {
+        if ($norm($have) !== (string) $value) {
             $errors[] = sprintf('%s is "%s", want "%s"', $key, $norm($have), $value);
         }
     }
-    // AppKernel::boot: a non-empty MAUTIC_TABLE_PREFIX wins over db_table_prefix.
-    $prefix = (string) ($_SERVER['MAUTIC_TABLE_PREFIX'] ?? '');
-    if (isset($want['db_table_prefix']) && '' !== $prefix && $prefix !== (string) $want['db_table_prefix']) {
-        $errors[] = sprintf('MAUTIC_TABLE_PREFIX is "%s", want "%s"', $prefix, $want['db_table_prefix']);
+
+    // The kernel view: the dirs that cache:clear and the kernel write, after symlinks.
+    // $real resolves the part of the path that exists, so a symlinked var/cache shows up.
+    $real = static function (string $path): string {
+        $rest = '';
+        while (!file_exists($path) && !is_link($path) && '/' !== $path && '.' !== $path) {
+            $rest = '/'.basename($path).$rest;
+            $path = dirname($path);
+        }
+        $r = realpath($path);
+
+        return (false === $r ? $path.' (a broken link)' : $r).$rest;
+    };
+    $env       = (string) ($_SERVER['APP_ENV'] ?? 'prod');
+    $kernelDir = static function (string $key, string $default) use ($bag, $root): string {
+        // AppKernel::getCacheDir and getLogDir: the local config value as it is, with only
+        // %kernel.project_dir% replaced, or the default when it is empty.
+        $v = $bag->get($key);
+
+        return $v ? str_replace('%kernel.project_dir%', $root, rtrim((string) $v, '/')) : $default;
+    };
+    $dirs = [];
+    if (isset($want['cache_path'])) {
+        $cache                    = $kernelDir('cache_path', $root.'/var/cache');
+        $dirs['kernel cache dir'] = [$cache.'/'.$env, $want['cache_path'].'/'.$env];
+    }
+    if (isset($want['log_path'])) {
+        $dirs['kernel log dir'] = [$kernelDir('log_path', $root.'/var/logs'), $want['log_path']];
+    }
+    if (isset($want['tmp_path'])) {
+        // TwigEnvVars: MAUTIC_TWIG_CACHE_DIR is tmp_path."/twig", from the local config merged
+        // with the defaults, unless it is already in the environment.
+        $twig = $_SERVER['MAUTIC_TWIG_CACHE_DIR'] ?? getenv('MAUTIC_TWIG_CACHE_DIR');
+        if (false === $twig) {
+            $twig = new ParameterLoader($root.'/app')->getParameterBag()->get('tmp_path').'/twig';
+        }
+        $dirs['Twig cache dir'] = [$norm($twig), $want['tmp_path'].'/twig'];
+    }
+    foreach ($dirs as $what => [$have, $value]) {
+        if ($real($have) !== $value) {
+            $errors[] = sprintf('the %s is "%s", want "%s"', $what, $real($have), $value);
+        }
+    }
+
+    // AppKernel::boot: the table prefix is MAUTIC_TABLE_PREFIX, or db_table_prefix of the local
+    // config as it is when that is empty.
+    if (isset($want['db_table_prefix'])) {
+        $prefix = (string) ($_SERVER['MAUTIC_TABLE_PREFIX'] ?? '') ?: (string) $bag->get('db_table_prefix', '');
+        if ($prefix !== (string) $want['db_table_prefix']) {
+            $errors[] = sprintf('the table prefix is "%s", want "%s"', $prefix, $want['db_table_prefix']);
+        }
     }
 }
 

@@ -542,7 +542,8 @@ func apiPlatformRoutes(r *repo.Repo, res *Result) []Route {
 		for _, a := range findAttrs(c.Attrs, "ApiPlatform\\Metadata\\ApiResource", "ApiResource") {
 			ctx := repo.Ctx{File: c.File, Class: c}
 			short := shortName(c.FQCN)
-			if sv, ok := r.ArgVal(a.Args, "shortName", argPos(apiResourcePos, "shortName"), ctx); ok {
+			// A null shortName is the same as none: API Platform uses the class name.
+			if sv, ok := r.ArgVal(a.Args, "shortName", argPos(apiResourcePos, "shortName"), ctx); ok && sv != nil {
 				short = repo.StrOr(sv)
 			}
 			norm := r.Eval(php.FindArg(a.Args, "normalizationContext", argPos(apiResourcePos, "normalizationContext")), ctx)

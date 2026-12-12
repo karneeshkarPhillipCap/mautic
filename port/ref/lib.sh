@@ -14,8 +14,10 @@ mkdir -p "${FILES_DIR}"
 # Before this dir existed, the env wrote its uploads to media/files of the
 # checkout, and the reference DB can point to them. Copy them (never move) one
 # time, so those assets keep working. Copy into a temp dir first, then hard-link
-# each file that is not there yet (a link is atomic, and a file the env wrote
-# wins). The marker is written last, so an interrupted copy runs again.
+# each file into place (a link is atomic). A file that is already there is kept,
+# because the env wrote it, unless it is a truncated copy of the checkout file
+# (an interrupted copy of an older version of this script). The marker is
+# written last, so an interrupted copy runs again.
 FILES_MARK="${REF_DIR}/state/.files-copied"
 if [[ ! -f "${FILES_MARK}" ]]; then
     if find "${REPO_DIR}/media/files" -mindepth 1 ! -name .htaccess -print -quit | grep -q .; then
@@ -23,10 +25,16 @@ if [[ ! -f "${FILES_MARK}" ]]; then
         mkdir "${FILES_DIR}.partial"
         cp -a "${REPO_DIR}/media/files/." "${FILES_DIR}.partial/"
         (cd "${FILES_DIR}.partial" && find . -mindepth 1 | while IFS= read -r f; do
+            dst="${FILES_DIR}/${f}"
             if [[ -d "${f}" ]]; then
-                mkdir -p "${FILES_DIR}/${f}"
-            elif [[ ! -e "${FILES_DIR}/${f}" ]]; then
-                ln "${f}" "${FILES_DIR}/${f}"
+                mkdir -p "${dst}"
+            elif [[ ! -e "${dst}" ]]; then
+                ln "${f}" "${dst}"
+            elif [[ -f "${dst}" ]] && ! cmp -s "${f}" "${dst}" \
+                && (( $(stat -c %s "${dst}") < $(stat -c %s "${f}") )) \
+                && cmp -s -n "$(stat -c %s "${dst}")" "${f}" "${dst}"; then
+                ln "${f}" "${dst}.copy.$$"
+                mv -f "${dst}.copy.$$" "${dst}"
             fi
         done)
         rm -rf "${FILES_DIR}.partial"
@@ -72,7 +80,8 @@ JSON
 log() { printf '\n==> %s\n' "$*"; }
 die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 
-dc() { docker compose --project-directory "${REF_DIR}" -f "${REF_DIR}/docker-compose.yml" "$@"; }
+# -p wins over COMPOSE_PROJECT_NAME in the shell, so the scripts always act on this project and its DB volume.
+dc() { docker compose -p mautic-ref --project-directory "${REF_DIR}" -f "${REF_DIR}/docker-compose.yml" "$@"; }
 
 # Run a command in the web container as the host user, from the repo root.
 web() { dc exec -T --user mautic web "$@"; }
