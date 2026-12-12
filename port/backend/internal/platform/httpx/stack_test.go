@@ -17,6 +17,7 @@ import (
 func routes(r chi.Router) {
 	r.Get("/ok", func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write([]byte("ok")) })
 	r.Get("/empty", func(http.ResponseWriter, *http.Request) {})
+	r.Put("/put", func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write([]byte("put")) })
 	r.Get("/panic", func(http.ResponseWriter, *http.Request) { panic("boom secret") })
 	r.Get("/err", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("X-Handler", "1")
@@ -55,6 +56,16 @@ func TestBackendHeaderEverywhere(t *testing.T) {
 	// 405 passes through the stack too.
 	if rec := do(mux, "POST", "/ok", "", nil); rec.Code != 405 || rec.Header().Get("X-Mautic-Backend") != "go" {
 		t.Errorf("405: %d %q", rec.Code, rec.Header().Get("X-Mautic-Backend"))
+	}
+	// Routing uses the effective method, as Symfony does.
+	if rec := do(mux, "POST", "/put", "", map[string]string{"X-Http-Method-Override": "put"}); rec.Code != 200 || rec.Body.String() != "put" {
+		t.Errorf("POST override PUT: %d %q, want 200 put", rec.Code, rec.Body.String())
+	}
+	if rec := do(mux, "POST", "/ok", "", map[string]string{"X-Http-Method-Override": "PUT"}); rec.Code != 405 {
+		t.Errorf("POST override PUT on GET route: %d, want 405", rec.Code)
+	}
+	if rec := do(mux, "POST", "/ok", "", map[string]string{"X-Http-Method-Override": "GET"}); rec.Code != 405 {
+		t.Errorf("POST override GET is ignored: %d, want 405", rec.Code)
 	}
 }
 

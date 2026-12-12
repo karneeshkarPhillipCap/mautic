@@ -59,6 +59,7 @@ type trust struct {
 	proxies      []string        // Request::$trustedProxies
 	hostLiterals map[string]bool // Request::$trustedHostsLiterals
 	hostRegexps  []*regexp.Regexp
+	hostsSet     bool // trusted_hosts is set, even if no pattern compiled
 
 	// Cache of host(): Symfony caches the result in the Request too.
 	hostDone bool
@@ -164,6 +165,7 @@ func setTrustedProxies(proxies []string, remoteAddr string) []string {
 // reset group; testing them one by one gives the same result.
 func (t *trust) setTrustedHosts(r *http.Request, patterns []string) {
 	t.hostLiterals = map[string]bool{}
+	t.hostsSet = len(patterns) > 0
 	for _, p := range patterns {
 		if lit, ok := hostLiteral(p); ok {
 			t.hostLiterals[lit] = true
@@ -406,7 +408,7 @@ func (t *trust) computeHost(r *http.Request) (string, error) {
 		return "", fmt.Errorf("%w: invalid host %q", errSuspicious, host)
 	}
 
-	if len(t.hostLiterals) > 0 || len(t.hostRegexps) > 0 {
+	if t.hostsSet {
 		if t.hostLiterals[host] {
 			return host, nil
 		}

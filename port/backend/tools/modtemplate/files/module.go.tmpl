@@ -22,7 +22,7 @@ func (*Module) Name() string { return Name }
 // DependsOn implements module.Module. List each module whose root package
 // (api.go) this module imports. The arch test fails on an import that is not
 // listed here.
-func (*Module) DependsOn() []string { return []string{"core"} }
+func (*Module) DependsOn() []string { return nil }
 
 // Register implements module.Module.
 func (*Module) Register(r *module.Registry) error {

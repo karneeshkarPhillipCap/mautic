@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Restores port/ref/snapshots/<name>.sql.gz into the Mautic database.
 # Usage: ./restore.sh <name>
-# The current database is dropped first. media/files is restored from <name>.media.tar.gz when it exists.
+# The current database and media/files are cleared first. media/files is restored from <name>.media.tar.gz when it exists.
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
@@ -20,9 +20,11 @@ log "Load ${in}"
 gunzip -c "${in}" | db_root
 
 media_in="${SNAPSHOT_DIR}/${name}.media.tar.gz"
+[[ ! -f "${media_in}" ]] || tar -tzf "${media_in}" >/dev/null
+log "Clear media/files"
+find "${REPO_DIR}/media/files" -mindepth 1 ! -name .htaccess -delete
 if [[ -f "${media_in}" ]]; then
     log "Restore media/files from ${media_in}"
-    find "${REPO_DIR}/media/files" -mindepth 1 ! -name .htaccess -delete
     tar -C "${REPO_DIR}/media" -xzf "${media_in}"
 fi
 

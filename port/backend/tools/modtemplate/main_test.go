@@ -81,7 +81,7 @@ func TestGeneratedModuleBuilds(t *testing.T) {
 		if _, err := Create(tmp, kind, name); err == nil {
 			t.Errorf("Create must not overwrite %s/%s", kind, name)
 		}
-		deps[kind+"/"+name] = []string{"core"}
+		deps[kind+"/"+name] = nil
 		patterns = append(patterns, "./"+kind+"/"+name+"/...")
 	}
 	for _, args := range [][]string{

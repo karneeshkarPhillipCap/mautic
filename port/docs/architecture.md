@@ -47,5 +47,5 @@ No global state and no `init()` registration.
    - The lower module defines an interface that the higher module implements (dependency inversion).
    - The modules use typed events through `platform/events`.
 5. Each module owns its own tables. Other modules read that data only through the owner's public API, never through SQL on another module's tables.
-6. `internal/app/arch_test.go` enforces rules 1, 2 and 5 with `go list -deps` and a static SQL table-owner check. CI fails when a rule breaks.
+6. `internal/app/arch_test.go` enforces rules 1 and 2 with `go list -deps`. Rule 5 (SQL table ownership) has no automatic check yet. No CI workflow runs the Go tests yet.
 7. A module can be turned off by config without a code change, when no enabled module depends on it.

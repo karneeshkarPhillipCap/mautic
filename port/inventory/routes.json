@@ -12,14 +12,14 @@
   ],
   "items": [
     {
-      "name": "_api_/focus_items{._format}_get_collection",
+      "name": "_api_/focus_items_get_collection",
       "path": "/api/v2/focus_items",
       "controller": "api_platform.action.getcollection (MauticPlugin\\MauticFocusBundle\\Entity\\Focus)",
       "methods": [
         "GET"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/focus_items{._format}_get_collection",
+        "_api_operation_name": "_api_/focus_items_get_collection",
         "_api_resource_class": "MauticPlugin\\MauticFocusBundle\\Entity\\Focus"
       },
       "group": "api_platform",
@@ -41,14 +41,14 @@
       }
     },
     {
-      "name": "_api_/focus_items/{id}{._format}_get",
+      "name": "_api_/focus_items/{id}_get",
       "path": "/api/v2/focus_items/{id}",
       "controller": "api_platform.action.get (MauticPlugin\\MauticFocusBundle\\Entity\\Focus)",
       "methods": [
         "GET"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/focus_items/{id}{._format}_get",
+        "_api_operation_name": "_api_/focus_items/{id}_get",
         "_api_resource_class": "MauticPlugin\\MauticFocusBundle\\Entity\\Focus"
       },
       "group": "api_platform",
@@ -70,14 +70,14 @@
       }
     },
     {
-      "name": "_api_/focus_items{._format}_post",
+      "name": "_api_/focus_items_post",
       "path": "/api/v2/focus_items",
       "controller": "api_platform.action.post (MauticPlugin\\MauticFocusBundle\\Entity\\Focus)",
       "methods": [
         "POST"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/focus_items{._format}_post",
+        "_api_operation_name": "_api_/focus_items_post",
         "_api_resource_class": "MauticPlugin\\MauticFocusBundle\\Entity\\Focus"
       },
       "group": "api_platform",
@@ -105,14 +105,14 @@
       }
     },
     {
-      "name": "_api_/focus_items/{id}{._format}_put",
+      "name": "_api_/focus_items/{id}_put",
       "path": "/api/v2/focus_items/{id}",
       "controller": "api_platform.action.put (MauticPlugin\\MauticFocusBundle\\Entity\\Focus)",
       "methods": [
         "PUT"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/focus_items/{id}{._format}_put",
+        "_api_operation_name": "_api_/focus_items/{id}_put",
         "_api_resource_class": "MauticPlugin\\MauticFocusBundle\\Entity\\Focus"
       },
       "group": "api_platform",
@@ -140,14 +140,14 @@
       }
     },
     {
-      "name": "_api_/focus_items/{id}{._format}_patch",
+      "name": "_api_/focus_items/{id}_patch",
       "path": "/api/v2/focus_items/{id}",
       "controller": "api_platform.action.patch (MauticPlugin\\MauticFocusBundle\\Entity\\Focus)",
       "methods": [
         "PATCH"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/focus_items/{id}{._format}_patch",
+        "_api_operation_name": "_api_/focus_items/{id}_patch",
         "_api_resource_class": "MauticPlugin\\MauticFocusBundle\\Entity\\Focus"
       },
       "group": "api_platform",
@@ -175,14 +175,14 @@
       }
     },
     {
-      "name": "_api_/focus_items/{id}{._format}_delete",
+      "name": "_api_/focus_items/{id}_delete",
       "path": "/api/v2/focus_items/{id}",
       "controller": "api_platform.action.delete (MauticPlugin\\MauticFocusBundle\\Entity\\Focus)",
       "methods": [
         "DELETE"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/focus_items/{id}{._format}_delete",
+        "_api_operation_name": "_api_/focus_items/{id}_delete",
         "_api_resource_class": "MauticPlugin\\MauticFocusBundle\\Entity\\Focus"
       },
       "group": "api_platform",
@@ -205,7 +205,7 @@
     },
     {
       "name": "_api_/assets{._format}_get_collection",
-      "path": "/api/v2/assets",
+      "path": "/api/v2/assets.{_format}",
       "controller": "api_platform.action.getcollection (Mautic\\AssetBundle\\Entity\\Asset)",
       "methods": [
         "GET"
@@ -239,7 +239,7 @@
     },
     {
       "name": "_api_/assets{._format}_post",
-      "path": "/api/v2/assets",
+      "path": "/api/v2/assets.{_format}",
       "controller": "api_platform.action.post (Mautic\\AssetBundle\\Entity\\Asset)",
       "methods": [
         "POST"
@@ -279,7 +279,7 @@
     },
     {
       "name": "_api_/assets/{id}{._format}_get",
-      "path": "/api/v2/assets/{id}",
+      "path": "/api/v2/assets/{id}.{_format}",
       "controller": "api_platform.action.get (Mautic\\AssetBundle\\Entity\\Asset)",
       "methods": [
         "GET"
@@ -313,7 +313,7 @@
     },
     {
       "name": "_api_/assets/{id}{._format}_put",
-      "path": "/api/v2/assets/{id}",
+      "path": "/api/v2/assets/{id}.{_format}",
       "controller": "api_platform.action.put (Mautic\\AssetBundle\\Entity\\Asset)",
       "methods": [
         "PUT"
@@ -353,7 +353,7 @@
     },
     {
       "name": "_api_/assets/{id}{._format}_patch",
-      "path": "/api/v2/assets/{id}",
+      "path": "/api/v2/assets/{id}.{_format}",
       "controller": "api_platform.action.patch (Mautic\\AssetBundle\\Entity\\Asset)",
       "methods": [
         "PATCH"
@@ -393,7 +393,7 @@
     },
     {
       "name": "_api_/assets/{id}{._format}_delete",
-      "path": "/api/v2/assets/{id}",
+      "path": "/api/v2/assets/{id}.{_format}",
       "controller": "api_platform.action.delete (Mautic\\AssetBundle\\Entity\\Asset)",
       "methods": [
         "DELETE"
@@ -427,7 +427,7 @@
     },
     {
       "name": "_api_/downloads{._format}_get_collection",
-      "path": "/api/v2/downloads",
+      "path": "/api/v2/downloads.{_format}",
       "controller": "api_platform.action.getcollection (Mautic\\AssetBundle\\Entity\\Download)",
       "methods": [
         "GET"
@@ -463,7 +463,7 @@
     },
     {
       "name": "_api_/downloads/{id}{._format}_get",
-      "path": "/api/v2/downloads/{id}",
+      "path": "/api/v2/downloads/{id}.{_format}",
       "controller": "api_platform.action.get (Mautic\\AssetBundle\\Entity\\Download)",
       "methods": [
         "GET"
@@ -499,7 +499,7 @@
     },
     {
       "name": "_api_/campaigns{._format}_get_collection",
-      "path": "/api/v2/campaigns",
+      "path": "/api/v2/campaigns.{_format}",
       "controller": "api_platform.action.getcollection (Mautic\\CampaignBundle\\Entity\\Campaign)",
       "methods": [
         "GET"
@@ -538,7 +538,7 @@
     },
     {
       "name": "_api_/campaigns{._format}_post",
-      "path": "/api/v2/campaigns",
+      "path": "/api/v2/campaigns.{_format}",
       "controller": "api_platform.action.post (Mautic\\CampaignBundle\\Entity\\Campaign)",
       "methods": [
         "POST"
@@ -583,7 +583,7 @@
     },
     {
       "name": "_api_/campaigns/{id}{._format}_get",
-      "path": "/api/v2/campaigns/{id}",
+      "path": "/api/v2/campaigns/{id}.{_format}",
       "controller": "api_platform.action.get (Mautic\\CampaignBundle\\Entity\\Campaign)",
       "methods": [
         "GET"
@@ -622,7 +622,7 @@
     },
     {
       "name": "_api_/campaigns/{id}{._format}_put",
-      "path": "/api/v2/campaigns/{id}",
+      "path": "/api/v2/campaigns/{id}.{_format}",
       "controller": "api_platform.action.put (Mautic\\CampaignBundle\\Entity\\Campaign)",
       "methods": [
         "PUT"
@@ -667,7 +667,7 @@
     },
     {
       "name": "_api_/campaigns/{id}{._format}_patch",
-      "path": "/api/v2/campaigns/{id}",
+      "path": "/api/v2/campaigns/{id}.{_format}",
       "controller": "api_platform.action.patch (Mautic\\CampaignBundle\\Entity\\Campaign)",
       "methods": [
         "PATCH"
@@ -712,7 +712,7 @@
     },
     {
       "name": "_api_/campaigns/{id}{._format}_delete",
-      "path": "/api/v2/campaigns/{id}",
+      "path": "/api/v2/campaigns/{id}.{_format}",
       "controller": "api_platform.action.delete (Mautic\\CampaignBundle\\Entity\\Campaign)",
       "methods": [
         "DELETE"
@@ -751,7 +751,7 @@
     },
     {
       "name": "_api_/events{._format}_get_collection",
-      "path": "/api/v2/events",
+      "path": "/api/v2/events.{_format}",
       "controller": "api_platform.action.getcollection (Mautic\\CampaignBundle\\Entity\\Event)",
       "methods": [
         "GET"
@@ -782,7 +782,7 @@
     },
     {
       "name": "_api_/events{._format}_post",
-      "path": "/api/v2/events",
+      "path": "/api/v2/events.{_format}",
       "controller": "api_platform.action.post (Mautic\\CampaignBundle\\Entity\\Event)",
       "methods": [
         "POST"
@@ -819,7 +819,7 @@
     },
     {
       "name": "_api_/events/{id}{._format}_get",
-      "path": "/api/v2/events/{id}",
+      "path": "/api/v2/events/{id}.{_format}",
       "controller": "api_platform.action.get (Mautic\\CampaignBundle\\Entity\\Event)",
       "methods": [
         "GET"
@@ -850,7 +850,7 @@
     },
     {
       "name": "_api_/events/{id}{._format}_put",
-      "path": "/api/v2/events/{id}",
+      "path": "/api/v2/events/{id}.{_format}",
       "controller": "api_platform.action.put (Mautic\\CampaignBundle\\Entity\\Event)",
       "methods": [
         "PUT"
@@ -887,7 +887,7 @@
     },
     {
       "name": "_api_/events/{id}{._format}_patch",
-      "path": "/api/v2/events/{id}",
+      "path": "/api/v2/events/{id}.{_format}",
       "controller": "api_platform.action.patch (Mautic\\CampaignBundle\\Entity\\Event)",
       "methods": [
         "PATCH"
@@ -924,7 +924,7 @@
     },
     {
       "name": "_api_/events/{id}{._format}_delete",
-      "path": "/api/v2/events/{id}",
+      "path": "/api/v2/events/{id}.{_format}",
       "controller": "api_platform.action.delete (Mautic\\CampaignBundle\\Entity\\Event)",
       "methods": [
         "DELETE"
@@ -955,7 +955,7 @@
     },
     {
       "name": "_api_/categories{._format}_get_collection",
-      "path": "/api/v2/categories",
+      "path": "/api/v2/categories.{_format}",
       "controller": "api_platform.action.getcollection (Mautic\\CategoryBundle\\Entity\\Category)",
       "methods": [
         "GET"
@@ -985,7 +985,7 @@
     },
     {
       "name": "_api_/categories{._format}_post",
-      "path": "/api/v2/categories",
+      "path": "/api/v2/categories.{_format}",
       "controller": "api_platform.action.post (Mautic\\CategoryBundle\\Entity\\Category)",
       "methods": [
         "POST"
@@ -1022,7 +1022,7 @@
     },
     {
       "name": "_api_/categories/{id}{._format}_get",
-      "path": "/api/v2/categories/{id}",
+      "path": "/api/v2/categories/{id}.{_format}",
       "controller": "api_platform.action.get (Mautic\\CategoryBundle\\Entity\\Category)",
       "methods": [
         "GET"
@@ -1053,7 +1053,7 @@
     },
     {
       "name": "_api_/categories/{id}{._format}_put",
-      "path": "/api/v2/categories/{id}",
+      "path": "/api/v2/categories/{id}.{_format}",
       "controller": "api_platform.action.put (Mautic\\CategoryBundle\\Entity\\Category)",
       "methods": [
         "PUT"
@@ -1090,7 +1090,7 @@
     },
     {
       "name": "_api_/categories/{id}{._format}_patch",
-      "path": "/api/v2/categories/{id}",
+      "path": "/api/v2/categories/{id}.{_format}",
       "controller": "api_platform.action.patch (Mautic\\CategoryBundle\\Entity\\Category)",
       "methods": [
         "PATCH"
@@ -1127,7 +1127,7 @@
     },
     {
       "name": "_api_/categories/{id}{._format}_delete",
-      "path": "/api/v2/categories/{id}",
+      "path": "/api/v2/categories/{id}.{_format}",
       "controller": "api_platform.action.delete (Mautic\\CategoryBundle\\Entity\\Category)",
       "methods": [
         "DELETE"
@@ -1158,7 +1158,7 @@
     },
     {
       "name": "_api_/channels{._format}_get_collection",
-      "path": "/api/v2/channels",
+      "path": "/api/v2/channels.{_format}",
       "controller": "api_platform.action.getcollection (Mautic\\ChannelBundle\\Entity\\Channel)",
       "methods": [
         "GET"
@@ -1192,7 +1192,7 @@
     },
     {
       "name": "_api_/channels{._format}_post",
-      "path": "/api/v2/channels",
+      "path": "/api/v2/channels.{_format}",
       "controller": "api_platform.action.post (Mautic\\ChannelBundle\\Entity\\Channel)",
       "methods": [
         "POST"
@@ -1232,7 +1232,7 @@
     },
     {
       "name": "_api_/channels/{id}{._format}_get",
-      "path": "/api/v2/channels/{id}",
+      "path": "/api/v2/channels/{id}.{_format}",
       "controller": "api_platform.action.get (Mautic\\ChannelBundle\\Entity\\Channel)",
       "methods": [
         "GET"
@@ -1266,7 +1266,7 @@
     },
     {
       "name": "_api_/channels/{id}{._format}_put",
-      "path": "/api/v2/channels/{id}",
+      "path": "/api/v2/channels/{id}.{_format}",
       "controller": "api_platform.action.put (Mautic\\ChannelBundle\\Entity\\Channel)",
       "methods": [
         "PUT"
@@ -1306,7 +1306,7 @@
     },
     {
       "name": "_api_/channels/{id}{._format}_patch",
-      "path": "/api/v2/channels/{id}",
+      "path": "/api/v2/channels/{id}.{_format}",
       "controller": "api_platform.action.patch (Mautic\\ChannelBundle\\Entity\\Channel)",
       "methods": [
         "PATCH"
@@ -1346,7 +1346,7 @@
     },
     {
       "name": "_api_/channels/{id}{._format}_delete",
-      "path": "/api/v2/channels/{id}",
+      "path": "/api/v2/channels/{id}.{_format}",
       "controller": "api_platform.action.delete (Mautic\\ChannelBundle\\Entity\\Channel)",
       "methods": [
         "DELETE"
@@ -1380,7 +1380,7 @@
     },
     {
       "name": "_api_/messages{._format}_get_collection",
-      "path": "/api/v2/messages",
+      "path": "/api/v2/messages.{_format}",
       "controller": "api_platform.action.getcollection (Mautic\\ChannelBundle\\Entity\\Message)",
       "methods": [
         "GET"
@@ -1415,7 +1415,7 @@
     },
     {
       "name": "_api_/messages{._format}_post",
-      "path": "/api/v2/messages",
+      "path": "/api/v2/messages.{_format}",
       "controller": "api_platform.action.post (Mautic\\ChannelBundle\\Entity\\Message)",
       "methods": [
         "POST"
@@ -1456,7 +1456,7 @@
     },
     {
       "name": "_api_/messages/{id}{._format}_get",
-      "path": "/api/v2/messages/{id}",
+      "path": "/api/v2/messages/{id}.{_format}",
       "controller": "api_platform.action.get (Mautic\\ChannelBundle\\Entity\\Message)",
       "methods": [
         "GET"
@@ -1491,7 +1491,7 @@
     },
     {
       "name": "_api_/messages/{id}{._format}_put",
-      "path": "/api/v2/messages/{id}",
+      "path": "/api/v2/messages/{id}.{_format}",
       "controller": "api_platform.action.put (Mautic\\ChannelBundle\\Entity\\Message)",
       "methods": [
         "PUT"
@@ -1532,7 +1532,7 @@
     },
     {
       "name": "_api_/messages/{id}{._format}_patch",
-      "path": "/api/v2/messages/{id}",
+      "path": "/api/v2/messages/{id}.{_format}",
       "controller": "api_platform.action.patch (Mautic\\ChannelBundle\\Entity\\Message)",
       "methods": [
         "PATCH"
@@ -1573,7 +1573,7 @@
     },
     {
       "name": "_api_/messages/{id}{._format}_delete",
-      "path": "/api/v2/messages/{id}",
+      "path": "/api/v2/messages/{id}.{_format}",
       "controller": "api_platform.action.delete (Mautic\\ChannelBundle\\Entity\\Message)",
       "methods": [
         "DELETE"
@@ -1608,7 +1608,7 @@
     },
     {
       "name": "_api_/ip_addresses{._format}_get_collection",
-      "path": "/api/v2/ip_addresses",
+      "path": "/api/v2/ip_addresses.{_format}",
       "controller": "api_platform.action.getcollection (Mautic\\CoreBundle\\Entity\\IpAddress)",
       "methods": [
         "GET"
@@ -1639,7 +1639,7 @@
     },
     {
       "name": "_api_/ip_addresses/{id}{._format}_get",
-      "path": "/api/v2/ip_addresses/{id}",
+      "path": "/api/v2/ip_addresses/{id}.{_format}",
       "controller": "api_platform.action.get (Mautic\\CoreBundle\\Entity\\IpAddress)",
       "methods": [
         "GET"
@@ -1670,7 +1670,7 @@
     },
     {
       "name": "_api_/dynamic_contents{._format}_get_collection",
-      "path": "/api/v2/dynamic_contents",
+      "path": "/api/v2/dynamic_contents.{_format}",
       "controller": "api_platform.action.getcollection (Mautic\\DynamicContentBundle\\Entity\\DynamicContent)",
       "methods": [
         "GET"
@@ -1705,7 +1705,7 @@
     },
     {
       "name": "_api_/dynamic_contents{._format}_post",
-      "path": "/api/v2/dynamic_contents",
+      "path": "/api/v2/dynamic_contents.{_format}",
       "controller": "api_platform.action.post (Mautic\\DynamicContentBundle\\Entity\\DynamicContent)",
       "methods": [
         "POST"
@@ -1746,7 +1746,7 @@
     },
     {
       "name": "_api_/dynamic_contents/{id}{._format}_get",
-      "path": "/api/v2/dynamic_contents/{id}",
+      "path": "/api/v2/dynamic_contents/{id}.{_format}",
       "controller": "api_platform.action.get (Mautic\\DynamicContentBundle\\Entity\\DynamicContent)",
       "methods": [
         "GET"
@@ -1781,7 +1781,7 @@
     },
     {
       "name": "_api_/dynamic_contents/{id}{._format}_put",
-      "path": "/api/v2/dynamic_contents/{id}",
+      "path": "/api/v2/dynamic_contents/{id}.{_format}",
       "controller": "api_platform.action.put (Mautic\\DynamicContentBundle\\Entity\\DynamicContent)",
       "methods": [
         "PUT"
@@ -1822,7 +1822,7 @@
     },
     {
       "name": "_api_/dynamic_contents/{id}{._format}_patch",
-      "path": "/api/v2/dynamic_contents/{id}",
+      "path": "/api/v2/dynamic_contents/{id}.{_format}",
       "controller": "api_platform.action.patch (Mautic\\DynamicContentBundle\\Entity\\DynamicContent)",
       "methods": [
         "PATCH"
@@ -1863,7 +1863,7 @@
     },
     {
       "name": "_api_/dynamic_contents/{id}{._format}_delete",
-      "path": "/api/v2/dynamic_contents/{id}",
+      "path": "/api/v2/dynamic_contents/{id}.{_format}",
       "controller": "api_platform.action.delete (Mautic\\DynamicContentBundle\\Entity\\DynamicContent)",
       "methods": [
         "DELETE"
@@ -1898,7 +1898,7 @@
     },
     {
       "name": "_api_/emails{._format}_get_collection",
-      "path": "/api/v2/emails",
+      "path": "/api/v2/emails.{_format}",
       "controller": "api_platform.action.getcollection (Mautic\\EmailBundle\\Entity\\Email)",
       "methods": [
         "GET"
@@ -1943,7 +1943,7 @@
     },
     {
       "name": "_api_/emails{._format}_post",
-      "path": "/api/v2/emails",
+      "path": "/api/v2/emails.{_format}",
       "controller": "api_platform.action.post (Mautic\\EmailBundle\\Entity\\Email)",
       "methods": [
         "POST"
@@ -1994,7 +1994,7 @@
     },
     {
       "name": "_api_/emails/{id}{._format}_get",
-      "path": "/api/v2/emails/{id}",
+      "path": "/api/v2/emails/{id}.{_format}",
       "controller": "api_platform.action.get (Mautic\\EmailBundle\\Entity\\Email)",
       "methods": [
         "GET"
@@ -2039,7 +2039,7 @@
     },
     {
       "name": "_api_/emails/{id}{._format}_put",
-      "path": "/api/v2/emails/{id}",
+      "path": "/api/v2/emails/{id}.{_format}",
       "controller": "api_platform.action.put (Mautic\\EmailBundle\\Entity\\Email)",
       "methods": [
         "PUT"
@@ -2090,7 +2090,7 @@
     },
     {
       "name": "_api_/emails/{id}{._format}_patch",
-      "path": "/api/v2/emails/{id}",
+      "path": "/api/v2/emails/{id}.{_format}",
       "controller": "api_platform.action.patch (Mautic\\EmailBundle\\Entity\\Email)",
       "methods": [
         "PATCH"
@@ -2141,7 +2141,7 @@
     },
     {
       "name": "_api_/emails/{id}{._format}_delete",
-      "path": "/api/v2/emails/{id}",
+      "path": "/api/v2/emails/{id}.{_format}",
       "controller": "api_platform.action.delete (Mautic\\EmailBundle\\Entity\\Email)",
       "methods": [
         "DELETE"
@@ -2186,7 +2186,7 @@
     },
     {
       "name": "_api_/actions{._format}_get_collection",
-      "path": "/api/v2/actions",
+      "path": "/api/v2/actions.{_format}",
       "controller": "api_platform.action.getcollection (Mautic\\FormBundle\\Entity\\Action)",
       "methods": [
         "GET"
@@ -2217,7 +2217,7 @@
     },
     {
       "name": "_api_/actions{._format}_post",
-      "path": "/api/v2/actions",
+      "path": "/api/v2/actions.{_format}",
       "controller": "api_platform.action.post (Mautic\\FormBundle\\Entity\\Action)",
       "methods": [
         "POST"
@@ -2254,7 +2254,7 @@
     },
     {
       "name": "_api_/actions/{id}{._format}_get",
-      "path": "/api/v2/actions/{id}",
+      "path": "/api/v2/actions/{id}.{_format}",
       "controller": "api_platform.action.get (Mautic\\FormBundle\\Entity\\Action)",
       "methods": [
         "GET"
@@ -2285,7 +2285,7 @@
     },
     {
       "name": "_api_/actions/{id}{._format}_put",
-      "path": "/api/v2/actions/{id}",
+      "path": "/api/v2/actions/{id}.{_format}",
       "controller": "api_platform.action.put (Mautic\\FormBundle\\Entity\\Action)",
       "methods": [
         "PUT"
@@ -2322,7 +2322,7 @@
     },
     {
       "name": "_api_/actions/{id}{._format}_patch",
-      "path": "/api/v2/actions/{id}",
+      "path": "/api/v2/actions/{id}.{_format}",
       "controller": "api_platform.action.patch (Mautic\\FormBundle\\Entity\\Action)",
       "methods": [
         "PATCH"
@@ -2359,7 +2359,7 @@
     },
     {
       "name": "_api_/actions/{id}{._format}_delete",
-      "path": "/api/v2/actions/{id}",
+      "path": "/api/v2/actions/{id}.{_format}",
       "controller": "api_platform.action.delete (Mautic\\FormBundle\\Entity\\Action)",
       "methods": [
         "DELETE"
@@ -2390,7 +2390,7 @@
     },
     {
       "name": "_api_/fields{._format}_get_collection",
-      "path": "/api/v2/fields",
+      "path": "/api/v2/fields.{_format}",
       "controller": "api_platform.action.getcollection (Mautic\\FormBundle\\Entity\\Field)",
       "methods": [
         "GET"
@@ -2421,7 +2421,7 @@
     },
     {
       "name": "_api_/fields{._format}_post",
-      "path": "/api/v2/fields",
+      "path": "/api/v2/fields.{_format}",
       "controller": "api_platform.action.post (Mautic\\FormBundle\\Entity\\Field)",
       "methods": [
         "POST"
@@ -2458,7 +2458,7 @@
     },
     {
       "name": "_api_/fields/{id}{._format}_get",
-      "path": "/api/v2/fields/{id}",
+      "path": "/api/v2/fields/{id}.{_format}",
       "controller": "api_platform.action.get (Mautic\\FormBundle\\Entity\\Field)",
       "methods": [
         "GET"
@@ -2489,7 +2489,7 @@
     },
     {
       "name": "_api_/fields/{id}{._format}_put",
-      "path": "/api/v2/fields/{id}",
+      "path": "/api/v2/fields/{id}.{_format}",
       "controller": "api_platform.action.put (Mautic\\FormBundle\\Entity\\Field)",
       "methods": [
         "PUT"
@@ -2526,7 +2526,7 @@
     },
     {
       "name": "_api_/fields/{id}{._format}_patch",
-      "path": "/api/v2/fields/{id}",
+      "path": "/api/v2/fields/{id}.{_format}",
       "controller": "api_platform.action.patch (Mautic\\FormBundle\\Entity\\Field)",
       "methods": [
         "PATCH"
@@ -2563,7 +2563,7 @@
     },
     {
       "name": "_api_/fields/{id}{._format}_delete",
-      "path": "/api/v2/fields/{id}",
+      "path": "/api/v2/fields/{id}.{_format}",
       "controller": "api_platform.action.delete (Mautic\\FormBundle\\Entity\\Field)",
       "methods": [
         "DELETE"
@@ -2594,7 +2594,7 @@
     },
     {
       "name": "_api_/forms{._format}_get_collection",
-      "path": "/api/v2/forms",
+      "path": "/api/v2/forms.{_format}",
       "controller": "api_platform.action.getcollection (Mautic\\FormBundle\\Entity\\Form)",
       "methods": [
         "GET"
@@ -2630,7 +2630,7 @@
     },
     {
       "name": "_api_/forms{._format}_post",
-      "path": "/api/v2/forms",
+      "path": "/api/v2/forms.{_format}",
       "controller": "api_platform.action.post (Mautic\\FormBundle\\Entity\\Form)",
       "methods": [
         "POST"
@@ -2672,7 +2672,7 @@
     },
     {
       "name": "_api_/forms/{id}{._format}_get",
-      "path": "/api/v2/forms/{id}",
+      "path": "/api/v2/forms/{id}.{_format}",
       "controller": "api_platform.action.get (Mautic\\FormBundle\\Entity\\Form)",
       "methods": [
         "GET"
@@ -2708,7 +2708,7 @@
     },
     {
       "name": "_api_/forms/{id}{._format}_put",
-      "path": "/api/v2/forms/{id}",
+      "path": "/api/v2/forms/{id}.{_format}",
       "controller": "api_platform.action.put (Mautic\\FormBundle\\Entity\\Form)",
       "methods": [
         "PUT"
@@ -2750,7 +2750,7 @@
     },
     {
       "name": "_api_/forms/{id}{._format}_patch",
-      "path": "/api/v2/forms/{id}",
+      "path": "/api/v2/forms/{id}.{_format}",
       "controller": "api_platform.action.patch (Mautic\\FormBundle\\Entity\\Form)",
       "methods": [
         "PATCH"
@@ -2792,7 +2792,7 @@
     },
     {
       "name": "_api_/forms/{id}{._format}_delete",
-      "path": "/api/v2/forms/{id}",
+      "path": "/api/v2/forms/{id}.{_format}",
       "controller": "api_platform.action.delete (Mautic\\FormBundle\\Entity\\Form)",
       "methods": [
         "DELETE"
@@ -2827,14 +2827,14 @@
       }
     },
     {
-      "name": "_api_/companies{._format}_get_collection",
+      "name": "_api_/companies_get_collection",
       "path": "/api/v2/companies",
       "controller": "api_platform.action.getcollection (Mautic\\LeadBundle\\Entity\\Company)",
       "methods": [
         "GET"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/companies{._format}_get_collection",
+        "_api_operation_name": "_api_/companies_get_collection",
         "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Company"
       },
       "group": "api_platform",
@@ -2856,14 +2856,14 @@
       }
     },
     {
-      "name": "_api_/companies{._format}_post",
+      "name": "_api_/companies_post",
       "path": "/api/v2/companies",
       "controller": "api_platform.action.post (Mautic\\LeadBundle\\Entity\\Company)",
       "methods": [
         "POST"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/companies{._format}_post",
+        "_api_operation_name": "_api_/companies_post",
         "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Company"
       },
       "group": "api_platform",
@@ -2891,14 +2891,14 @@
       }
     },
     {
-      "name": "_api_/companies/{id}{._format}_get",
+      "name": "_api_/companies/{id}_get",
       "path": "/api/v2/companies/{id}",
       "controller": "api_platform.action.get (Mautic\\LeadBundle\\Entity\\Company)",
       "methods": [
         "GET"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/companies/{id}{._format}_get",
+        "_api_operation_name": "_api_/companies/{id}_get",
         "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Company"
       },
       "group": "api_platform",
@@ -2920,14 +2920,14 @@
       }
     },
     {
-      "name": "_api_/companies/{id}{._format}_put",
+      "name": "_api_/companies/{id}_put",
       "path": "/api/v2/companies/{id}",
       "controller": "api_platform.action.put (Mautic\\LeadBundle\\Entity\\Company)",
       "methods": [
         "PUT"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/companies/{id}{._format}_put",
+        "_api_operation_name": "_api_/companies/{id}_put",
         "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Company"
       },
       "group": "api_platform",
@@ -2955,14 +2955,14 @@
       }
     },
     {
-      "name": "_api_/companies/{id}{._format}_patch",
+      "name": "_api_/companies/{id}_patch",
       "path": "/api/v2/companies/{id}",
       "controller": "api_platform.action.patch (Mautic\\LeadBundle\\Entity\\Company)",
       "methods": [
         "PATCH"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/companies/{id}{._format}_patch",
+        "_api_operation_name": "_api_/companies/{id}_patch",
         "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Company"
       },
       "group": "api_platform",
@@ -2990,14 +2990,14 @@
       }
     },
     {
-      "name": "_api_/companies/{id}{._format}_delete",
+      "name": "_api_/companies/{id}_delete",
       "path": "/api/v2/companies/{id}",
       "controller": "api_platform.action.delete (Mautic\\LeadBundle\\Entity\\Company)",
       "methods": [
         "DELETE"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/companies/{id}{._format}_delete",
+        "_api_operation_name": "_api_/companies/{id}_delete",
         "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Company"
       },
       "group": "api_platform",
@@ -3019,14 +3019,14 @@
       }
     },
     {
-      "name": "_api_/contacts{._format}_get_collection",
+      "name": "_api_/contacts_get_collection",
       "path": "/api/v2/contacts",
       "controller": "api_platform.action.getcollection (Mautic\\LeadBundle\\Entity\\Lead)",
       "methods": [
         "GET"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/contacts{._format}_get_collection",
+        "_api_operation_name": "_api_/contacts_get_collection",
         "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Lead"
       },
       "group": "api_platform",
@@ -3053,14 +3053,14 @@
       }
     },
     {
-      "name": "_api_/contacts{._format}_post",
+      "name": "_api_/contacts_post",
       "path": "/api/v2/contacts",
       "controller": "api_platform.action.post (Mautic\\LeadBundle\\Entity\\Lead)",
       "methods": [
         "POST"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/contacts{._format}_post",
+        "_api_operation_name": "_api_/contacts_post",
         "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Lead"
       },
       "group": "api_platform",
@@ -3093,14 +3093,14 @@
       }
     },
     {
-      "name": "_api_/contacts/{id}{._format}_get",
+      "name": "_api_/contacts/{id}_get",
       "path": "/api/v2/contacts/{id}",
       "controller": "api_platform.action.get (Mautic\\LeadBundle\\Entity\\Lead)",
       "methods": [
         "GET"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/contacts/{id}{._format}_get",
+        "_api_operation_name": "_api_/contacts/{id}_get",
         "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Lead"
       },
       "group": "api_platform",
@@ -3127,14 +3127,14 @@
       }
     },
     {
-      "name": "_api_/contacts/{id}{._format}_put",
+      "name": "_api_/contacts/{id}_put",
       "path": "/api/v2/contacts/{id}",
       "controller": "api_platform.action.put (Mautic\\LeadBundle\\Entity\\Lead)",
       "methods": [
         "PUT"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/contacts/{id}{._format}_put",
+        "_api_operation_name": "_api_/contacts/{id}_put",
         "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Lead"
       },
       "group": "api_platform",
@@ -3167,14 +3167,14 @@
       }
     },
     {
-      "name": "_api_/contacts/{id}{._format}_patch",
+      "name": "_api_/contacts/{id}_patch",
       "path": "/api/v2/contacts/{id}",
       "controller": "api_platform.action.patch (Mautic\\LeadBundle\\Entity\\Lead)",
       "methods": [
         "PATCH"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/contacts/{id}{._format}_patch",
+        "_api_operation_name": "_api_/contacts/{id}_patch",
         "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Lead"
       },
       "group": "api_platform",
@@ -3207,14 +3207,14 @@
       }
     },
     {
-      "name": "_api_/contacts/{id}{._format}_delete",
+      "name": "_api_/contacts/{id}_delete",
       "path": "/api/v2/contacts/{id}",
       "controller": "api_platform.action.delete (Mautic\\LeadBundle\\Entity\\Lead)",
       "methods": [
         "DELETE"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/contacts/{id}{._format}_delete",
+        "_api_operation_name": "_api_/contacts/{id}_delete",
         "_api_resource_class": "Mautic\\LeadBundle\\Entity\\Lead"
       },
       "group": "api_platform",
@@ -3241,14 +3241,14 @@
       }
     },
     {
-      "name": "_api_/contactcategories{._format}_get_collection",
+      "name": "_api_/contactcategories_get_collection",
       "path": "/api/v2/contactcategories",
       "controller": "api_platform.action.getcollection (Mautic\\LeadBundle\\Entity\\LeadCategory)",
       "methods": [
         "GET"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/contactcategories{._format}_get_collection",
+        "_api_operation_name": "_api_/contactcategories_get_collection",
         "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadCategory"
       },
       "group": "api_platform",
@@ -3273,14 +3273,14 @@
       }
     },
     {
-      "name": "_api_/contactcategories{._format}_post",
+      "name": "_api_/contactcategories_post",
       "path": "/api/v2/contactcategories",
       "controller": "api_platform.action.post (Mautic\\LeadBundle\\Entity\\LeadCategory)",
       "methods": [
         "POST"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/contactcategories{._format}_post",
+        "_api_operation_name": "_api_/contactcategories_post",
         "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadCategory"
       },
       "group": "api_platform",
@@ -3311,14 +3311,14 @@
       }
     },
     {
-      "name": "_api_/contactcategories/{id}{._format}_get",
+      "name": "_api_/contactcategories/{id}_get",
       "path": "/api/v2/contactcategories/{id}",
       "controller": "api_platform.action.get (Mautic\\LeadBundle\\Entity\\LeadCategory)",
       "methods": [
         "GET"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/contactcategories/{id}{._format}_get",
+        "_api_operation_name": "_api_/contactcategories/{id}_get",
         "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadCategory"
       },
       "group": "api_platform",
@@ -3343,14 +3343,14 @@
       }
     },
     {
-      "name": "_api_/contactcategories/{id}{._format}_put",
+      "name": "_api_/contactcategories/{id}_put",
       "path": "/api/v2/contactcategories/{id}",
       "controller": "api_platform.action.put (Mautic\\LeadBundle\\Entity\\LeadCategory)",
       "methods": [
         "PUT"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/contactcategories/{id}{._format}_put",
+        "_api_operation_name": "_api_/contactcategories/{id}_put",
         "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadCategory"
       },
       "group": "api_platform",
@@ -3381,14 +3381,14 @@
       }
     },
     {
-      "name": "_api_/contactcategories/{id}{._format}_patch",
+      "name": "_api_/contactcategories/{id}_patch",
       "path": "/api/v2/contactcategories/{id}",
       "controller": "api_platform.action.patch (Mautic\\LeadBundle\\Entity\\LeadCategory)",
       "methods": [
         "PATCH"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/contactcategories/{id}{._format}_patch",
+        "_api_operation_name": "_api_/contactcategories/{id}_patch",
         "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadCategory"
       },
       "group": "api_platform",
@@ -3419,14 +3419,14 @@
       }
     },
     {
-      "name": "_api_/contactcategories/{id}{._format}_delete",
+      "name": "_api_/contactcategories/{id}_delete",
       "path": "/api/v2/contactcategories/{id}",
       "controller": "api_platform.action.delete (Mautic\\LeadBundle\\Entity\\LeadCategory)",
       "methods": [
         "DELETE"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/contactcategories/{id}{._format}_delete",
+        "_api_operation_name": "_api_/contactcategories/{id}_delete",
         "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadCategory"
       },
       "group": "api_platform",
@@ -3452,7 +3452,7 @@
     },
     {
       "name": "_api_/lead_fields{._format}_get_collection",
-      "path": "/api/v2/lead_fields",
+      "path": "/api/v2/lead_fields.{_format}",
       "controller": "api_platform.action.getcollection (Mautic\\LeadBundle\\Entity\\LeadField)",
       "methods": [
         "GET"
@@ -3483,7 +3483,7 @@
     },
     {
       "name": "_api_/lead_fields{._format}_post",
-      "path": "/api/v2/lead_fields",
+      "path": "/api/v2/lead_fields.{_format}",
       "controller": "api_platform.action.post (Mautic\\LeadBundle\\Entity\\LeadField)",
       "methods": [
         "POST"
@@ -3520,7 +3520,7 @@
     },
     {
       "name": "_api_/lead_fields/{id}{._format}_get",
-      "path": "/api/v2/lead_fields/{id}",
+      "path": "/api/v2/lead_fields/{id}.{_format}",
       "controller": "api_platform.action.get (Mautic\\LeadBundle\\Entity\\LeadField)",
       "methods": [
         "GET"
@@ -3551,7 +3551,7 @@
     },
     {
       "name": "_api_/lead_fields/{id}{._format}_put",
-      "path": "/api/v2/lead_fields/{id}",
+      "path": "/api/v2/lead_fields/{id}.{_format}",
       "controller": "api_platform.action.put (Mautic\\LeadBundle\\Entity\\LeadField)",
       "methods": [
         "PUT"
@@ -3588,7 +3588,7 @@
     },
     {
       "name": "_api_/lead_fields/{id}{._format}_patch",
-      "path": "/api/v2/lead_fields/{id}",
+      "path": "/api/v2/lead_fields/{id}.{_format}",
       "controller": "api_platform.action.patch (Mautic\\LeadBundle\\Entity\\LeadField)",
       "methods": [
         "PATCH"
@@ -3625,7 +3625,7 @@
     },
     {
       "name": "_api_/lead_fields/{id}{._format}_delete",
-      "path": "/api/v2/lead_fields/{id}",
+      "path": "/api/v2/lead_fields/{id}.{_format}",
       "controller": "api_platform.action.delete (Mautic\\LeadBundle\\Entity\\LeadField)",
       "methods": [
         "DELETE"
@@ -3655,14 +3655,14 @@
       }
     },
     {
-      "name": "_api_/segments{._format}_get_collection",
+      "name": "_api_/segments_get_collection",
       "path": "/api/v2/segments",
       "controller": "api_platform.action.getcollection (Mautic\\LeadBundle\\Entity\\LeadList)",
       "methods": [
         "GET"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/segments{._format}_get_collection",
+        "_api_operation_name": "_api_/segments_get_collection",
         "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadList"
       },
       "group": "api_platform",
@@ -3687,14 +3687,14 @@
       }
     },
     {
-      "name": "_api_/segments{._format}_post",
+      "name": "_api_/segments_post",
       "path": "/api/v2/segments",
       "controller": "api_platform.action.post (Mautic\\LeadBundle\\Entity\\LeadList)",
       "methods": [
         "POST"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/segments{._format}_post",
+        "_api_operation_name": "_api_/segments_post",
         "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadList"
       },
       "group": "api_platform",
@@ -3725,14 +3725,14 @@
       }
     },
     {
-      "name": "_api_/segments/{id}{._format}_get",
+      "name": "_api_/segments/{id}_get",
       "path": "/api/v2/segments/{id}",
       "controller": "api_platform.action.get (Mautic\\LeadBundle\\Entity\\LeadList)",
       "methods": [
         "GET"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/segments/{id}{._format}_get",
+        "_api_operation_name": "_api_/segments/{id}_get",
         "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadList"
       },
       "group": "api_platform",
@@ -3757,14 +3757,14 @@
       }
     },
     {
-      "name": "_api_/segments/{id}{._format}_put",
+      "name": "_api_/segments/{id}_put",
       "path": "/api/v2/segments/{id}",
       "controller": "api_platform.action.put (Mautic\\LeadBundle\\Entity\\LeadList)",
       "methods": [
         "PUT"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/segments/{id}{._format}_put",
+        "_api_operation_name": "_api_/segments/{id}_put",
         "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadList"
       },
       "group": "api_platform",
@@ -3795,14 +3795,14 @@
       }
     },
     {
-      "name": "_api_/segments/{id}{._format}_patch",
+      "name": "_api_/segments/{id}_patch",
       "path": "/api/v2/segments/{id}",
       "controller": "api_platform.action.patch (Mautic\\LeadBundle\\Entity\\LeadList)",
       "methods": [
         "PATCH"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/segments/{id}{._format}_patch",
+        "_api_operation_name": "_api_/segments/{id}_patch",
         "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadList"
       },
       "group": "api_platform",
@@ -3833,14 +3833,14 @@
       }
     },
     {
-      "name": "_api_/segments/{id}{._format}_delete",
+      "name": "_api_/segments/{id}_delete",
       "path": "/api/v2/segments/{id}",
       "controller": "api_platform.action.delete (Mautic\\LeadBundle\\Entity\\LeadList)",
       "methods": [
         "DELETE"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/segments/{id}{._format}_delete",
+        "_api_operation_name": "_api_/segments/{id}_delete",
         "_api_resource_class": "Mautic\\LeadBundle\\Entity\\LeadList"
       },
       "group": "api_platform",
@@ -3866,7 +3866,7 @@
     },
     {
       "name": "_api_/tags{._format}_get_collection",
-      "path": "/api/v2/tags",
+      "path": "/api/v2/tags.{_format}",
       "controller": "api_platform.action.getcollection (Mautic\\LeadBundle\\Entity\\Tag)",
       "methods": [
         "GET"
@@ -3897,7 +3897,7 @@
     },
     {
       "name": "_api_/tags{._format}_post",
-      "path": "/api/v2/tags",
+      "path": "/api/v2/tags.{_format}",
       "controller": "api_platform.action.post (Mautic\\LeadBundle\\Entity\\Tag)",
       "methods": [
         "POST"
@@ -3934,7 +3934,7 @@
     },
     {
       "name": "_api_/tags/{id}{._format}_get",
-      "path": "/api/v2/tags/{id}",
+      "path": "/api/v2/tags/{id}.{_format}",
       "controller": "api_platform.action.get (Mautic\\LeadBundle\\Entity\\Tag)",
       "methods": [
         "GET"
@@ -3965,7 +3965,7 @@
     },
     {
       "name": "_api_/tags/{id}{._format}_put",
-      "path": "/api/v2/tags/{id}",
+      "path": "/api/v2/tags/{id}.{_format}",
       "controller": "api_platform.action.put (Mautic\\LeadBundle\\Entity\\Tag)",
       "methods": [
         "PUT"
@@ -4002,7 +4002,7 @@
     },
     {
       "name": "_api_/tags/{id}{._format}_patch",
-      "path": "/api/v2/tags/{id}",
+      "path": "/api/v2/tags/{id}.{_format}",
       "controller": "api_platform.action.patch (Mautic\\LeadBundle\\Entity\\Tag)",
       "methods": [
         "PATCH"
@@ -4039,7 +4039,7 @@
     },
     {
       "name": "_api_/tags/{id}{._format}_delete",
-      "path": "/api/v2/tags/{id}",
+      "path": "/api/v2/tags/{id}.{_format}",
       "controller": "api_platform.action.delete (Mautic\\LeadBundle\\Entity\\Tag)",
       "methods": [
         "DELETE"
@@ -4070,7 +4070,7 @@
     },
     {
       "name": "_api_/notifications{._format}_get_collection",
-      "path": "/api/v2/notifications",
+      "path": "/api/v2/notifications.{_format}",
       "controller": "api_platform.action.getcollection (Mautic\\NotificationBundle\\Entity\\Notification)",
       "methods": [
         "GET"
@@ -4104,7 +4104,7 @@
     },
     {
       "name": "_api_/notifications{._format}_post",
-      "path": "/api/v2/notifications",
+      "path": "/api/v2/notifications.{_format}",
       "controller": "api_platform.action.post (Mautic\\NotificationBundle\\Entity\\Notification)",
       "methods": [
         "POST"
@@ -4144,7 +4144,7 @@
     },
     {
       "name": "_api_/notifications/{id}{._format}_get",
-      "path": "/api/v2/notifications/{id}",
+      "path": "/api/v2/notifications/{id}.{_format}",
       "controller": "api_platform.action.get (Mautic\\NotificationBundle\\Entity\\Notification)",
       "methods": [
         "GET"
@@ -4178,7 +4178,7 @@
     },
     {
       "name": "_api_/notifications/{id}{._format}_put",
-      "path": "/api/v2/notifications/{id}",
+      "path": "/api/v2/notifications/{id}.{_format}",
       "controller": "api_platform.action.put (Mautic\\NotificationBundle\\Entity\\Notification)",
       "methods": [
         "PUT"
@@ -4218,7 +4218,7 @@
     },
     {
       "name": "_api_/notifications/{id}{._format}_patch",
-      "path": "/api/v2/notifications/{id}",
+      "path": "/api/v2/notifications/{id}.{_format}",
       "controller": "api_platform.action.patch (Mautic\\NotificationBundle\\Entity\\Notification)",
       "methods": [
         "PATCH"
@@ -4258,7 +4258,7 @@
     },
     {
       "name": "_api_/notifications/{id}{._format}_delete",
-      "path": "/api/v2/notifications/{id}",
+      "path": "/api/v2/notifications/{id}.{_format}",
       "controller": "api_platform.action.delete (Mautic\\NotificationBundle\\Entity\\Notification)",
       "methods": [
         "DELETE"
@@ -4292,7 +4292,7 @@
     },
     {
       "name": "_api_/pages{._format}_get_collection",
-      "path": "/api/v2/pages",
+      "path": "/api/v2/pages.{_format}",
       "controller": "api_platform.action.getcollection (Mautic\\PageBundle\\Entity\\Page)",
       "methods": [
         "GET"
@@ -4327,7 +4327,7 @@
     },
     {
       "name": "_api_/pages{._format}_post",
-      "path": "/api/v2/pages",
+      "path": "/api/v2/pages.{_format}",
       "controller": "api_platform.action.post (Mautic\\PageBundle\\Entity\\Page)",
       "methods": [
         "POST"
@@ -4368,7 +4368,7 @@
     },
     {
       "name": "_api_/pages/{id}{._format}_get",
-      "path": "/api/v2/pages/{id}",
+      "path": "/api/v2/pages/{id}.{_format}",
       "controller": "api_platform.action.get (Mautic\\PageBundle\\Entity\\Page)",
       "methods": [
         "GET"
@@ -4403,7 +4403,7 @@
     },
     {
       "name": "_api_/pages/{id}{._format}_put",
-      "path": "/api/v2/pages/{id}",
+      "path": "/api/v2/pages/{id}.{_format}",
       "controller": "api_platform.action.put (Mautic\\PageBundle\\Entity\\Page)",
       "methods": [
         "PUT"
@@ -4444,7 +4444,7 @@
     },
     {
       "name": "_api_/pages/{id}{._format}_patch",
-      "path": "/api/v2/pages/{id}",
+      "path": "/api/v2/pages/{id}.{_format}",
       "controller": "api_platform.action.patch (Mautic\\PageBundle\\Entity\\Page)",
       "methods": [
         "PATCH"
@@ -4485,7 +4485,7 @@
     },
     {
       "name": "_api_/pages/{id}{._format}_delete",
-      "path": "/api/v2/pages/{id}",
+      "path": "/api/v2/pages/{id}.{_format}",
       "controller": "api_platform.action.delete (Mautic\\PageBundle\\Entity\\Page)",
       "methods": [
         "DELETE"
@@ -4520,7 +4520,7 @@
     },
     {
       "name": "_api_/points{._format}_get_collection",
-      "path": "/api/v2/points",
+      "path": "/api/v2/points.{_format}",
       "controller": "api_platform.action.getcollection (Mautic\\PointBundle\\Entity\\Point)",
       "methods": [
         "GET"
@@ -4554,7 +4554,7 @@
     },
     {
       "name": "_api_/points{._format}_post",
-      "path": "/api/v2/points",
+      "path": "/api/v2/points.{_format}",
       "controller": "api_platform.action.post (Mautic\\PointBundle\\Entity\\Point)",
       "methods": [
         "POST"
@@ -4594,7 +4594,7 @@
     },
     {
       "name": "_api_/points/{id}{._format}_get",
-      "path": "/api/v2/points/{id}",
+      "path": "/api/v2/points/{id}.{_format}",
       "controller": "api_platform.action.get (Mautic\\PointBundle\\Entity\\Point)",
       "methods": [
         "GET"
@@ -4628,7 +4628,7 @@
     },
     {
       "name": "_api_/points/{id}{._format}_put",
-      "path": "/api/v2/points/{id}",
+      "path": "/api/v2/points/{id}.{_format}",
       "controller": "api_platform.action.put (Mautic\\PointBundle\\Entity\\Point)",
       "methods": [
         "PUT"
@@ -4668,7 +4668,7 @@
     },
     {
       "name": "_api_/points/{id}{._format}_patch",
-      "path": "/api/v2/points/{id}",
+      "path": "/api/v2/points/{id}.{_format}",
       "controller": "api_platform.action.patch (Mautic\\PointBundle\\Entity\\Point)",
       "methods": [
         "PATCH"
@@ -4708,7 +4708,7 @@
     },
     {
       "name": "_api_/points/{id}{._format}_delete",
-      "path": "/api/v2/points/{id}",
+      "path": "/api/v2/points/{id}.{_format}",
       "controller": "api_platform.action.delete (Mautic\\PointBundle\\Entity\\Point)",
       "methods": [
         "DELETE"
@@ -4742,7 +4742,7 @@
     },
     {
       "name": "_api_/triggers{._format}_get_collection",
-      "path": "/api/v2/triggers",
+      "path": "/api/v2/triggers.{_format}",
       "controller": "api_platform.action.getcollection (Mautic\\PointBundle\\Entity\\Trigger)",
       "methods": [
         "GET"
@@ -4777,7 +4777,7 @@
     },
     {
       "name": "_api_/triggers{._format}_post",
-      "path": "/api/v2/triggers",
+      "path": "/api/v2/triggers.{_format}",
       "controller": "api_platform.action.post (Mautic\\PointBundle\\Entity\\Trigger)",
       "methods": [
         "POST"
@@ -4818,7 +4818,7 @@
     },
     {
       "name": "_api_/triggers/{id}{._format}_get",
-      "path": "/api/v2/triggers/{id}",
+      "path": "/api/v2/triggers/{id}.{_format}",
       "controller": "api_platform.action.get (Mautic\\PointBundle\\Entity\\Trigger)",
       "methods": [
         "GET"
@@ -4853,7 +4853,7 @@
     },
     {
       "name": "_api_/triggers/{id}{._format}_put",
-      "path": "/api/v2/triggers/{id}",
+      "path": "/api/v2/triggers/{id}.{_format}",
       "controller": "api_platform.action.put (Mautic\\PointBundle\\Entity\\Trigger)",
       "methods": [
         "PUT"
@@ -4894,7 +4894,7 @@
     },
     {
       "name": "_api_/triggers/{id}{._format}_patch",
-      "path": "/api/v2/triggers/{id}",
+      "path": "/api/v2/triggers/{id}.{_format}",
       "controller": "api_platform.action.patch (Mautic\\PointBundle\\Entity\\Trigger)",
       "methods": [
         "PATCH"
@@ -4935,7 +4935,7 @@
     },
     {
       "name": "_api_/triggers/{id}{._format}_delete",
-      "path": "/api/v2/triggers/{id}",
+      "path": "/api/v2/triggers/{id}.{_format}",
       "controller": "api_platform.action.delete (Mautic\\PointBundle\\Entity\\Trigger)",
       "methods": [
         "DELETE"
@@ -4970,7 +4970,7 @@
     },
     {
       "name": "_api_/trigger_events{._format}_get_collection",
-      "path": "/api/v2/trigger_events",
+      "path": "/api/v2/trigger_events.{_format}",
       "controller": "api_platform.action.getcollection (Mautic\\PointBundle\\Entity\\TriggerEvent)",
       "methods": [
         "GET"
@@ -5001,7 +5001,7 @@
     },
     {
       "name": "_api_/trigger_events{._format}_post",
-      "path": "/api/v2/trigger_events",
+      "path": "/api/v2/trigger_events.{_format}",
       "controller": "api_platform.action.post (Mautic\\PointBundle\\Entity\\TriggerEvent)",
       "methods": [
         "POST"
@@ -5038,7 +5038,7 @@
     },
     {
       "name": "_api_/trigger_events/{id}{._format}_get",
-      "path": "/api/v2/trigger_events/{id}",
+      "path": "/api/v2/trigger_events/{id}.{_format}",
       "controller": "api_platform.action.get (Mautic\\PointBundle\\Entity\\TriggerEvent)",
       "methods": [
         "GET"
@@ -5069,7 +5069,7 @@
     },
     {
       "name": "_api_/trigger_events/{id}{._format}_put",
-      "path": "/api/v2/trigger_events/{id}",
+      "path": "/api/v2/trigger_events/{id}.{_format}",
       "controller": "api_platform.action.put (Mautic\\PointBundle\\Entity\\TriggerEvent)",
       "methods": [
         "PUT"
@@ -5106,7 +5106,7 @@
     },
     {
       "name": "_api_/trigger_events/{id}{._format}_patch",
-      "path": "/api/v2/trigger_events/{id}",
+      "path": "/api/v2/trigger_events/{id}.{_format}",
       "controller": "api_platform.action.patch (Mautic\\PointBundle\\Entity\\TriggerEvent)",
       "methods": [
         "PATCH"
@@ -5143,7 +5143,7 @@
     },
     {
       "name": "_api_/trigger_events/{id}{._format}_delete",
-      "path": "/api/v2/trigger_events/{id}",
+      "path": "/api/v2/trigger_events/{id}.{_format}",
       "controller": "api_platform.action.delete (Mautic\\PointBundle\\Entity\\TriggerEvent)",
       "methods": [
         "DELETE"
@@ -5174,7 +5174,7 @@
     },
     {
       "name": "_api_/projects{._format}_get_collection",
-      "path": "/api/v2/projects",
+      "path": "/api/v2/projects.{_format}",
       "controller": "api_platform.action.getcollection (Mautic\\ProjectBundle\\Entity\\Project)",
       "methods": [
         "GET"
@@ -5205,7 +5205,7 @@
     },
     {
       "name": "_api_/projects{._format}_post",
-      "path": "/api/v2/projects",
+      "path": "/api/v2/projects.{_format}",
       "controller": "api_platform.action.post (Mautic\\ProjectBundle\\Entity\\Project)",
       "methods": [
         "POST"
@@ -5242,7 +5242,7 @@
     },
     {
       "name": "_api_/projects/{id}{._format}_get",
-      "path": "/api/v2/projects/{id}",
+      "path": "/api/v2/projects/{id}.{_format}",
       "controller": "api_platform.action.get (Mautic\\ProjectBundle\\Entity\\Project)",
       "methods": [
         "GET"
@@ -5273,7 +5273,7 @@
     },
     {
       "name": "_api_/projects/{id}{._format}_put",
-      "path": "/api/v2/projects/{id}",
+      "path": "/api/v2/projects/{id}.{_format}",
       "controller": "api_platform.action.put (Mautic\\ProjectBundle\\Entity\\Project)",
       "methods": [
         "PUT"
@@ -5310,7 +5310,7 @@
     },
     {
       "name": "_api_/projects/{id}{._format}_patch",
-      "path": "/api/v2/projects/{id}",
+      "path": "/api/v2/projects/{id}.{_format}",
       "controller": "api_platform.action.patch (Mautic\\ProjectBundle\\Entity\\Project)",
       "methods": [
         "PATCH"
@@ -5347,7 +5347,7 @@
     },
     {
       "name": "_api_/projects/{id}{._format}_delete",
-      "path": "/api/v2/projects/{id}",
+      "path": "/api/v2/projects/{id}.{_format}",
       "controller": "api_platform.action.delete (Mautic\\ProjectBundle\\Entity\\Project)",
       "methods": [
         "DELETE"
@@ -5378,7 +5378,7 @@
     },
     {
       "name": "_api_/reports{._format}_get_collection",
-      "path": "/api/v2/reports",
+      "path": "/api/v2/reports.{_format}",
       "controller": "api_platform.action.getcollection (Mautic\\ReportBundle\\Entity\\Report)",
       "methods": [
         "GET"
@@ -5409,7 +5409,7 @@
     },
     {
       "name": "_api_/reports{._format}_post",
-      "path": "/api/v2/reports",
+      "path": "/api/v2/reports.{_format}",
       "controller": "api_platform.action.post (Mautic\\ReportBundle\\Entity\\Report)",
       "methods": [
         "POST"
@@ -5446,7 +5446,7 @@
     },
     {
       "name": "_api_/reports/{id}{._format}_get",
-      "path": "/api/v2/reports/{id}",
+      "path": "/api/v2/reports/{id}.{_format}",
       "controller": "api_platform.action.get (Mautic\\ReportBundle\\Entity\\Report)",
       "methods": [
         "GET"
@@ -5477,7 +5477,7 @@
     },
     {
       "name": "_api_/reports/{id}{._format}_put",
-      "path": "/api/v2/reports/{id}",
+      "path": "/api/v2/reports/{id}.{_format}",
       "controller": "api_platform.action.put (Mautic\\ReportBundle\\Entity\\Report)",
       "methods": [
         "PUT"
@@ -5514,7 +5514,7 @@
     },
     {
       "name": "_api_/reports/{id}{._format}_patch",
-      "path": "/api/v2/reports/{id}",
+      "path": "/api/v2/reports/{id}.{_format}",
       "controller": "api_platform.action.patch (Mautic\\ReportBundle\\Entity\\Report)",
       "methods": [
         "PATCH"
@@ -5551,7 +5551,7 @@
     },
     {
       "name": "_api_/reports/{id}{._format}_delete",
-      "path": "/api/v2/reports/{id}",
+      "path": "/api/v2/reports/{id}.{_format}",
       "controller": "api_platform.action.delete (Mautic\\ReportBundle\\Entity\\Report)",
       "methods": [
         "DELETE"
@@ -5581,14 +5581,14 @@
       }
     },
     {
-      "name": "_api_/smses{._format}_get_collection",
-      "path": "/api/v2/smses",
+      "name": "_api_/sms{._format}_get_collection",
+      "path": "/api/v2/sms.{_format}",
       "controller": "api_platform.action.getcollection (Mautic\\SmsBundle\\Entity\\Sms)",
       "methods": [
         "GET"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/smses{._format}_get_collection",
+        "_api_operation_name": "_api_/sms{._format}_get_collection",
         "_api_resource_class": "Mautic\\SmsBundle\\Entity\\Sms"
       },
       "group": "api_platform",
@@ -5616,14 +5616,14 @@
       }
     },
     {
-      "name": "_api_/smses{._format}_post",
-      "path": "/api/v2/smses",
+      "name": "_api_/sms{._format}_post",
+      "path": "/api/v2/sms.{_format}",
       "controller": "api_platform.action.post (Mautic\\SmsBundle\\Entity\\Sms)",
       "methods": [
         "POST"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/smses{._format}_post",
+        "_api_operation_name": "_api_/sms{._format}_post",
         "_api_resource_class": "Mautic\\SmsBundle\\Entity\\Sms"
       },
       "group": "api_platform",
@@ -5657,14 +5657,14 @@
       }
     },
     {
-      "name": "_api_/smses/{id}{._format}_get",
-      "path": "/api/v2/smses/{id}",
+      "name": "_api_/sms/{id}{._format}_get",
+      "path": "/api/v2/sms/{id}.{_format}",
       "controller": "api_platform.action.get (Mautic\\SmsBundle\\Entity\\Sms)",
       "methods": [
         "GET"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/smses/{id}{._format}_get",
+        "_api_operation_name": "_api_/sms/{id}{._format}_get",
         "_api_resource_class": "Mautic\\SmsBundle\\Entity\\Sms"
       },
       "group": "api_platform",
@@ -5692,14 +5692,14 @@
       }
     },
     {
-      "name": "_api_/smses/{id}{._format}_put",
-      "path": "/api/v2/smses/{id}",
+      "name": "_api_/sms/{id}{._format}_put",
+      "path": "/api/v2/sms/{id}.{_format}",
       "controller": "api_platform.action.put (Mautic\\SmsBundle\\Entity\\Sms)",
       "methods": [
         "PUT"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/smses/{id}{._format}_put",
+        "_api_operation_name": "_api_/sms/{id}{._format}_put",
         "_api_resource_class": "Mautic\\SmsBundle\\Entity\\Sms"
       },
       "group": "api_platform",
@@ -5733,14 +5733,14 @@
       }
     },
     {
-      "name": "_api_/smses/{id}{._format}_patch",
-      "path": "/api/v2/smses/{id}",
+      "name": "_api_/sms/{id}{._format}_patch",
+      "path": "/api/v2/sms/{id}.{_format}",
       "controller": "api_platform.action.patch (Mautic\\SmsBundle\\Entity\\Sms)",
       "methods": [
         "PATCH"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/smses/{id}{._format}_patch",
+        "_api_operation_name": "_api_/sms/{id}{._format}_patch",
         "_api_resource_class": "Mautic\\SmsBundle\\Entity\\Sms"
       },
       "group": "api_platform",
@@ -5774,14 +5774,14 @@
       }
     },
     {
-      "name": "_api_/smses/{id}{._format}_delete",
-      "path": "/api/v2/smses/{id}",
+      "name": "_api_/sms/{id}{._format}_delete",
+      "path": "/api/v2/sms/{id}.{_format}",
       "controller": "api_platform.action.delete (Mautic\\SmsBundle\\Entity\\Sms)",
       "methods": [
         "DELETE"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/smses/{id}{._format}_delete",
+        "_api_operation_name": "_api_/sms/{id}{._format}_delete",
         "_api_resource_class": "Mautic\\SmsBundle\\Entity\\Sms"
       },
       "group": "api_platform",
@@ -5810,7 +5810,7 @@
     },
     {
       "name": "_api_/stages{._format}_get_collection",
-      "path": "/api/v2/stages",
+      "path": "/api/v2/stages.{_format}",
       "controller": "api_platform.action.getcollection (Mautic\\StageBundle\\Entity\\Stage)",
       "methods": [
         "GET"
@@ -5844,7 +5844,7 @@
     },
     {
       "name": "_api_/stages{._format}_post",
-      "path": "/api/v2/stages",
+      "path": "/api/v2/stages.{_format}",
       "controller": "api_platform.action.post (Mautic\\StageBundle\\Entity\\Stage)",
       "methods": [
         "POST"
@@ -5884,7 +5884,7 @@
     },
     {
       "name": "_api_/stages/{id}{._format}_get",
-      "path": "/api/v2/stages/{id}",
+      "path": "/api/v2/stages/{id}.{_format}",
       "controller": "api_platform.action.get (Mautic\\StageBundle\\Entity\\Stage)",
       "methods": [
         "GET"
@@ -5918,7 +5918,7 @@
     },
     {
       "name": "_api_/stages/{id}{._format}_put",
-      "path": "/api/v2/stages/{id}",
+      "path": "/api/v2/stages/{id}.{_format}",
       "controller": "api_platform.action.put (Mautic\\StageBundle\\Entity\\Stage)",
       "methods": [
         "PUT"
@@ -5958,7 +5958,7 @@
     },
     {
       "name": "_api_/stages/{id}{._format}_patch",
-      "path": "/api/v2/stages/{id}",
+      "path": "/api/v2/stages/{id}.{_format}",
       "controller": "api_platform.action.patch (Mautic\\StageBundle\\Entity\\Stage)",
       "methods": [
         "PATCH"
@@ -5998,7 +5998,7 @@
     },
     {
       "name": "_api_/stages/{id}{._format}_delete",
-      "path": "/api/v2/stages/{id}",
+      "path": "/api/v2/stages/{id}.{_format}",
       "controller": "api_platform.action.delete (Mautic\\StageBundle\\Entity\\Stage)",
       "methods": [
         "DELETE"
@@ -6032,7 +6032,7 @@
     },
     {
       "name": "_api_/permissions{._format}_get_collection",
-      "path": "/api/v2/permissions",
+      "path": "/api/v2/permissions.{_format}",
       "controller": "api_platform.action.getcollection (Mautic\\UserBundle\\Entity\\Permission)",
       "methods": [
         "GET"
@@ -6063,7 +6063,7 @@
     },
     {
       "name": "_api_/permissions{._format}_post",
-      "path": "/api/v2/permissions",
+      "path": "/api/v2/permissions.{_format}",
       "controller": "api_platform.action.post (Mautic\\UserBundle\\Entity\\Permission)",
       "methods": [
         "POST"
@@ -6100,7 +6100,7 @@
     },
     {
       "name": "_api_/permissions/{id}{._format}_get",
-      "path": "/api/v2/permissions/{id}",
+      "path": "/api/v2/permissions/{id}.{_format}",
       "controller": "api_platform.action.get (Mautic\\UserBundle\\Entity\\Permission)",
       "methods": [
         "GET"
@@ -6131,7 +6131,7 @@
     },
     {
       "name": "_api_/permissions/{id}{._format}_put",
-      "path": "/api/v2/permissions/{id}",
+      "path": "/api/v2/permissions/{id}.{_format}",
       "controller": "api_platform.action.put (Mautic\\UserBundle\\Entity\\Permission)",
       "methods": [
         "PUT"
@@ -6168,7 +6168,7 @@
     },
     {
       "name": "_api_/permissions/{id}{._format}_patch",
-      "path": "/api/v2/permissions/{id}",
+      "path": "/api/v2/permissions/{id}.{_format}",
       "controller": "api_platform.action.patch (Mautic\\UserBundle\\Entity\\Permission)",
       "methods": [
         "PATCH"
@@ -6205,7 +6205,7 @@
     },
     {
       "name": "_api_/permissions/{id}{._format}_delete",
-      "path": "/api/v2/permissions/{id}",
+      "path": "/api/v2/permissions/{id}.{_format}",
       "controller": "api_platform.action.delete (Mautic\\UserBundle\\Entity\\Permission)",
       "methods": [
         "DELETE"
@@ -6236,7 +6236,7 @@
     },
     {
       "name": "_api_/roles{._format}_get_collection",
-      "path": "/api/v2/roles",
+      "path": "/api/v2/roles.{_format}",
       "controller": "api_platform.action.getcollection (Mautic\\UserBundle\\Entity\\Role)",
       "methods": [
         "GET"
@@ -6270,7 +6270,7 @@
     },
     {
       "name": "_api_/roles{._format}_post",
-      "path": "/api/v2/roles",
+      "path": "/api/v2/roles.{_format}",
       "controller": "api_platform.action.post (Mautic\\UserBundle\\Entity\\Role)",
       "methods": [
         "POST"
@@ -6310,7 +6310,7 @@
     },
     {
       "name": "_api_/roles/{id}{._format}_get",
-      "path": "/api/v2/roles/{id}",
+      "path": "/api/v2/roles/{id}.{_format}",
       "controller": "api_platform.action.get (Mautic\\UserBundle\\Entity\\Role)",
       "methods": [
         "GET"
@@ -6344,7 +6344,7 @@
     },
     {
       "name": "_api_/roles/{id}{._format}_put",
-      "path": "/api/v2/roles/{id}",
+      "path": "/api/v2/roles/{id}.{_format}",
       "controller": "api_platform.action.put (Mautic\\UserBundle\\Entity\\Role)",
       "methods": [
         "PUT"
@@ -6384,7 +6384,7 @@
     },
     {
       "name": "_api_/roles/{id}{._format}_patch",
-      "path": "/api/v2/roles/{id}",
+      "path": "/api/v2/roles/{id}.{_format}",
       "controller": "api_platform.action.patch (Mautic\\UserBundle\\Entity\\Role)",
       "methods": [
         "PATCH"
@@ -6424,7 +6424,7 @@
     },
     {
       "name": "_api_/roles/{id}{._format}_delete",
-      "path": "/api/v2/roles/{id}",
+      "path": "/api/v2/roles/{id}.{_format}",
       "controller": "api_platform.action.delete (Mautic\\UserBundle\\Entity\\Role)",
       "methods": [
         "DELETE"
@@ -6457,14 +6457,14 @@
       }
     },
     {
-      "name": "_api_/users{._format}_get_collection",
+      "name": "_api_/users_get_collection",
       "path": "/api/v2/users",
       "controller": "api_platform.action.getcollection (Mautic\\UserBundle\\Entity\\User)",
       "methods": [
         "GET"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/users{._format}_get_collection",
+        "_api_operation_name": "_api_/users_get_collection",
         "_api_resource_class": "Mautic\\UserBundle\\Entity\\User"
       },
       "group": "api_platform",
@@ -6486,14 +6486,14 @@
       }
     },
     {
-      "name": "_api_/users{._format}_post",
+      "name": "_api_/users_post",
       "path": "/api/v2/users",
       "controller": "api_platform.action.post (Mautic\\UserBundle\\Entity\\User)",
       "methods": [
         "POST"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/users{._format}_post",
+        "_api_operation_name": "_api_/users_post",
         "_api_resource_class": "Mautic\\UserBundle\\Entity\\User"
       },
       "group": "api_platform",
@@ -6522,14 +6522,14 @@
       }
     },
     {
-      "name": "_api_/users/{id}{._format}_get",
+      "name": "_api_/users/{id}_get",
       "path": "/api/v2/users/{id}",
       "controller": "api_platform.action.get (Mautic\\UserBundle\\Entity\\User)",
       "methods": [
         "GET"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/users/{id}{._format}_get",
+        "_api_operation_name": "_api_/users/{id}_get",
         "_api_resource_class": "Mautic\\UserBundle\\Entity\\User"
       },
       "group": "api_platform",
@@ -6551,14 +6551,14 @@
       }
     },
     {
-      "name": "_api_/users/{id}{._format}_put",
+      "name": "_api_/users/{id}_put",
       "path": "/api/v2/users/{id}",
       "controller": "api_platform.action.put (Mautic\\UserBundle\\Entity\\User)",
       "methods": [
         "PUT"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/users/{id}{._format}_put",
+        "_api_operation_name": "_api_/users/{id}_put",
         "_api_resource_class": "Mautic\\UserBundle\\Entity\\User"
       },
       "group": "api_platform",
@@ -6587,14 +6587,14 @@
       }
     },
     {
-      "name": "_api_/users/{id}{._format}_patch",
+      "name": "_api_/users/{id}_patch",
       "path": "/api/v2/users/{id}",
       "controller": "api_platform.action.patch (Mautic\\UserBundle\\Entity\\User)",
       "methods": [
         "PATCH"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/users/{id}{._format}_patch",
+        "_api_operation_name": "_api_/users/{id}_patch",
         "_api_resource_class": "Mautic\\UserBundle\\Entity\\User"
       },
       "group": "api_platform",
@@ -6623,14 +6623,14 @@
       }
     },
     {
-      "name": "_api_/users/{id}{._format}_delete",
+      "name": "_api_/users/{id}_delete",
       "path": "/api/v2/users/{id}",
       "controller": "api_platform.action.delete (Mautic\\UserBundle\\Entity\\User)",
       "methods": [
         "DELETE"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/users/{id}{._format}_delete",
+        "_api_operation_name": "_api_/users/{id}_delete",
         "_api_resource_class": "Mautic\\UserBundle\\Entity\\User"
       },
       "group": "api_platform",
@@ -6652,14 +6652,14 @@
       }
     },
     {
-      "name": "_api_/webhooks{._format}_get_collection",
+      "name": "_api_/webhooks_get_collection",
       "path": "/api/v2/webhooks",
       "controller": "api_platform.action.getcollection (Mautic\\WebhookBundle\\Entity\\Webhook)",
       "methods": [
         "GET"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/webhooks{._format}_get_collection",
+        "_api_operation_name": "_api_/webhooks_get_collection",
         "_api_resource_class": "Mautic\\WebhookBundle\\Entity\\Webhook"
       },
       "group": "api_platform",
@@ -6684,14 +6684,14 @@
       }
     },
     {
-      "name": "_api_/webhooks{._format}_post",
+      "name": "_api_/webhooks_post",
       "path": "/api/v2/webhooks",
       "controller": "api_platform.action.post (Mautic\\WebhookBundle\\Entity\\Webhook)",
       "methods": [
         "POST"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/webhooks{._format}_post",
+        "_api_operation_name": "_api_/webhooks_post",
         "_api_resource_class": "Mautic\\WebhookBundle\\Entity\\Webhook"
       },
       "group": "api_platform",
@@ -6722,14 +6722,14 @@
       }
     },
     {
-      "name": "_api_/webhooks/{id}{._format}_get",
+      "name": "_api_/webhooks/{id}_get",
       "path": "/api/v2/webhooks/{id}",
       "controller": "api_platform.action.get (Mautic\\WebhookBundle\\Entity\\Webhook)",
       "methods": [
         "GET"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/webhooks/{id}{._format}_get",
+        "_api_operation_name": "_api_/webhooks/{id}_get",
         "_api_resource_class": "Mautic\\WebhookBundle\\Entity\\Webhook"
       },
       "group": "api_platform",
@@ -6754,14 +6754,14 @@
       }
     },
     {
-      "name": "_api_/webhooks/{id}{._format}_put",
+      "name": "_api_/webhooks/{id}_put",
       "path": "/api/v2/webhooks/{id}",
       "controller": "api_platform.action.put (Mautic\\WebhookBundle\\Entity\\Webhook)",
       "methods": [
         "PUT"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/webhooks/{id}{._format}_put",
+        "_api_operation_name": "_api_/webhooks/{id}_put",
         "_api_resource_class": "Mautic\\WebhookBundle\\Entity\\Webhook"
       },
       "group": "api_platform",
@@ -6792,14 +6792,14 @@
       }
     },
     {
-      "name": "_api_/webhooks/{id}{._format}_patch",
+      "name": "_api_/webhooks/{id}_patch",
       "path": "/api/v2/webhooks/{id}",
       "controller": "api_platform.action.patch (Mautic\\WebhookBundle\\Entity\\Webhook)",
       "methods": [
         "PATCH"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/webhooks/{id}{._format}_patch",
+        "_api_operation_name": "_api_/webhooks/{id}_patch",
         "_api_resource_class": "Mautic\\WebhookBundle\\Entity\\Webhook"
       },
       "group": "api_platform",
@@ -6830,14 +6830,14 @@
       }
     },
     {
-      "name": "_api_/webhooks/{id}{._format}_delete",
+      "name": "_api_/webhooks/{id}_delete",
       "path": "/api/v2/webhooks/{id}",
       "controller": "api_platform.action.delete (Mautic\\WebhookBundle\\Entity\\Webhook)",
       "methods": [
         "DELETE"
       ],
       "defaults": {
-        "_api_operation_name": "_api_/webhooks/{id}{._format}_delete",
+        "_api_operation_name": "_api_/webhooks/{id}_delete",
         "_api_resource_class": "Mautic\\WebhookBundle\\Entity\\Webhook"
       },
       "group": "api_platform",

@@ -45,6 +45,11 @@ else
 fi
 
 log "Install Mautic"
+# The reference instance uses the checkout's config/local.php. Keep a copy before any rewrite,
+# because a reinstall replaces secret_key and data encrypted with the old key cannot be read.
+if [[ -f config/local.php ]]; then
+    cp -p config/local.php "config/local.php.bak-$(date -u +%Y%m%dT%H%M%SZ)"
+fi
 # config/local.php gets the DB, mailer and API settings before install, so the installer uses them.
 # The installer adds site_url and secret_key at the end. Both keys mark the install as done.
 web php port/ref/docker/set-config.php "$(cat <<JSON

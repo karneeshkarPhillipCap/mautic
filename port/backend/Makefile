@@ -6,13 +6,14 @@ ADDR ?= 127.0.0.1:18600
 ROOT ?= $(abspath ../..)
 KIND ?= modules
 
-.PHONY: help build test lint run module generate
+.PHONY: help build test lint run run-ref module generate
 
 help:
 	@echo "build     build $(BIN)"
 	@echo "test      go test -race ./..."
 	@echo "lint      gofmt check, go vet, and staticcheck when it is installed"
 	@echo "run       build, then serve on $(ADDR) with the Mautic root $(ROOT)"
+	@echo "run-ref   run, with the port/ref DB on 127.0.0.1:13306 (local.php has the Docker-only host db)"
 	@echo "module    make a module: make module NAME=x [KIND=plugins]"
 	@echo "generate  go generate ./... (PHP command list from port/inventory)"
 
@@ -29,6 +30,9 @@ lint:
 
 run: build
 	$(BIN) --root $(ROOT) serve --addr $(ADDR)
+
+run-ref: build
+	MAUTIC_DB_HOST=127.0.0.1 MAUTIC_DB_PORT=13306 $(BIN) --root $(ROOT) serve --addr $(ADDR)
 
 module:
 	@test -n "$(NAME)" || { echo "usage: make module NAME=x [KIND=plugins]"; exit 1; }

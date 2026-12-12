@@ -9,6 +9,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"github.com/go-chi/chi/v5"
+
 	"mauticgo/internal/platform/config"
 )
 
@@ -41,6 +43,11 @@ func routingCheck(next http.Handler) http.Handler {
 		if err := trustOf(r).checkRouting(r); err != nil {
 			requestError(w, r, err)
 			return
+		}
+		// Symfony routes on getMethod(), so a valid X-HTTP-Method-Override
+		// picks the route. CORS has already rejected a bad override.
+		if rctx := chi.RouteContext(r.Context()); rctx != nil {
+			rctx.RouteMethod = requestMethod(r)
 		}
 		next.ServeHTTP(w, r)
 	})

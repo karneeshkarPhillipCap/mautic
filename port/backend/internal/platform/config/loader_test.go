@@ -3,6 +3,7 @@ package config
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -494,5 +495,15 @@ func TestStoreReload(t *testing.T) {
 	time.Sleep(Debounce + 300*time.Millisecond)
 	if s.Current().String("db_host") != "two" {
 		t.Errorf("a broken file must keep the old config")
+	}
+}
+
+func TestConfigFormatHidesSecrets(t *testing.T) {
+	c := &Config{Paths: Paths{LocalConfig: "/x/local.php"}, files: NewArray()}
+	c.files.SetStr("secret_key", "s3cr3t")
+	for _, f := range []string{"%v", "%+v", "%#v", "%s"} {
+		if got := fmt.Sprintf(f, c); strings.Contains(got, "s3cr3t") {
+			t.Errorf("%s prints the secret: %s", f, got)
+		}
 	}
 }

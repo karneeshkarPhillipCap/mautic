@@ -167,6 +167,7 @@ func TestTrust(t *testing.T) {
 		{name: "trusted host mismatch api is 400", cfg: `'trusted_hosts' => ['^app\.test$']`, path: "/api/contacts", hdr: map[string]string{"Host": "evil.test"}, status: 400},
 		{name: "trusted host mismatch json accept is 400", cfg: `'trusted_hosts' => ['^app\.test$']`, hdr: map[string]string{"Host": "evil.test", "Accept": "text/html, application/json"}, status: 400},
 		{name: "trusted host mismatch xhr is 500 json", cfg: `'trusted_hosts' => ['^app\.test$']`, hdr: map[string]string{"Host": "evil.test", "X-Requested-With": "XMLHttpRequest"}, status: 500},
+		{name: "trusted host pattern Go cannot compile fails closed", cfg: `'trusted_hosts' => ['^(?=app)app\.test$']`, hdr: map[string]string{"Host": "evil.test"}, status: 500},
 		{name: "invalid host is rejected", hdr: map[string]string{"Host": "1.2.3.999"}, status: 500},
 		{name: "forwarded host checked against trusted hosts", cfg: `'trusted_proxies' => ['10.0.0.1'], 'trusted_hosts' => ['^app\.test$']`, remote: "10.0.0.1:1", hdr: map[string]string{"Host": "app.test", "X-Forwarded-Host": "evil.test"}, status: 500},
 	} {

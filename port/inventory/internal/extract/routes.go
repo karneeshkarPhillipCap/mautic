@@ -501,9 +501,15 @@ func apiPlatformRoutes(r *repo.Repo, res *Result) []Route {
 						rt.Note += "; with the dash path segment generator it is /" + dash
 					}
 				}
-				rt.Path = "/api/v2" + uri
+				// API Platform adds "{._format}" only to a derived uriTemplate.
+				// The name uses the template; the path shows the optional
+				// format as ".{_format}", as debug:router does.
+				if rt.Derived {
+					uri += "{._format}"
+				}
+				rt.Path = "/api/v2" + strings.ReplaceAll(uri, "{._format}", ".{_format}")
 				rt.Controller = "api_platform.action." + strings.ToLower(opName) + " (" + c.FQCN + ")"
-				rt.Name = "_api_" + uri + "{._format}_" + strings.ToLower(op.method)
+				rt.Name = "_api_" + uri + "_" + strings.ToLower(op.method)
 				if op.collection && op.method == "GET" {
 					rt.Name += "_collection"
 				}
@@ -554,6 +560,8 @@ func pathSegment(short, sep string) string {
 
 func pluralize(s string) string {
 	switch {
+	case s == "sms": // Doctrine Inflector lists it as uninflected (Rules/English/Uninflected.php)
+		return s
 	case strings.HasSuffix(s, "s") || strings.HasSuffix(s, "x") || strings.HasSuffix(s, "ch") || strings.HasSuffix(s, "sh"):
 		return s + "es"
 	case strings.HasSuffix(s, "y") && len(s) > 1 && !strings.ContainsRune("aeiou", rune(s[len(s)-2])):

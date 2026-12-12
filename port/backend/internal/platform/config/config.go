@@ -22,6 +22,7 @@ package config
 
 import (
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"sort"
@@ -299,7 +300,11 @@ func cloneValue(v Value) Value {
 	return v
 }
 
-// String values never print secrets: %v of a Config gives only the paths.
+// Format makes every fmt verb (%v, %+v, %s, %#v) print only the local
+// config path, never the secret-bearing parameter maps.
+func (c *Config) Format(f fmt.State, _ rune) { _, _ = io.WriteString(f, c.GoString()) }
+
+// GoString implements fmt.GoStringer. See Format.
 func (c *Config) GoString() string {
 	return fmt.Sprintf("config.Config{LocalConfig: %q}", c.Paths.LocalConfig)
 }
