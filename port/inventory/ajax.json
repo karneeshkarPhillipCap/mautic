@@ -1,0 +1,1872 @@
+{
+  "actions_never_called": 17,
+  "call_sites_total": 95,
+  "count": 89,
+  "description": "AJAX actions reachable through /s/ajax?action=bundle:method",
+  "dispatch": {
+    "controller": "Mautic\\CoreBundle\\Controller\\AjaxController::delegateAjaxAction",
+    "path": "/s/ajax",
+    "route": "mautic_core_ajax",
+    "rule": "action=bundle:method -\u003e Mautic\\{Ucfirst(bundle)}Bundle\\Controller\\AjaxController::{method}Action, else Mautic\\Mautic{Ucfirst(bundle)}Bundle; action=plugin:bundle:method uses the MauticPlugin namespace; action=method runs on the Core AjaxController; requires IS_AUTHENTICATED_REMEMBERED"
+  },
+  "gaps": [
+    {
+      "kind": "ajax",
+      "source": {
+        "file": "app/bundles/CampaignBundle/Assets/js/campaign.js",
+        "line": 1066
+      },
+      "note": "call site action 'campaign:updateCoordinates' does not match an AjaxController method (dynamic, dead, or a different endpoint)"
+    },
+    {
+      "kind": "ajax",
+      "source": {
+        "file": "app/bundles/CoreBundle/Assets/js"
+      },
+      "note": "call sites are found by regex on string literals; actions built at run time (string concatenation, variables) are not linked"
+    }
+  ],
+  "items": [
+    {
+      "key": "ajax",
+      "bundle": "CoreBundle",
+      "controller": "Mautic\\CoreBundle\\Controller\\AjaxController",
+      "method": "ajaxAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "array $args"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\Response",
+      "inherited_from": "Mautic\\CoreBundle\\Controller\\CommonController",
+      "source": {
+        "file": "app/bundles/CoreBundle/Controller/CommonController.php",
+        "line": 287
+      }
+    },
+    {
+      "key": "asset:categoryList",
+      "bundle": "AssetBundle",
+      "controller": "Mautic\\AssetBundle\\Controller\\AjaxController",
+      "method": "categoryListAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "source": {
+        "file": "app/bundles/AssetBundle/Controller/AjaxController.php",
+        "line": 27
+      }
+    },
+    {
+      "key": "asset:fetchRemoteFiles",
+      "bundle": "AssetBundle",
+      "controller": "Mautic\\AssetBundle\\Controller\\AjaxController",
+      "method": "fetchRemoteFilesAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\PluginBundle\\Helper\\IntegrationHelper $integrationHelper"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/AssetBundle/Assets/js/asset.js",
+          "line": 62
+        }
+      ],
+      "source": {
+        "file": "app/bundles/AssetBundle/Controller/AjaxController.php",
+        "line": 45
+      }
+    },
+    {
+      "key": "campaign:cancelScheduledCampaignEvent",
+      "bundle": "CampaignBundle",
+      "controller": "Mautic\\CampaignBundle\\Controller\\AjaxController",
+      "method": "cancelScheduledCampaignEventAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/CampaignBundle/Assets/js/campaign.js",
+          "line": 2592
+        }
+      ],
+      "source": {
+        "file": "app/bundles/CampaignBundle/Controller/AjaxController.php",
+        "line": 86
+      }
+    },
+    {
+      "key": "campaign:updateConnections",
+      "bundle": "CampaignBundle",
+      "controller": "Mautic\\CampaignBundle\\Controller\\AjaxController",
+      "method": "updateConnectionsAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/CampaignBundle/Assets/js/campaign.js",
+          "line": 1680
+        }
+      ],
+      "source": {
+        "file": "app/bundles/CampaignBundle/Controller/AjaxController.php",
+        "line": 39
+      }
+    },
+    {
+      "key": "campaign:updateScheduledCampaignEvent",
+      "bundle": "CampaignBundle",
+      "controller": "Mautic\\CampaignBundle\\Controller\\AjaxController",
+      "method": "updateScheduledCampaignEventAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/CampaignBundle/Assets/js/campaign.js",
+          "line": 2506
+        },
+        {
+          "file": "app/bundles/CampaignBundle/Assets/js/campaign.js",
+          "line": 2559
+        }
+      ],
+      "source": {
+        "file": "app/bundles/CampaignBundle/Controller/AjaxController.php",
+        "line": 55
+      }
+    },
+    {
+      "key": "category:categoryList",
+      "bundle": "CategoryBundle",
+      "controller": "Mautic\\CategoryBundle\\Controller\\AjaxController",
+      "method": "categoryListAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "source": {
+        "file": "app/bundles/CategoryBundle/Controller/AjaxController.php",
+        "line": 23
+      }
+    },
+    {
+      "key": "channel:cancelQueuedMessageEvent",
+      "bundle": "ChannelBundle",
+      "controller": "Mautic\\ChannelBundle\\Controller\\AjaxController",
+      "method": "cancelQueuedMessageEventAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/ChannelBundle/Assets/js/channel.js",
+          "line": 41
+        }
+      ],
+      "source": {
+        "file": "app/bundles/ChannelBundle/Controller/AjaxController.php",
+        "line": 35
+      }
+    },
+    {
+      "key": "channel:getMarketingMessageSendToDncStatus",
+      "bundle": "ChannelBundle",
+      "controller": "Mautic\\ChannelBundle\\Controller\\AjaxController",
+      "method": "getMarketingMessageSendToDncStatusAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/ChannelBundle/Assets/js/channel.js",
+          "line": 57
+        }
+      ],
+      "source": {
+        "file": "app/bundles/ChannelBundle/Controller/AjaxController.php",
+        "line": 49
+      }
+    },
+    {
+      "key": "clearNotification",
+      "bundle": "CoreBundle",
+      "controller": "Mautic\\CoreBundle\\Controller\\AjaxController",
+      "method": "clearNotificationAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/CoreBundle/Assets/js/1.core.js",
+          "line": 1027
+        }
+      ],
+      "source": {
+        "file": "app/bundles/CoreBundle/Controller/AjaxController.php",
+        "line": 324
+      }
+    },
+    {
+      "key": "commandList",
+      "bundle": "CoreBundle",
+      "controller": "Mautic\\CoreBundle\\Controller\\AjaxController",
+      "method": "commandListAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/CoreBundle/Assets/js/1a.content.js",
+          "line": 1825
+        }
+      ],
+      "source": {
+        "file": "app/bundles/CoreBundle/Controller/AjaxController.php",
+        "line": 153
+      }
+    },
+    {
+      "key": "dashboard:delete",
+      "bundle": "DashboardBundle",
+      "controller": "Mautic\\DashboardBundle\\Controller\\AjaxController",
+      "method": "deleteAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "source": {
+        "file": "app/bundles/DashboardBundle/Controller/AjaxController.php",
+        "line": 90
+      }
+    },
+    {
+      "key": "dashboard:updateWidgetForm",
+      "bundle": "DashboardBundle",
+      "controller": "Mautic\\DashboardBundle\\Controller\\AjaxController",
+      "method": "updateWidgetFormAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/DashboardBundle/Assets/js/dashboard.js",
+          "line": 270
+        }
+      ],
+      "source": {
+        "file": "app/bundles/DashboardBundle/Controller/AjaxController.php",
+        "line": 50
+      }
+    },
+    {
+      "key": "dashboard:updateWidgetOrdering",
+      "bundle": "DashboardBundle",
+      "controller": "Mautic\\DashboardBundle\\Controller\\AjaxController",
+      "method": "updateWidgetOrderingAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/DashboardBundle/Assets/js/dashboard.js",
+          "line": 261
+        }
+      ],
+      "source": {
+        "file": "app/bundles/DashboardBundle/Controller/AjaxController.php",
+        "line": 77
+      }
+    },
+    {
+      "key": "dashboard:viewingVisitors",
+      "bundle": "DashboardBundle",
+      "controller": "Mautic\\DashboardBundle\\Controller\\AjaxController",
+      "method": "viewingVisitorsAction",
+      "params": null,
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "source": {
+        "file": "app/bundles/DashboardBundle/Controller/AjaxController.php",
+        "line": 37
+      }
+    },
+    {
+      "key": "downloadIpLookupDataStore",
+      "bundle": "CoreBundle",
+      "controller": "Mautic\\CoreBundle\\Controller\\AjaxController",
+      "method": "downloadIpLookupDataStoreAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\CoreBundle\\Factory\\IpLookupFactory $ipServiceFactory"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/CoreBundle/Assets/js/2.config.js",
+          "line": 7
+        }
+      ],
+      "source": {
+        "file": "app/bundles/CoreBundle/Controller/AjaxController.php",
+        "line": 376
+      }
+    },
+    {
+      "key": "email:generatePlaintText",
+      "bundle": "EmailBundle",
+      "controller": "Mautic\\EmailBundle\\Controller\\AjaxController",
+      "method": "generatePlaintTextAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/EmailBundle/Assets/js/email.js",
+          "line": 230
+        },
+        {
+          "file": "app/bundles/EmailBundle/Assets/js/email.js",
+          "line": 231
+        }
+      ],
+      "source": {
+        "file": "app/bundles/EmailBundle/Controller/AjaxController.php",
+        "line": 101
+      }
+    },
+    {
+      "key": "email:getAbTestForm",
+      "bundle": "EmailBundle",
+      "controller": "Mautic\\EmailBundle\\Controller\\AjaxController",
+      "method": "getAbTestFormAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\EmailBundle\\Model\\EmailModel $emailModel",
+        "Twig\\Environment $twig"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/EmailBundle/Assets/js/email.js",
+          "line": 131
+        }
+      ],
+      "source": {
+        "file": "app/bundles/EmailBundle/Controller/AjaxController.php",
+        "line": 42
+      }
+    },
+    {
+      "key": "email:getAttachmentsSize",
+      "bundle": "EmailBundle",
+      "controller": "Mautic\\EmailBundle\\Controller\\AjaxController",
+      "method": "getAttachmentsSizeAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\AssetBundle\\Model\\AssetModel $assetModel"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/EmailBundle/Assets/js/email.js",
+          "line": 272
+        }
+      ],
+      "source": {
+        "file": "app/bundles/EmailBundle/Controller/AjaxController.php",
+        "line": 118
+      }
+    },
+    {
+      "key": "email:getEmailCountStats",
+      "bundle": "EmailBundle",
+      "controller": "Mautic\\EmailBundle\\Controller\\AjaxController",
+      "method": "getEmailCountStatsAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/EmailBundle/Assets/js/email.js",
+          "line": 43
+        },
+        {
+          "file": "app/bundles/EmailBundle/Assets/js/email.js",
+          "line": 44
+        },
+        {
+          "file": "app/bundles/EmailBundle/Assets/js/email.js",
+          "line": 111
+        }
+      ],
+      "source": {
+        "file": "app/bundles/EmailBundle/Controller/AjaxController.php",
+        "line": 187
+      }
+    },
+    {
+      "key": "email:getEmailDeliveredCount",
+      "bundle": "EmailBundle",
+      "controller": "Mautic\\EmailBundle\\Controller\\AjaxController",
+      "method": "getEmailDeliveredCountAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\CacheBundle\\Cache\\CacheProvider $cacheProvider"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/EmailBundle/Assets/js/email.js",
+          "line": 792
+        }
+      ],
+      "source": {
+        "file": "app/bundles/EmailBundle/Controller/AjaxController.php",
+        "line": 230
+      }
+    },
+    {
+      "key": "email:getEmailSendToDncStatus",
+      "bundle": "EmailBundle",
+      "controller": "Mautic\\EmailBundle\\Controller\\AjaxController",
+      "method": "getEmailSendToDncStatusAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\EmailBundle\\Model\\EmailModel $model"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/ChannelBundle/Assets/js/channel.js",
+          "line": 65
+        },
+        {
+          "file": "app/bundles/EmailBundle/Assets/js/email.js",
+          "line": 323
+        }
+      ],
+      "source": {
+        "file": "app/bundles/EmailBundle/Controller/AjaxController.php",
+        "line": 331
+      }
+    },
+    {
+      "key": "email:getEmailUsages",
+      "bundle": "EmailBundle",
+      "controller": "Mautic\\EmailBundle\\Controller\\AjaxController",
+      "method": "getEmailUsagesAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\EmailBundle\\Stats\\EmailDependencies $emailDependencies"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/EmailBundle/Assets/js/email.js",
+          "line": 802
+        }
+      ],
+      "source": {
+        "file": "app/bundles/EmailBundle/Controller/AjaxController.php",
+        "line": 310
+      }
+    },
+    {
+      "key": "email:heatmap",
+      "bundle": "EmailBundle",
+      "controller": "Mautic\\EmailBundle\\Controller\\AjaxController",
+      "method": "heatmapAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\EmailBundle\\Model\\EmailModel $model"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/EmailBundle/Assets/js/heatmap.js",
+          "line": 39
+        }
+      ],
+      "source": {
+        "file": "app/bundles/EmailBundle/Controller/AjaxController.php",
+        "line": 266
+      }
+    },
+    {
+      "key": "email:sendBatch",
+      "bundle": "EmailBundle",
+      "controller": "Mautic\\EmailBundle\\Controller\\AjaxController",
+      "method": "sendBatchAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/EmailBundle/Assets/js/email.js",
+          "line": 194
+        }
+      ],
+      "source": {
+        "file": "app/bundles/EmailBundle/Controller/AjaxController.php",
+        "line": 54
+      }
+    },
+    {
+      "key": "email:sendTestEmail",
+      "bundle": "EmailBundle",
+      "controller": "Mautic\\EmailBundle\\Controller\\AjaxController",
+      "method": "sendTestEmailAction",
+      "params": [
+        "Symfony\\Component\\Mailer\\Transport\\TransportInterface $transport",
+        "Mautic\\CoreBundle\\Helper\\UserHelper $userHelper",
+        "Mautic\\CoreBundle\\Helper\\CoreParametersHelper $parametersHelper"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/EmailBundle/Form/Type/ConfigType.php",
+          "line": 348
+        }
+      ],
+      "source": {
+        "file": "app/bundles/EmailBundle/Controller/AjaxController.php",
+        "line": 165
+      }
+    },
+    {
+      "key": "email:testMonitoredEmailServerConnection",
+      "bundle": "EmailBundle",
+      "controller": "Mautic\\EmailBundle\\Controller\\AjaxController",
+      "method": "testMonitoredEmailServerConnectionAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\EmailBundle\\MonitoredEmail\\Mailbox $mailbox"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/EmailBundle/Assets/js/config.js",
+          "line": 32
+        }
+      ],
+      "source": {
+        "file": "app/bundles/EmailBundle/Controller/AjaxController.php",
+        "line": 132
+      }
+    },
+    {
+      "key": "execute",
+      "bundle": "CoreBundle",
+      "controller": "Mautic\\CoreBundle\\Controller\\AjaxController",
+      "method": "executeAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "$objectAction",
+        "$objectId",
+        "$objectSubId",
+        "$objectModel"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\Response",
+      "inherited_from": "Mautic\\CoreBundle\\Controller\\CommonController",
+      "source": {
+        "file": "app/bundles/CoreBundle/Controller/CommonController.php",
+        "line": 432
+      }
+    },
+    {
+      "key": "form:getFieldsForObject",
+      "bundle": "FormBundle",
+      "controller": "Mautic\\FormBundle\\Controller\\AjaxController",
+      "method": "getFieldsForObjectAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/FormBundle/Assets/js/form.js",
+          "line": 130
+        }
+      ],
+      "source": {
+        "file": "app/bundles/FormBundle/Controller/AjaxController.php",
+        "line": 58
+      }
+    },
+    {
+      "key": "form:reorderActions",
+      "bundle": "FormBundle",
+      "controller": "Mautic\\FormBundle\\Controller\\AjaxController",
+      "method": "reorderActionsAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/FormBundle/Assets/js/form.js",
+          "line": 85
+        }
+      ],
+      "source": {
+        "file": "app/bundles/FormBundle/Controller/AjaxController.php",
+        "line": 81
+      }
+    },
+    {
+      "key": "form:reorderFields",
+      "bundle": "FormBundle",
+      "controller": "Mautic\\FormBundle\\Controller\\AjaxController",
+      "method": "reorderFieldsAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "string $name"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/FormBundle/Assets/js/form.js",
+          "line": 46
+        }
+      ],
+      "source": {
+        "file": "app/bundles/FormBundle/Controller/AjaxController.php",
+        "line": 36
+      }
+    },
+    {
+      "key": "form:submit",
+      "bundle": "FormBundle",
+      "controller": "Mautic\\FormBundle\\Controller\\AjaxController",
+      "method": "submitAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "source": {
+        "file": "app/bundles/FormBundle/Controller/AjaxController.php",
+        "line": 144
+      }
+    },
+    {
+      "key": "form:updateFormFields",
+      "bundle": "FormBundle",
+      "controller": "Mautic\\FormBundle\\Controller\\AjaxController",
+      "method": "updateFormFieldsAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/FormBundle/Assets/js/form.js",
+          "line": 160
+        }
+      ],
+      "source": {
+        "file": "app/bundles/FormBundle/Controller/AjaxController.php",
+        "line": 86
+      }
+    },
+    {
+      "key": "getBuilderTokens",
+      "bundle": "CoreBundle",
+      "controller": "Mautic\\CoreBundle\\Controller\\AjaxController",
+      "method": "getBuilderTokensAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\CoreBundle\\Helper\\TokenSorter $tokenSorter"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "source": {
+        "file": "app/bundles/CoreBundle/Controller/AjaxController.php",
+        "line": 357
+      }
+    },
+    {
+      "key": "getIpLookupForm",
+      "bundle": "CoreBundle",
+      "controller": "Mautic\\CoreBundle\\Controller\\AjaxController",
+      "method": "getIpLookupFormAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\CoreBundle\\Factory\\IpLookupFactory $ipServiceFactory"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/CoreBundle/Assets/js/2.config.js",
+          "line": 28
+        }
+      ],
+      "source": {
+        "file": "app/bundles/CoreBundle/Controller/AjaxController.php",
+        "line": 417
+      }
+    },
+    {
+      "key": "globalCommandList",
+      "bundle": "CoreBundle",
+      "controller": "Mautic\\CoreBundle\\Controller\\AjaxController",
+      "method": "globalCommandListAction",
+      "params": [
+        "Mautic\\CoreBundle\\Service\\SearchCommandListInterface $searchCommandList"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "source": {
+        "file": "app/bundles/CoreBundle/Controller/AjaxController.php",
+        "line": 178
+      }
+    },
+    {
+      "key": "globalSearch",
+      "bundle": "CoreBundle",
+      "controller": "Mautic\\CoreBundle\\Controller\\AjaxController",
+      "method": "globalSearchAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/CoreBundle/Resources/views/GlobalSearch/globalsearch.html.twig",
+          "line": 12
+        }
+      ],
+      "source": {
+        "file": "app/bundles/CoreBundle/Controller/AjaxController.php",
+        "line": 136
+      }
+    },
+    {
+      "key": "lead:addLeadTags",
+      "bundle": "LeadBundle",
+      "controller": "Mautic\\LeadBundle\\Controller\\AjaxController",
+      "method": "addLeadTagsAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\LeadBundle\\Entity\\TagRepository $tagRepository"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/LeadBundle/Assets/js/lead.js",
+          "line": 165
+        },
+        {
+          "file": "app/bundles/LeadBundle/Assets/js/lead.js",
+          "line": 1483
+        }
+      ],
+      "source": {
+        "file": "app/bundles/LeadBundle/Controller/AjaxController.php",
+        "line": 583
+      }
+    },
+    {
+      "key": "lead:clearSocialProfile",
+      "bundle": "LeadBundle",
+      "controller": "Mautic\\LeadBundle\\Controller\\AjaxController",
+      "method": "clearSocialProfileAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\PluginBundle\\Helper\\IntegrationHelper $helper"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/LeadBundle/Assets/js/lead.js",
+          "line": 1043
+        }
+      ],
+      "source": {
+        "file": "app/bundles/LeadBundle/Controller/AjaxController.php",
+        "line": 285
+      }
+    },
+    {
+      "key": "lead:companyList",
+      "bundle": "LeadBundle",
+      "controller": "Mautic\\LeadBundle\\Controller\\AjaxController",
+      "method": "companyListAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\LeadBundle\\Model\\CompanyModel $model"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "source": {
+        "file": "app/bundles/LeadBundle/Controller/AjaxController.php",
+        "line": 120
+      }
+    },
+    {
+      "key": "lead:contactList",
+      "bundle": "LeadBundle",
+      "controller": "Mautic\\LeadBundle\\Controller\\AjaxController",
+      "method": "contactListAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\LeadBundle\\Model\\LeadModel $model",
+        "Mautic\\CoreBundle\\Security\\Permissions\\CorePermissions $corePermissions"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "source": {
+        "file": "app/bundles/LeadBundle/Controller/AjaxController.php",
+        "line": 104
+      }
+    },
+    {
+      "key": "lead:fieldList",
+      "bundle": "LeadBundle",
+      "controller": "Mautic\\LeadBundle\\Controller\\AjaxController",
+      "method": "fieldListAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/LeadBundle/Assets/js/lead.js",
+          "line": 608
+        }
+      ],
+      "source": {
+        "file": "app/bundles/LeadBundle/Controller/AjaxController.php",
+        "line": 171
+      }
+    },
+    {
+      "key": "lead:getCampaignShareStats",
+      "bundle": "LeadBundle",
+      "controller": "Mautic\\LeadBundle\\Controller\\AjaxController",
+      "method": "getCampaignShareStatsAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\LeadBundle\\Segment\\Stat\\SegmentCampaignShare $segmentCampaignShareService"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/DynamicContentBundle/Assets/js/dynamicContent.js",
+          "line": 174
+        },
+        {
+          "file": "app/bundles/LeadBundle/Assets/js/lead.js",
+          "line": 305
+        }
+      ],
+      "source": {
+        "file": "app/bundles/LeadBundle/Controller/AjaxController.php",
+        "line": 739
+      }
+    },
+    {
+      "key": "lead:getEmailTemplate",
+      "bundle": "LeadBundle",
+      "controller": "Mautic\\LeadBundle\\Controller\\AjaxController",
+      "method": "getEmailTemplateAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\EmailBundle\\Model\\EmailModel $model",
+        "Mautic\\EmailBundle\\Helper\\MailHelper $mailHelper"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/LeadBundle/Assets/js/lead.js",
+          "line": 1439
+        }
+      ],
+      "source": {
+        "file": "app/bundles/LeadBundle/Controller/AjaxController.php",
+        "line": 529
+      }
+    },
+    {
+      "key": "lead:getImportProgress",
+      "bundle": "LeadBundle",
+      "controller": "Mautic\\LeadBundle\\Controller\\AjaxController",
+      "method": "getImportProgressAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/LeadBundle/Assets/js/lead.js",
+          "line": 1248
+        }
+      ],
+      "source": {
+        "file": "app/bundles/LeadBundle/Controller/AjaxController.php",
+        "line": 398
+      }
+    },
+    {
+      "key": "lead:getLeadCount",
+      "bundle": "LeadBundle",
+      "controller": "Mautic\\LeadBundle\\Controller\\AjaxController",
+      "method": "getLeadCountAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\LeadBundle\\Model\\ListModel $model"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/LeadBundle/Assets/js/lead.js",
+          "line": 289
+        },
+        {
+          "file": "app/bundles/LeadBundle/Assets/js/lead.js",
+          "line": 290
+        }
+      ],
+      "source": {
+        "file": "app/bundles/LeadBundle/Controller/AjaxController.php",
+        "line": 757
+      }
+    },
+    {
+      "key": "lead:getLeadIdsByFieldValue",
+      "bundle": "LeadBundle",
+      "controller": "Mautic\\LeadBundle\\Controller\\AjaxController",
+      "method": "getLeadIdsByFieldValueAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/LeadBundle/Assets/js/lead.js",
+          "line": 1622
+        }
+      ],
+      "source": {
+        "file": "app/bundles/LeadBundle/Controller/AjaxController.php",
+        "line": 132
+      }
+    },
+    {
+      "key": "lead:getNewLeads",
+      "bundle": "LeadBundle",
+      "controller": "Mautic\\LeadBundle\\Controller\\AjaxController",
+      "method": "getNewLeadsAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\LeadBundle\\Services\\ContactColumnsDictionary $contactColumnsDictionary",
+        "Mautic\\LeadBundle\\Model\\LeadModel $model"
+      ],
+      "returns": "array|Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/LeadBundle/Assets/js/lead.js",
+          "line": 1346
+        }
+      ],
+      "source": {
+        "file": "app/bundles/LeadBundle/Controller/AjaxController.php",
+        "line": 444
+      }
+    },
+    {
+      "key": "lead:getSegmentDependencyTree",
+      "bundle": "LeadBundle",
+      "controller": "Mautic\\LeadBundle\\Controller\\AjaxController",
+      "method": "getSegmentDependencyTreeAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\LeadBundle\\Services\\SegmentDependencyTreeFactory $segmentDependencyTreeFactory",
+        "Mautic\\LeadBundle\\Model\\ListModel $model"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/LeadBundle/Assets/js/lead.js",
+          "line": 1721
+        }
+      ],
+      "source": {
+        "file": "app/bundles/LeadBundle/Controller/AjaxController.php",
+        "line": 777
+      }
+    },
+    {
+      "key": "lead:loadSegmentFilterForm",
+      "bundle": "LeadBundle",
+      "controller": "Mautic\\LeadBundle\\Controller\\AjaxController",
+      "method": "loadSegmentFilterFormAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\LeadBundle\\Provider\\FormAdjustmentsProviderInterface $formAdjustmentsProvider",
+        "Mautic\\LeadBundle\\Model\\ListModel $listModel"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/LeadBundle/Assets/js/lead.js",
+          "line": 619
+        }
+      ],
+      "source": {
+        "file": "app/bundles/LeadBundle/Controller/AjaxController.php",
+        "line": 181
+      }
+    },
+    {
+      "key": "lead:removeBounceStatus",
+      "bundle": "LeadBundle",
+      "controller": "Mautic\\LeadBundle\\Controller\\AjaxController",
+      "method": "removeBounceStatusAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\LeadBundle\\Model\\DoNotContact $doNotContact"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/LeadBundle/Assets/js/lead.js",
+          "line": 1277
+        }
+      ],
+      "source": {
+        "file": "app/bundles/LeadBundle/Controller/AjaxController.php",
+        "line": 411
+      }
+    },
+    {
+      "key": "lead:removeTagFromLead",
+      "bundle": "LeadBundle",
+      "controller": "Mautic\\LeadBundle\\Controller\\AjaxController",
+      "method": "removeTagFromLeadAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\LeadBundle\\Model\\LeadModel $leadModel"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/LeadBundle/Assets/js/lead.js",
+          "line": 1296
+        },
+        {
+          "file": "app/bundles/LeadBundle/Assets/js/lead.js",
+          "line": 1297
+        }
+      ],
+      "source": {
+        "file": "app/bundles/LeadBundle/Controller/AjaxController.php",
+        "line": 807
+      }
+    },
+    {
+      "key": "lead:reorder",
+      "bundle": "LeadBundle",
+      "controller": "Mautic\\LeadBundle\\Controller\\AjaxController",
+      "method": "reorderAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\LeadBundle\\Model\\FieldModel $model"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/LeadBundle/Assets/js/lead.js",
+          "line": 841
+        }
+      ],
+      "source": {
+        "file": "app/bundles/LeadBundle/Controller/AjaxController.php",
+        "line": 621
+      }
+    },
+    {
+      "key": "lead:setAsPrimaryCompany",
+      "bundle": "LeadBundle",
+      "controller": "Mautic\\LeadBundle\\Controller\\AjaxController",
+      "method": "setAsPrimaryCompanyAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\LeadBundle\\Model\\LeadModel $leadModel"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/LeadBundle/Assets/js/lead.js",
+          "line": 1663
+        }
+      ],
+      "source": {
+        "file": "app/bundles/LeadBundle/Controller/AjaxController.php",
+        "line": 726
+      }
+    },
+    {
+      "key": "lead:toggleLeadCampaign",
+      "bundle": "LeadBundle",
+      "controller": "Mautic\\LeadBundle\\Controller\\AjaxController",
+      "method": "toggleLeadCampaignAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\CampaignBundle\\Membership\\MembershipManager $membershipManager",
+        "Mautic\\LeadBundle\\Model\\LeadModel $leadModel",
+        "Mautic\\CampaignBundle\\Model\\CampaignModel $campaignModel"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/LeadBundle/Assets/js/lead.js",
+          "line": 1143
+        }
+      ],
+      "source": {
+        "file": "app/bundles/LeadBundle/Controller/AjaxController.php",
+        "line": 363
+      }
+    },
+    {
+      "key": "lead:toggleLeadList",
+      "bundle": "LeadBundle",
+      "controller": "Mautic\\LeadBundle\\Controller\\AjaxController",
+      "method": "toggleLeadListAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\LeadBundle\\Model\\LeadModel $leadModel",
+        "Mautic\\LeadBundle\\Model\\ListModel $listModel"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/LeadBundle/Assets/js/lead.js",
+          "line": 1101
+        }
+      ],
+      "source": {
+        "file": "app/bundles/LeadBundle/Controller/AjaxController.php",
+        "line": 317
+      }
+    },
+    {
+      "key": "lead:togglePreferredLeadChannel",
+      "bundle": "LeadBundle",
+      "controller": "Mautic\\LeadBundle\\Controller\\AjaxController",
+      "method": "togglePreferredLeadChannelAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\LeadBundle\\Model\\LeadModel $leadModel",
+        "Mautic\\LeadBundle\\Model\\DoNotContact $doNotContact"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "source": {
+        "file": "app/bundles/LeadBundle/Controller/AjaxController.php",
+        "line": 338
+      }
+    },
+    {
+      "key": "lead:updateLeadFieldOrderChoiceList",
+      "bundle": "LeadBundle",
+      "controller": "Mautic\\LeadBundle\\Controller\\AjaxController",
+      "method": "updateLeadFieldOrderChoiceListAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\Response",
+      "call_sites": [
+        {
+          "file": "app/bundles/LeadBundle/Assets/js/lead.js",
+          "line": 999
+        }
+      ],
+      "source": {
+        "file": "app/bundles/LeadBundle/Controller/AjaxController.php",
+        "line": 819
+      }
+    },
+    {
+      "key": "lead:updateLeadFieldValues",
+      "bundle": "LeadBundle",
+      "controller": "Mautic\\LeadBundle\\Controller\\AjaxController",
+      "method": "updateLeadFieldValuesAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\LeadBundle\\Model\\LeadModel $leadModel"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/LeadBundle/Assets/js/lead.js",
+          "line": 1540
+        }
+      ],
+      "source": {
+        "file": "app/bundles/LeadBundle/Controller/AjaxController.php",
+        "line": 637
+      }
+    },
+    {
+      "key": "lead:updateLeadTags",
+      "bundle": "LeadBundle",
+      "controller": "Mautic\\LeadBundle\\Controller\\AjaxController",
+      "method": "updateLeadTagsAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\LeadBundle\\Model\\LeadModel $leadModel",
+        "Mautic\\LeadBundle\\Entity\\TagRepository $tagRepository"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/LeadBundle/Assets/js/lead.js",
+          "line": 1458
+        }
+      ],
+      "source": {
+        "file": "app/bundles/LeadBundle/Controller/AjaxController.php",
+        "line": 553
+      }
+    },
+    {
+      "key": "lead:updateSocialProfile",
+      "bundle": "LeadBundle",
+      "controller": "Mautic\\LeadBundle\\Controller\\AjaxController",
+      "method": "updateSocialProfileAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\PluginBundle\\Helper\\IntegrationHelper $integrationHelper"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/LeadBundle/Assets/js/lead.js",
+          "line": 1009
+        }
+      ],
+      "source": {
+        "file": "app/bundles/LeadBundle/Controller/AjaxController.php",
+        "line": 231
+      }
+    },
+    {
+      "key": "lead:userList",
+      "bundle": "LeadBundle",
+      "controller": "Mautic\\LeadBundle\\Controller\\AjaxController",
+      "method": "userListAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "source": {
+        "file": "app/bundles/LeadBundle/Controller/AjaxController.php",
+        "line": 88
+      }
+    },
+    {
+      "key": "marketplace:installPackage",
+      "bundle": "MarketplaceBundle",
+      "controller": "Mautic\\MarketplaceBundle\\Controller\\AjaxController",
+      "method": "installPackageAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/CoreBundle/Assets/js/14.marketplace.js",
+          "line": 13
+        }
+      ],
+      "source": {
+        "file": "app/bundles/MarketplaceBundle/Controller/AjaxController.php",
+        "line": 52
+      }
+    },
+    {
+      "key": "marketplace:removePackage",
+      "bundle": "MarketplaceBundle",
+      "controller": "Mautic\\MarketplaceBundle\\Controller\\AjaxController",
+      "method": "removePackageAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/CoreBundle/Assets/js/14.marketplace.js",
+          "line": 34
+        }
+      ],
+      "source": {
+        "file": "app/bundles/MarketplaceBundle/Controller/AjaxController.php",
+        "line": 125
+      }
+    },
+    {
+      "key": "messenger:sendTestMessage",
+      "bundle": "MessengerBundle",
+      "controller": "Mautic\\MessengerBundle\\Controller\\AjaxController",
+      "method": "sendTestMessageAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Symfony\\Component\\Messenger\\MessageBusInterface $bus",
+        "Mautic\\MessengerBundle\\Service\\TestMessageFactory $messageFactory"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\Response",
+      "call_sites": [
+        {
+          "file": "app/bundles/MessengerBundle/Form/Type/ConfigType.php",
+          "line": 25
+        }
+      ],
+      "source": {
+        "file": "app/bundles/MessengerBundle/Controller/AjaxController.php",
+        "line": 15
+      }
+    },
+    {
+      "key": "page:getAbTestForm",
+      "bundle": "PageBundle",
+      "controller": "Mautic\\PageBundle\\Controller\\AjaxController",
+      "method": "getAbTestFormAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\PageBundle\\Model\\PageModel $pageModel",
+        "Twig\\Environment $twig"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/PageBundle/Assets/js/page.js",
+          "line": 33
+        }
+      ],
+      "source": {
+        "file": "app/bundles/PageBundle/Controller/AjaxController.php",
+        "line": 29
+      }
+    },
+    {
+      "key": "page:pageList",
+      "bundle": "PageBundle",
+      "controller": "Mautic\\PageBundle\\Controller\\AjaxController",
+      "method": "pageListAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "source": {
+        "file": "app/bundles/PageBundle/Controller/AjaxController.php",
+        "line": 41
+      }
+    },
+    {
+      "key": "plugin:focus:generatePreview",
+      "bundle": "MauticFocusBundle",
+      "controller": "MauticPlugin\\MauticFocusBundle\\Controller\\AjaxController",
+      "method": "generatePreviewAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "plugins/MauticFocusBundle/Assets/js/focus.js",
+          "line": 256
+        },
+        {
+          "file": "plugins/MauticFocusBundle/Assets/js/focus.js",
+          "line": 328
+        },
+        {
+          "file": "plugins/MauticFocusBundle/Assets/js/focus.js",
+          "line": 329
+        },
+        {
+          "file": "plugins/MauticFocusBundle/Assets/js/focus.js",
+          "line": 330
+        }
+      ],
+      "source": {
+        "file": "plugins/MauticFocusBundle/Controller/AjaxController.php",
+        "line": 24
+      }
+    },
+    {
+      "key": "plugin:focus:getClickThroughCount",
+      "bundle": "MauticFocusBundle",
+      "controller": "MauticPlugin\\MauticFocusBundle\\Controller\\AjaxController",
+      "method": "getClickThroughCountAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\CacheBundle\\Cache\\CacheProviderTagAwareInterface $cacheProvider"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "plugins/MauticFocusBundle/Assets/js/focus.js",
+          "line": 423
+        }
+      ],
+      "source": {
+        "file": "plugins/MauticFocusBundle/Controller/AjaxController.php",
+        "line": 86
+      }
+    },
+    {
+      "key": "plugin:focus:getViewsCount",
+      "bundle": "MauticFocusBundle",
+      "controller": "MauticPlugin\\MauticFocusBundle\\Controller\\AjaxController",
+      "method": "getViewsCountAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\CacheBundle\\Cache\\CacheProviderTagAwareInterface $cacheProvider"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "plugins/MauticFocusBundle/Assets/js/focus.js",
+          "line": 407
+        },
+        {
+          "file": "plugins/MauticFocusBundle/Assets/js/focus.js",
+          "line": 437
+        }
+      ],
+      "source": {
+        "file": "plugins/MauticFocusBundle/Controller/AjaxController.php",
+        "line": 42
+      }
+    },
+    {
+      "key": "plugin:getIntegrationCampaignStatus",
+      "bundle": "PluginBundle",
+      "controller": "Mautic\\PluginBundle\\Controller\\AjaxController",
+      "method": "getIntegrationCampaignStatusAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\PluginBundle\\Helper\\IntegrationHelper $integrationHelper"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/PluginBundle/Assets/js/plugin.js",
+          "line": 307
+        }
+      ],
+      "source": {
+        "file": "app/bundles/PluginBundle/Controller/AjaxController.php",
+        "line": 194
+      }
+    },
+    {
+      "key": "plugin:getIntegrationConfig",
+      "bundle": "PluginBundle",
+      "controller": "Mautic\\PluginBundle\\Controller\\AjaxController",
+      "method": "getIntegrationConfigAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\PluginBundle\\Helper\\IntegrationHelper $integrationHelper",
+        "Symfony\\Component\\Form\\FormFactoryInterface $formFactory"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/PluginBundle/Assets/js/plugin.js",
+          "line": 275
+        }
+      ],
+      "source": {
+        "file": "app/bundles/PluginBundle/Controller/AjaxController.php",
+        "line": 128
+      }
+    },
+    {
+      "key": "plugin:getIntegrationFields",
+      "bundle": "PluginBundle",
+      "controller": "Mautic\\PluginBundle\\Controller\\AjaxController",
+      "method": "getIntegrationFieldsAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\PluginBundle\\Helper\\IntegrationHelper $helper"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/PluginBundle/Assets/js/plugin.js",
+          "line": 232
+        }
+      ],
+      "source": {
+        "file": "app/bundles/PluginBundle/Controller/AjaxController.php",
+        "line": 42
+      }
+    },
+    {
+      "key": "plugin:matchFields",
+      "bundle": "PluginBundle",
+      "controller": "Mautic\\PluginBundle\\Controller\\AjaxController",
+      "method": "matchFieldsAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\PluginBundle\\Helper\\IntegrationHelper $integrationHelper"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/PluginBundle/Assets/js/plugin.js",
+          "line": 29
+        }
+      ],
+      "source": {
+        "file": "app/bundles/PluginBundle/Controller/AjaxController.php",
+        "line": 248
+      }
+    },
+    {
+      "key": "plugin:setIntegrationFilter",
+      "bundle": "PluginBundle",
+      "controller": "Mautic\\PluginBundle\\Controller\\AjaxController",
+      "method": "setIntegrationFilterAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/PluginBundle/Assets/js/plugin.js",
+          "line": 138
+        }
+      ],
+      "source": {
+        "file": "app/bundles/PluginBundle/Controller/AjaxController.php",
+        "line": 30
+      }
+    },
+    {
+      "key": "point:getActionForm",
+      "bundle": "PointBundle",
+      "controller": "Mautic\\PointBundle\\Controller\\AjaxController",
+      "method": "getActionFormAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/PointBundle/Assets/js/point.js",
+          "line": 93
+        }
+      ],
+      "source": {
+        "file": "app/bundles/PointBundle/Controller/AjaxController.php",
+        "line": 42
+      }
+    },
+    {
+      "key": "point:reorderTriggerEvents",
+      "bundle": "PointBundle",
+      "controller": "Mautic\\PointBundle\\Controller\\AjaxController",
+      "method": "reorderTriggerEventsAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/PointBundle/Assets/js/point.js",
+          "line": 21
+        }
+      ],
+      "source": {
+        "file": "app/bundles/PointBundle/Controller/AjaxController.php",
+        "line": 24
+      }
+    },
+    {
+      "key": "project:addProjects",
+      "bundle": "ProjectBundle",
+      "controller": "Mautic\\ProjectBundle\\Controller\\AjaxController",
+      "method": "addProjectsAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\ProjectBundle\\Model\\ProjectModel $projectModel",
+        "Mautic\\ProjectBundle\\Entity\\ProjectRepository $projectRepository",
+        "Mautic\\CoreBundle\\Security\\Permissions\\CorePermissions $corePermissions"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/ProjectBundle/Assets/js/project-select-box.js",
+          "line": 51
+        }
+      ],
+      "source": {
+        "file": "app/bundles/ProjectBundle/Controller/AjaxController.php",
+        "line": 52
+      }
+    },
+    {
+      "key": "project:getLookupChoiceList",
+      "bundle": "ProjectBundle",
+      "controller": "Mautic\\ProjectBundle\\Controller\\AjaxController",
+      "method": "getLookupChoiceListAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\ProjectBundle\\Model\\ProjectModel $projectModel"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "source": {
+        "file": "app/bundles/ProjectBundle/Controller/AjaxController.php",
+        "line": 21
+      }
+    },
+    {
+      "key": "redirectSecureRoot",
+      "bundle": "CoreBundle",
+      "controller": "Mautic\\CoreBundle\\Controller\\AjaxController",
+      "method": "redirectSecureRootAction",
+      "params": null,
+      "returns": "Symfony\\Component\\HttpFoundation\\RedirectResponse",
+      "inherited_from": "Mautic\\CoreBundle\\Controller\\CommonController",
+      "source": {
+        "file": "app/bundles/CoreBundle/Controller/CommonController.php",
+        "line": 237
+      }
+    },
+    {
+      "key": "removeTrailingSlash",
+      "bundle": "CoreBundle",
+      "controller": "Mautic\\CoreBundle\\Controller\\AjaxController",
+      "method": "removeTrailingSlashAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\CoreBundle\\Helper\\TrailingSlashHelper $trailingSlashHelper"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\RedirectResponse",
+      "inherited_from": "Mautic\\CoreBundle\\Controller\\CommonController",
+      "source": {
+        "file": "app/bundles/CoreBundle/Controller/CommonController.php",
+        "line": 229
+      }
+    },
+    {
+      "key": "report:getSourceData",
+      "bundle": "ReportBundle",
+      "controller": "Mautic\\ReportBundle\\Controller\\AjaxController",
+      "method": "getSourceDataAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/ReportBundle/Assets/js/report.js",
+          "line": 345
+        }
+      ],
+      "source": {
+        "file": "app/bundles/ReportBundle/Controller/AjaxController.php",
+        "line": 25
+      }
+    },
+    {
+      "key": "setThemeFavorite",
+      "bundle": "CoreBundle",
+      "controller": "Mautic\\CoreBundle\\Controller\\AjaxController",
+      "method": "setThemeFavoriteAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\CoreBundle\\Helper\\ThemeFavoritesHelper $themeFavoritesHelper"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/CoreBundle/Assets/js/4.builder.js",
+          "line": 213
+        }
+      ],
+      "source": {
+        "file": "app/bundles/CoreBundle/Controller/AjaxController.php",
+        "line": 335
+      }
+    },
+    {
+      "key": "sms:getBuilderTokens",
+      "bundle": "SmsBundle",
+      "controller": "Mautic\\SmsBundle\\Controller\\AjaxController",
+      "method": "getBuilderTokensAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\CoreBundle\\Helper\\TokenSorter $tokenSorter",
+        "?Symfony\\Component\\EventDispatcher\\EventDispatcherInterface $eventDispatcher"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/SmsBundle/Assets/js/sms.js",
+          "line": 84
+        }
+      ],
+      "source": {
+        "file": "app/bundles/SmsBundle/Controller/AjaxController.php",
+        "line": 80
+      }
+    },
+    {
+      "key": "sms:getSmsCountStats",
+      "bundle": "SmsBundle",
+      "controller": "Mautic\\SmsBundle\\Controller\\AjaxController",
+      "method": "getSmsCountStatsAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\SmsBundle\\Broadcast\\BroadcastQuery $broadcastQuery",
+        "Mautic\\CacheBundle\\Cache\\CacheProviderInterface $cacheProvider"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/SmsBundle/Assets/js/sms.js",
+          "line": 48
+        },
+        {
+          "file": "app/bundles/SmsBundle/Assets/js/sms.js",
+          "line": 49
+        }
+      ],
+      "source": {
+        "file": "app/bundles/SmsBundle/Controller/AjaxController.php",
+        "line": 35
+      }
+    },
+    {
+      "key": "stage:getActionForm",
+      "bundle": "StageBundle",
+      "controller": "Mautic\\StageBundle\\Controller\\AjaxController",
+      "method": "getActionFormAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Twig\\Environment $twig"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/StageBundle/Assets/js/stage.js",
+          "line": 21
+        }
+      ],
+      "source": {
+        "file": "app/bundles/StageBundle/Controller/AjaxController.php",
+        "line": 27
+      }
+    },
+    {
+      "key": "togglePublishStatus",
+      "bundle": "CoreBundle",
+      "controller": "Mautic\\CoreBundle\\Controller\\AjaxController",
+      "method": "togglePublishStatusAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/CoreBundle/Assets/js/10.entity.js",
+          "line": 347
+        }
+      ],
+      "source": {
+        "file": "app/bundles/CoreBundle/Controller/AjaxController.php",
+        "line": 217
+      }
+    },
+    {
+      "key": "unlockEntity",
+      "bundle": "CoreBundle",
+      "controller": "Mautic\\CoreBundle\\Controller\\AjaxController",
+      "method": "unlockEntityAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/CoreBundle/Assets/js/10.entity.js",
+          "line": 311
+        }
+      ],
+      "source": {
+        "file": "app/bundles/CoreBundle/Controller/AjaxController.php",
+        "line": 301
+      }
+    },
+    {
+      "key": "webhook:sendHookTest",
+      "bundle": "WebhookBundle",
+      "controller": "Mautic\\WebhookBundle\\Controller\\AjaxController",
+      "method": "sendHookTestAction",
+      "params": [
+        "Symfony\\Component\\HttpFoundation\\Request $request",
+        "Mautic\\WebhookBundle\\Http\\Client $client",
+        "Mautic\\CoreBundle\\Helper\\PathsHelper $pathsHelper"
+      ],
+      "returns": "Symfony\\Component\\HttpFoundation\\JsonResponse",
+      "call_sites": [
+        {
+          "file": "app/bundles/WebhookBundle/Assets/js/webhook.js",
+          "line": 16
+        }
+      ],
+      "source": {
+        "file": "app/bundles/WebhookBundle/Controller/AjaxController.php",
+        "line": 16
+      }
+    }
+  ],
+  "kind": "ajax",
+  "per_bundle": {
+    "AssetBundle": 2,
+    "CampaignBundle": 3,
+    "CategoryBundle": 1,
+    "ChannelBundle": 2,
+    "CoreBundle": 14,
+    "DashboardBundle": 4,
+    "EmailBundle": 11,
+    "FormBundle": 5,
+    "LeadBundle": 25,
+    "MarketplaceBundle": 2,
+    "MauticFocusBundle": 3,
+    "MessengerBundle": 1,
+    "PageBundle": 2,
+    "PluginBundle": 5,
+    "PointBundle": 2,
+    "ProjectBundle": 2,
+    "ReportBundle": 1,
+    "SmsBundle": 2,
+    "StageBundle": 1,
+    "WebhookBundle": 1
+  },
+  "unresolved_calls": [
+    {
+      "action": "campaign:updateCoordinates",
+      "source": {
+        "file": "app/bundles/CampaignBundle/Assets/js/campaign.js",
+        "line": 1066
+      },
+      "resolved": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+// Package listeners holds the event subscribers of the {{.Name}} module. Use
+// module.Subscribe with the event types of a module in DependsOn.
+package listeners
+
+import (
+	"mauticgo/internal/platform/module"
+	"{{.Import}}/internal/service"
+)
+
+// Register adds the event subscribers of the module.
+func Register(r *module.Registry, svc *service.Service) error {
+	_, _ = r, svc
+	return nil
+}

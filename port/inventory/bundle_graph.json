@@ -1,0 +1,5978 @@
+{
+  "count": 334,
+  "cycles": [
+    {
+      "bundles": [
+        "ApiBundle",
+        "AssetBundle",
+        "CacheBundle",
+        "CampaignBundle",
+        "CategoryBundle",
+        "ChannelBundle",
+        "ConfigBundle",
+        "CoreBundle",
+        "DashboardBundle",
+        "DynamicContentBundle",
+        "EmailBundle",
+        "FormBundle",
+        "InstallBundle",
+        "IntegrationsBundle",
+        "LeadBundle",
+        "MarketplaceBundle",
+        "MauticFocusBundle",
+        "MessengerBundle",
+        "NotificationBundle",
+        "PageBundle",
+        "PluginBundle",
+        "PointBundle",
+        "ProjectBundle",
+        "ReportBundle",
+        "SmsBundle",
+        "StageBundle",
+        "StatsBundle",
+        "UserBundle",
+        "WebhookBundle"
+      ],
+      "order": [
+        "CoreBundle",
+        "CacheBundle",
+        "StatsBundle",
+        "LeadBundle",
+        "ApiBundle",
+        "CategoryBundle",
+        "PageBundle",
+        "DashboardBundle",
+        "CampaignBundle",
+        "PluginBundle",
+        "ProjectBundle",
+        "StageBundle",
+        "ReportBundle",
+        "PointBundle",
+        "FormBundle",
+        "ChannelBundle",
+        "ConfigBundle",
+        "UserBundle",
+        "AssetBundle",
+        "EmailBundle",
+        "IntegrationsBundle",
+        "MauticFocusBundle",
+        "MessengerBundle",
+        "WebhookBundle",
+        "DynamicContentBundle",
+        "InstallBundle",
+        "SmsBundle",
+        "NotificationBundle",
+        "MarketplaceBundle"
+      ],
+      "feedback_edges": [
+        {
+          "from": "LeadBundle",
+          "refs": 39,
+          "to": "UserBundle"
+        },
+        {
+          "from": "LeadBundle",
+          "refs": 34,
+          "to": "EmailBundle"
+        },
+        {
+          "from": "LeadBundle",
+          "refs": 30,
+          "to": "CampaignBundle"
+        },
+        {
+          "from": "CoreBundle",
+          "refs": 27,
+          "to": "UserBundle"
+        },
+        {
+          "from": "CoreBundle",
+          "refs": 26,
+          "to": "LeadBundle"
+        },
+        {
+          "from": "LeadBundle",
+          "refs": 26,
+          "to": "ApiBundle"
+        },
+        {
+          "from": "LeadBundle",
+          "refs": 22,
+          "to": "ReportBundle"
+        },
+        {
+          "from": "LeadBundle",
+          "refs": 21,
+          "to": "PointBundle"
+        },
+        {
+          "from": "LeadBundle",
+          "refs": 15,
+          "to": "FormBundle"
+        },
+        {
+          "from": "LeadBundle",
+          "refs": 13,
+          "to": "CategoryBundle"
+        },
+        {
+          "from": "LeadBundle",
+          "refs": 13,
+          "to": "StageBundle"
+        },
+        {
+          "from": "ApiBundle",
+          "refs": 13,
+          "to": "UserBundle"
+        },
+        {
+          "from": "CampaignBundle",
+          "refs": 13,
+          "to": "FormBundle"
+        },
+        {
+          "from": "PageBundle",
+          "refs": 11,
+          "to": "EmailBundle"
+        },
+        {
+          "from": "CoreBundle",
+          "refs": 10,
+          "to": "PageBundle"
+        },
+        {
+          "from": "CoreBundle",
+          "refs": 9,
+          "to": "IntegrationsBundle"
+        },
+        {
+          "from": "AssetBundle",
+          "refs": 8,
+          "to": "EmailBundle"
+        },
+        {
+          "from": "CoreBundle",
+          "refs": 7,
+          "to": "ApiBundle"
+        },
+        {
+          "from": "CampaignBundle",
+          "refs": 7,
+          "to": "EmailBundle"
+        },
+        {
+          "from": "PluginBundle",
+          "refs": 7,
+          "to": "IntegrationsBundle"
+        },
+        {
+          "from": "CoreBundle",
+          "refs": 6,
+          "to": "EmailBundle"
+        },
+        {
+          "from": "LeadBundle",
+          "refs": 6,
+          "to": "ProjectBundle"
+        },
+        {
+          "from": "CoreBundle",
+          "refs": 5,
+          "to": "CategoryBundle"
+        },
+        {
+          "from": "CoreBundle",
+          "refs": 5,
+          "to": "ConfigBundle"
+        },
+        {
+          "from": "LeadBundle",
+          "refs": 5,
+          "to": "PluginBundle"
+        },
+        {
+          "from": "ReportBundle",
+          "refs": 5,
+          "to": "ChannelBundle"
+        },
+        {
+          "from": "CoreBundle",
+          "refs": 4,
+          "to": "FormBundle"
+        },
+        {
+          "from": "CoreBundle",
+          "refs": 4,
+          "to": "ReportBundle"
+        },
+        {
+          "from": "LeadBundle",
+          "refs": 4,
+          "to": "ChannelBundle"
+        },
+        {
+          "from": "LeadBundle",
+          "refs": 4,
+          "to": "PageBundle"
+        },
+        {
+          "from": "PageBundle",
+          "refs": 4,
+          "to": "CampaignBundle"
+        },
+        {
+          "from": "PageBundle",
+          "refs": 4,
+          "to": "ReportBundle"
+        },
+        {
+          "from": "CampaignBundle",
+          "refs": 4,
+          "to": "ProjectBundle"
+        },
+        {
+          "from": "CampaignBundle",
+          "refs": 4,
+          "to": "ReportBundle"
+        },
+        {
+          "from": "CampaignBundle",
+          "refs": 4,
+          "to": "UserBundle"
+        },
+        {
+          "from": "FormBundle",
+          "refs": 4,
+          "to": "EmailBundle"
+        },
+        {
+          "from": "FormBundle",
+          "refs": 4,
+          "to": "UserBundle"
+        },
+        {
+          "from": "ApiBundle",
+          "refs": 3,
+          "to": "ConfigBundle"
+        },
+        {
+          "from": "PageBundle",
+          "refs": 3,
+          "to": "ConfigBundle"
+        },
+        {
+          "from": "PageBundle",
+          "refs": 3,
+          "to": "ProjectBundle"
+        },
+        {
+          "from": "CampaignBundle",
+          "refs": 3,
+          "to": "ConfigBundle"
+        },
+        {
+          "from": "PluginBundle",
+          "refs": 3,
+          "to": "FormBundle"
+        },
+        {
+          "from": "ReportBundle",
+          "refs": 3,
+          "to": "EmailBundle"
+        },
+        {
+          "from": "EmailBundle",
+          "refs": 3,
+          "to": "WebhookBundle"
+        },
+        {
+          "from": "CoreBundle",
+          "refs": 2,
+          "to": "CampaignBundle"
+        },
+        {
+          "from": "CoreBundle",
+          "refs": 2,
+          "to": "DashboardBundle"
+        },
+        {
+          "from": "CoreBundle",
+          "refs": 2,
+          "to": "InstallBundle"
+        },
+        {
+          "from": "LeadBundle",
+          "refs": 2,
+          "to": "DashboardBundle"
+        },
+        {
+          "from": "LeadBundle",
+          "refs": 2,
+          "to": "SmsBundle"
+        },
+        {
+          "from": "LeadBundle",
+          "refs": 2,
+          "to": "WebhookBundle"
+        },
+        {
+          "from": "PageBundle",
+          "refs": 2,
+          "to": "DashboardBundle"
+        },
+        {
+          "from": "PageBundle",
+          "refs": 2,
+          "to": "FormBundle"
+        },
+        {
+          "from": "PageBundle",
+          "refs": 2,
+          "to": "PointBundle"
+        },
+        {
+          "from": "PageBundle",
+          "refs": 2,
+          "to": "WebhookBundle"
+        },
+        {
+          "from": "CampaignBundle",
+          "refs": 2,
+          "to": "AssetBundle"
+        },
+        {
+          "from": "CampaignBundle",
+          "refs": 2,
+          "to": "PointBundle"
+        },
+        {
+          "from": "PluginBundle",
+          "refs": 2,
+          "to": "UserBundle"
+        },
+        {
+          "from": "ProjectBundle",
+          "refs": 2,
+          "to": "PointBundle"
+        },
+        {
+          "from": "FormBundle",
+          "refs": 2,
+          "to": "WebhookBundle"
+        },
+        {
+          "from": "ConfigBundle",
+          "refs": 2,
+          "to": "InstallBundle"
+        },
+        {
+          "from": "UserBundle",
+          "refs": 2,
+          "to": "EmailBundle"
+        },
+        {
+          "from": "EmailBundle",
+          "refs": 2,
+          "to": "DynamicContentBundle"
+        },
+        {
+          "from": "EmailBundle",
+          "refs": 2,
+          "to": "IntegrationsBundle"
+        },
+        {
+          "from": "CoreBundle",
+          "refs": 1,
+          "to": "AssetBundle"
+        },
+        {
+          "from": "CoreBundle",
+          "refs": 1,
+          "to": "DynamicContentBundle"
+        },
+        {
+          "from": "CoreBundle",
+          "refs": 1,
+          "to": "MarketplaceBundle"
+        },
+        {
+          "from": "CoreBundle",
+          "refs": 1,
+          "to": "PluginBundle"
+        },
+        {
+          "from": "CoreBundle",
+          "refs": 1,
+          "to": "StageBundle"
+        },
+        {
+          "from": "LeadBundle",
+          "refs": 1,
+          "to": "AssetBundle"
+        },
+        {
+          "from": "LeadBundle",
+          "refs": 1,
+          "to": "ConfigBundle"
+        },
+        {
+          "from": "LeadBundle",
+          "refs": 1,
+          "to": "DynamicContentBundle"
+        },
+        {
+          "from": "LeadBundle",
+          "refs": 1,
+          "to": "NotificationBundle"
+        },
+        {
+          "from": "ApiBundle",
+          "refs": 1,
+          "to": "CategoryBundle"
+        },
+        {
+          "from": "PageBundle",
+          "refs": 1,
+          "to": "AssetBundle"
+        },
+        {
+          "from": "PageBundle",
+          "refs": 1,
+          "to": "MessengerBundle"
+        },
+        {
+          "from": "PageBundle",
+          "refs": 1,
+          "to": "PluginBundle"
+        },
+        {
+          "from": "PageBundle",
+          "refs": 1,
+          "to": "UserBundle"
+        },
+        {
+          "from": "CampaignBundle",
+          "refs": 1,
+          "to": "ChannelBundle"
+        },
+        {
+          "from": "CampaignBundle",
+          "refs": 1,
+          "to": "DynamicContentBundle"
+        },
+        {
+          "from": "CampaignBundle",
+          "refs": 1,
+          "to": "MauticFocusBundle"
+        },
+        {
+          "from": "CampaignBundle",
+          "refs": 1,
+          "to": "NotificationBundle"
+        },
+        {
+          "from": "CampaignBundle",
+          "refs": 1,
+          "to": "SmsBundle"
+        },
+        {
+          "from": "CampaignBundle",
+          "refs": 1,
+          "to": "StageBundle"
+        },
+        {
+          "from": "PluginBundle",
+          "refs": 1,
+          "to": "PointBundle"
+        },
+        {
+          "from": "ProjectBundle",
+          "refs": 1,
+          "to": "AssetBundle"
+        },
+        {
+          "from": "ProjectBundle",
+          "refs": 1,
+          "to": "ChannelBundle"
+        },
+        {
+          "from": "ProjectBundle",
+          "refs": 1,
+          "to": "DynamicContentBundle"
+        },
+        {
+          "from": "ProjectBundle",
+          "refs": 1,
+          "to": "EmailBundle"
+        },
+        {
+          "from": "ProjectBundle",
+          "refs": 1,
+          "to": "FormBundle"
+        },
+        {
+          "from": "ProjectBundle",
+          "refs": 1,
+          "to": "MauticFocusBundle"
+        },
+        {
+          "from": "ProjectBundle",
+          "refs": 1,
+          "to": "SmsBundle"
+        },
+        {
+          "from": "ProjectBundle",
+          "refs": 1,
+          "to": "StageBundle"
+        },
+        {
+          "from": "ProjectBundle",
+          "refs": 1,
+          "to": "UserBundle"
+        },
+        {
+          "from": "ReportBundle",
+          "refs": 1,
+          "to": "ConfigBundle"
+        },
+        {
+          "from": "ReportBundle",
+          "refs": 1,
+          "to": "UserBundle"
+        },
+        {
+          "from": "FormBundle",
+          "refs": 1,
+          "to": "ConfigBundle"
+        },
+        {
+          "from": "ChannelBundle",
+          "refs": 1,
+          "to": "EmailBundle"
+        },
+        {
+          "from": "ConfigBundle",
+          "refs": 1,
+          "to": "UserBundle"
+        },
+        {
+          "from": "EmailBundle",
+          "refs": 1,
+          "to": "MessengerBundle"
+        }
+      ],
+      "feedback_refs": 522,
+      "internal_refs": 4215,
+      "mutual_pairs": [
+        {
+          "a": "CoreBundle",
+          "a_to_b": 26,
+          "b": "LeadBundle",
+          "b_to_a": 558
+        },
+        {
+          "a": "CoreBundle",
+          "a_to_b": 6,
+          "b": "EmailBundle",
+          "b_to_a": 236
+        },
+        {
+          "a": "CampaignBundle",
+          "a_to_b": 225,
+          "b": "CoreBundle",
+          "b_to_a": 2
+        },
+        {
+          "a": "CoreBundle",
+          "a_to_b": 4,
+          "b": "FormBundle",
+          "b_to_a": 209
+        },
+        {
+          "a": "CoreBundle",
+          "a_to_b": 10,
+          "b": "PageBundle",
+          "b_to_a": 155
+        },
+        {
+          "a": "EmailBundle",
+          "a_to_b": 110,
+          "b": "LeadBundle",
+          "b_to_a": 34
+        },
+        {
+          "a": "CoreBundle",
+          "a_to_b": 27,
+          "b": "UserBundle",
+          "b_to_a": 107
+        },
+        {
+          "a": "CampaignBundle",
+          "a_to_b": 77,
+          "b": "LeadBundle",
+          "b_to_a": 30
+        },
+        {
+          "a": "AssetBundle",
+          "a_to_b": 99,
+          "b": "CoreBundle",
+          "b_to_a": 1
+        },
+        {
+          "a": "CoreBundle",
+          "a_to_b": 4,
+          "b": "ReportBundle",
+          "b_to_a": 85
+        },
+        {
+          "a": "CoreBundle",
+          "a_to_b": 1,
+          "b": "DynamicContentBundle",
+          "b_to_a": 70
+        },
+        {
+          "a": "ApiBundle",
+          "a_to_b": 62,
+          "b": "CoreBundle",
+          "b_to_a": 7
+        },
+        {
+          "a": "FormBundle",
+          "a_to_b": 41,
+          "b": "LeadBundle",
+          "b_to_a": 15
+        },
+        {
+          "a": "LeadBundle",
+          "a_to_b": 4,
+          "b": "PageBundle",
+          "b_to_a": 49
+        },
+        {
+          "a": "LeadBundle",
+          "a_to_b": 21,
+          "b": "PointBundle",
+          "b_to_a": 32
+        },
+        {
+          "a": "CoreBundle",
+          "a_to_b": 1,
+          "b": "StageBundle",
+          "b_to_a": 47
+        },
+        {
+          "a": "LeadBundle",
+          "a_to_b": 2,
+          "b": "SmsBundle",
+          "b_to_a": 44
+        },
+        {
+          "a": "CategoryBundle",
+          "a_to_b": 37,
+          "b": "CoreBundle",
+          "b_to_a": 5
+        },
+        {
+          "a": "CoreBundle",
+          "a_to_b": 2,
+          "b": "DashboardBundle",
+          "b_to_a": 38
+        },
+        {
+          "a": "LeadBundle",
+          "a_to_b": 39,
+          "b": "UserBundle",
+          "b_to_a": 1
+        },
+        {
+          "a": "EmailBundle",
+          "a_to_b": 29,
+          "b": "PageBundle",
+          "b_to_a": 11
+        },
+        {
+          "a": "CoreBundle",
+          "a_to_b": 1,
+          "b": "PluginBundle",
+          "b_to_a": 37
+        },
+        {
+          "a": "CoreBundle",
+          "a_to_b": 2,
+          "b": "InstallBundle",
+          "b_to_a": 33
+        },
+        {
+          "a": "ConfigBundle",
+          "a_to_b": 27,
+          "b": "CoreBundle",
+          "b_to_a": 5
+        },
+        {
+          "a": "IntegrationsBundle",
+          "a_to_b": 22,
+          "b": "PluginBundle",
+          "b_to_a": 7
+        },
+        {
+          "a": "CoreBundle",
+          "a_to_b": 9,
+          "b": "IntegrationsBundle",
+          "b_to_a": 19
+        },
+        {
+          "a": "CampaignBundle",
+          "a_to_b": 7,
+          "b": "EmailBundle",
+          "b_to_a": 21
+        },
+        {
+          "a": "DynamicContentBundle",
+          "a_to_b": 27,
+          "b": "LeadBundle",
+          "b_to_a": 1
+        },
+        {
+          "a": "ChannelBundle",
+          "a_to_b": 23,
+          "b": "LeadBundle",
+          "b_to_a": 4
+        },
+        {
+          "a": "LeadBundle",
+          "a_to_b": 5,
+          "b": "PluginBundle",
+          "b_to_a": 21
+        },
+        {
+          "a": "LeadBundle",
+          "a_to_b": 13,
+          "b": "StageBundle",
+          "b_to_a": 11
+        },
+        {
+          "a": "LeadBundle",
+          "a_to_b": 22,
+          "b": "ReportBundle",
+          "b_to_a": 1
+        },
+        {
+          "a": "ApiBundle",
+          "a_to_b": 13,
+          "b": "UserBundle",
+          "b_to_a": 9
+        },
+        {
+          "a": "LeadBundle",
+          "a_to_b": 1,
+          "b": "NotificationBundle",
+          "b_to_a": 20
+        },
+        {
+          "a": "CampaignBundle",
+          "a_to_b": 13,
+          "b": "FormBundle",
+          "b_to_a": 8
+        },
+        {
+          "a": "CoreBundle",
+          "a_to_b": 1,
+          "b": "MarketplaceBundle",
+          "b_to_a": 19
+        },
+        {
+          "a": "CampaignBundle",
+          "a_to_b": 1,
+          "b": "ChannelBundle",
+          "b_to_a": 17
+        },
+        {
+          "a": "AssetBundle",
+          "a_to_b": 8,
+          "b": "EmailBundle",
+          "b_to_a": 9
+        },
+        {
+          "a": "AssetBundle",
+          "a_to_b": 16,
+          "b": "LeadBundle",
+          "b_to_a": 1
+        },
+        {
+          "a": "CategoryBundle",
+          "a_to_b": 2,
+          "b": "LeadBundle",
+          "b_to_a": 13
+        },
+        {
+          "a": "EmailBundle",
+          "a_to_b": 11,
+          "b": "FormBundle",
+          "b_to_a": 4
+        },
+        {
+          "a": "CampaignBundle",
+          "a_to_b": 1,
+          "b": "SmsBundle",
+          "b_to_a": 13
+        },
+        {
+          "a": "FormBundle",
+          "a_to_b": 10,
+          "b": "PageBundle",
+          "b_to_a": 2
+        },
+        {
+          "a": "ChannelBundle",
+          "a_to_b": 1,
+          "b": "EmailBundle",
+          "b_to_a": 10
+        },
+        {
+          "a": "PointBundle",
+          "a_to_b": 8,
+          "b": "ProjectBundle",
+          "b_to_a": 2
+        },
+        {
+          "a": "EmailBundle",
+          "a_to_b": 6,
+          "b": "ReportBundle",
+          "b_to_a": 3
+        },
+        {
+          "a": "LeadBundle",
+          "a_to_b": 6,
+          "b": "ProjectBundle",
+          "b_to_a": 2
+        },
+        {
+          "a": "ChannelBundle",
+          "a_to_b": 3,
+          "b": "ReportBundle",
+          "b_to_a": 5
+        },
+        {
+          "a": "EmailBundle",
+          "a_to_b": 6,
+          "b": "UserBundle",
+          "b_to_a": 2
+        },
+        {
+          "a": "LeadBundle",
+          "a_to_b": 2,
+          "b": "WebhookBundle",
+          "b_to_a": 4
+        },
+        {
+          "a": "CampaignBundle",
+          "a_to_b": 1,
+          "b": "NotificationBundle",
+          "b_to_a": 5
+        },
+        {
+          "a": "CampaignBundle",
+          "a_to_b": 2,
+          "b": "PageBundle",
+          "b_to_a": 4
+        },
+        {
+          "a": "PluginBundle",
+          "a_to_b": 2,
+          "b": "UserBundle",
+          "b_to_a": 4
+        },
+        {
+          "a": "ProjectBundle",
+          "a_to_b": 1,
+          "b": "StageBundle",
+          "b_to_a": 5
+        },
+        {
+          "a": "ConfigBundle",
+          "a_to_b": 1,
+          "b": "UserBundle",
+          "b_to_a": 5
+        },
+        {
+          "a": "MessengerBundle",
+          "a_to_b": 5,
+          "b": "PageBundle",
+          "b_to_a": 1
+        },
+        {
+          "a": "DynamicContentBundle",
+          "a_to_b": 4,
+          "b": "EmailBundle",
+          "b_to_a": 2
+        },
+        {
+          "a": "CampaignBundle",
+          "a_to_b": 1,
+          "b": "DynamicContentBundle",
+          "b_to_a": 4
+        },
+        {
+          "a": "CampaignBundle",
+          "a_to_b": 4,
+          "b": "ProjectBundle",
+          "b_to_a": 1
+        },
+        {
+          "a": "AssetBundle",
+          "a_to_b": 3,
+          "b": "CampaignBundle",
+          "b_to_a": 2
+        },
+        {
+          "a": "AssetBundle",
+          "a_to_b": 4,
+          "b": "PageBundle",
+          "b_to_a": 1
+        },
+        {
+          "a": "EmailBundle",
+          "a_to_b": 2,
+          "b": "IntegrationsBundle",
+          "b_to_a": 3
+        },
+        {
+          "a": "ApiBundle",
+          "a_to_b": 1,
+          "b": "CategoryBundle",
+          "b_to_a": 3
+        },
+        {
+          "a": "PageBundle",
+          "a_to_b": 3,
+          "b": "ProjectBundle",
+          "b_to_a": 1
+        },
+        {
+          "a": "CampaignBundle",
+          "a_to_b": 1,
+          "b": "StageBundle",
+          "b_to_a": 3
+        },
+        {
+          "a": "ProjectBundle",
+          "a_to_b": 1,
+          "b": "SmsBundle",
+          "b_to_a": 3
+        },
+        {
+          "a": "FormBundle",
+          "a_to_b": 3,
+          "b": "ProjectBundle",
+          "b_to_a": 1
+        },
+        {
+          "a": "ChannelBundle",
+          "a_to_b": 3,
+          "b": "ProjectBundle",
+          "b_to_a": 1
+        },
+        {
+          "a": "AssetBundle",
+          "a_to_b": 3,
+          "b": "ProjectBundle",
+          "b_to_a": 1
+        },
+        {
+          "a": "EmailBundle",
+          "a_to_b": 3,
+          "b": "ProjectBundle",
+          "b_to_a": 1
+        },
+        {
+          "a": "EmailBundle",
+          "a_to_b": 3,
+          "b": "WebhookBundle",
+          "b_to_a": 1
+        },
+        {
+          "a": "MauticFocusBundle",
+          "a_to_b": 3,
+          "b": "ProjectBundle",
+          "b_to_a": 1
+        },
+        {
+          "a": "DynamicContentBundle",
+          "a_to_b": 3,
+          "b": "ProjectBundle",
+          "b_to_a": 1
+        },
+        {
+          "a": "DashboardBundle",
+          "a_to_b": 1,
+          "b": "PageBundle",
+          "b_to_a": 2
+        },
+        {
+          "a": "CampaignBundle",
+          "a_to_b": 1,
+          "b": "MauticFocusBundle",
+          "b_to_a": 2
+        },
+        {
+          "a": "EmailBundle",
+          "a_to_b": 1,
+          "b": "MessengerBundle",
+          "b_to_a": 1
+        }
+      ],
+      "internal_edges": 291
+    }
+  ],
+  "description": "Bundle import graph",
+  "edges_with_php": 333,
+  "entity_graph": {
+    "cycles": [
+      {
+        "bundles": [
+          "AssetBundle",
+          "CampaignBundle",
+          "CategoryBundle",
+          "ChannelBundle",
+          "CoreBundle",
+          "EmailBundle",
+          "FormBundle",
+          "LeadBundle",
+          "NotificationBundle",
+          "PageBundle",
+          "PointBundle",
+          "ProjectBundle",
+          "StageBundle",
+          "UserBundle"
+        ],
+        "feedback_edges": [
+          "CoreBundle -\u003e CategoryBundle",
+          "CoreBundle -\u003e LeadBundle",
+          "CoreBundle -\u003e UserBundle",
+          "LeadBundle -\u003e EmailBundle",
+          "LeadBundle -\u003e NotificationBundle",
+          "LeadBundle -\u003e PointBundle",
+          "LeadBundle -\u003e StageBundle",
+          "FormBundle -\u003e PageBundle",
+          "AssetBundle -\u003e EmailBundle",
+          "CampaignBundle -\u003e EmailBundle",
+          "EmailBundle -\u003e PageBundle"
+        ],
+        "order": [
+          "CoreBundle",
+          "CategoryBundle",
+          "ProjectBundle",
+          "UserBundle",
+          "LeadBundle",
+          "NotificationBundle",
+          "PointBundle",
+          "StageBundle",
+          "FormBundle",
+          "AssetBundle",
+          "CampaignBundle",
+          "ChannelBundle",
+          "EmailBundle",
+          "PageBundle"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "ApiBundle",
+        "refs": 3,
+        "to": "CoreBundle"
+      },
+      {
+        "from": "ApiBundle",
+        "refs": 6,
+        "to": "UserBundle"
+      },
+      {
+        "from": "AssetBundle",
+        "refs": 1,
+        "to": "CategoryBundle"
+      },
+      {
+        "from": "AssetBundle",
+        "refs": 8,
+        "to": "CoreBundle"
+      },
+      {
+        "from": "AssetBundle",
+        "refs": 1,
+        "to": "EmailBundle"
+      },
+      {
+        "from": "AssetBundle",
+        "refs": 2,
+        "to": "LeadBundle"
+      },
+      {
+        "from": "AssetBundle",
+        "refs": 2,
+        "to": "ProjectBundle"
+      },
+      {
+        "from": "CampaignBundle",
+        "refs": 1,
+        "to": "CategoryBundle"
+      },
+      {
+        "from": "CampaignBundle",
+        "refs": 21,
+        "to": "CoreBundle"
+      },
+      {
+        "from": "CampaignBundle",
+        "refs": 1,
+        "to": "EmailBundle"
+      },
+      {
+        "from": "CampaignBundle",
+        "refs": 1,
+        "to": "FormBundle"
+      },
+      {
+        "from": "CampaignBundle",
+        "refs": 8,
+        "to": "LeadBundle"
+      },
+      {
+        "from": "CampaignBundle",
+        "refs": 3,
+        "to": "ProjectBundle"
+      },
+      {
+        "from": "CategoryBundle",
+        "refs": 5,
+        "to": "CoreBundle"
+      },
+      {
+        "from": "ChannelBundle",
+        "refs": 1,
+        "to": "CampaignBundle"
+      },
+      {
+        "from": "ChannelBundle",
+        "refs": 2,
+        "to": "CategoryBundle"
+      },
+      {
+        "from": "ChannelBundle",
+        "refs": 10,
+        "to": "CoreBundle"
+      },
+      {
+        "from": "ChannelBundle",
+        "refs": 2,
+        "to": "LeadBundle"
+      },
+      {
+        "from": "ChannelBundle",
+        "refs": 2,
+        "to": "ProjectBundle"
+      },
+      {
+        "from": "CoreBundle",
+        "refs": 2,
+        "to": "CategoryBundle"
+      },
+      {
+        "from": "CoreBundle",
+        "refs": 2,
+        "to": "LeadBundle"
+      },
+      {
+        "from": "CoreBundle",
+        "refs": 4,
+        "to": "UserBundle"
+      },
+      {
+        "from": "DashboardBundle",
+        "refs": 2,
+        "to": "CoreBundle"
+      },
+      {
+        "from": "DynamicContentBundle",
+        "refs": 1,
+        "to": "CategoryBundle"
+      },
+      {
+        "from": "DynamicContentBundle",
+        "refs": 13,
+        "to": "CoreBundle"
+      },
+      {
+        "from": "DynamicContentBundle",
+        "refs": 3,
+        "to": "LeadBundle"
+      },
+      {
+        "from": "DynamicContentBundle",
+        "refs": 2,
+        "to": "ProjectBundle"
+      },
+      {
+        "from": "EmailBundle",
+        "refs": 1,
+        "to": "AssetBundle"
+      },
+      {
+        "from": "EmailBundle",
+        "refs": 1,
+        "to": "CategoryBundle"
+      },
+      {
+        "from": "EmailBundle",
+        "refs": 1,
+        "to": "ChannelBundle"
+      },
+      {
+        "from": "EmailBundle",
+        "refs": 21,
+        "to": "CoreBundle"
+      },
+      {
+        "from": "EmailBundle",
+        "refs": 1,
+        "to": "FormBundle"
+      },
+      {
+        "from": "EmailBundle",
+        "refs": 9,
+        "to": "LeadBundle"
+      },
+      {
+        "from": "EmailBundle",
+        "refs": 1,
+        "to": "PageBundle"
+      },
+      {
+        "from": "EmailBundle",
+        "refs": 2,
+        "to": "ProjectBundle"
+      },
+      {
+        "from": "FormBundle",
+        "refs": 1,
+        "to": "CategoryBundle"
+      },
+      {
+        "from": "FormBundle",
+        "refs": 15,
+        "to": "CoreBundle"
+      },
+      {
+        "from": "FormBundle",
+        "refs": 4,
+        "to": "LeadBundle"
+      },
+      {
+        "from": "FormBundle",
+        "refs": 2,
+        "to": "PageBundle"
+      },
+      {
+        "from": "FormBundle",
+        "refs": 2,
+        "to": "ProjectBundle"
+      },
+      {
+        "from": "GrapesJsBuilderBundle",
+        "refs": 1,
+        "to": "CoreBundle"
+      },
+      {
+        "from": "GrapesJsBuilderBundle",
+        "refs": 1,
+        "to": "EmailBundle"
+      },
+      {
+        "from": "IntegrationsBundle",
+        "refs": 2,
+        "to": "CoreBundle"
+      },
+      {
+        "from": "IntegrationsBundle",
+        "refs": 1,
+        "to": "LeadBundle"
+      },
+      {
+        "from": "LeadBundle",
+        "refs": 3,
+        "to": "CategoryBundle"
+      },
+      {
+        "from": "LeadBundle",
+        "refs": 45,
+        "to": "CoreBundle"
+      },
+      {
+        "from": "LeadBundle",
+        "refs": 1,
+        "to": "EmailBundle"
+      },
+      {
+        "from": "LeadBundle",
+        "refs": 1,
+        "to": "NotificationBundle"
+      },
+      {
+        "from": "LeadBundle",
+        "refs": 4,
+        "to": "PointBundle"
+      },
+      {
+        "from": "LeadBundle",
+        "refs": 4,
+        "to": "ProjectBundle"
+      },
+      {
+        "from": "LeadBundle",
+        "refs": 2,
+        "to": "StageBundle"
+      },
+      {
+        "from": "LeadBundle",
+        "refs": 4,
+        "to": "UserBundle"
+      },
+      {
+        "from": "MauticFocusBundle",
+        "refs": 1,
+        "to": "CategoryBundle"
+      },
+      {
+        "from": "MauticFocusBundle",
+        "refs": 6,
+        "to": "CoreBundle"
+      },
+      {
+        "from": "MauticFocusBundle",
+        "refs": 1,
+        "to": "FormBundle"
+      },
+      {
+        "from": "MauticFocusBundle",
+        "refs": 2,
+        "to": "LeadBundle"
+      },
+      {
+        "from": "MauticFocusBundle",
+        "refs": 2,
+        "to": "ProjectBundle"
+      },
+      {
+        "from": "MauticTagManagerBundle",
+        "refs": 2,
+        "to": "LeadBundle"
+      },
+      {
+        "from": "NotificationBundle",
+        "refs": 1,
+        "to": "CategoryBundle"
+      },
+      {
+        "from": "NotificationBundle",
+        "refs": 10,
+        "to": "CoreBundle"
+      },
+      {
+        "from": "NotificationBundle",
+        "refs": 4,
+        "to": "LeadBundle"
+      },
+      {
+        "from": "PageBundle",
+        "refs": 1,
+        "to": "CategoryBundle"
+      },
+      {
+        "from": "PageBundle",
+        "refs": 20,
+        "to": "CoreBundle"
+      },
+      {
+        "from": "PageBundle",
+        "refs": 1,
+        "to": "EmailBundle"
+      },
+      {
+        "from": "PageBundle",
+        "refs": 1,
+        "to": "FormBundle"
+      },
+      {
+        "from": "PageBundle",
+        "refs": 7,
+        "to": "LeadBundle"
+      },
+      {
+        "from": "PageBundle",
+        "refs": 2,
+        "to": "ProjectBundle"
+      },
+      {
+        "from": "PluginBundle",
+        "refs": 8,
+        "to": "CoreBundle"
+      },
+      {
+        "from": "PointBundle",
+        "refs": 3,
+        "to": "CategoryBundle"
+      },
+      {
+        "from": "PointBundle",
+        "refs": 28,
+        "to": "CoreBundle"
+      },
+      {
+        "from": "PointBundle",
+        "refs": 3,
+        "to": "LeadBundle"
+      },
+      {
+        "from": "PointBundle",
+        "refs": 4,
+        "to": "ProjectBundle"
+      },
+      {
+        "from": "ProjectBundle",
+        "refs": 5,
+        "to": "CoreBundle"
+      },
+      {
+        "from": "ReportBundle",
+        "refs": 6,
+        "to": "CoreBundle"
+      },
+      {
+        "from": "SmsBundle",
+        "refs": 1,
+        "to": "CategoryBundle"
+      },
+      {
+        "from": "SmsBundle",
+        "refs": 9,
+        "to": "CoreBundle"
+      },
+      {
+        "from": "SmsBundle",
+        "refs": 4,
+        "to": "LeadBundle"
+      },
+      {
+        "from": "SmsBundle",
+        "refs": 2,
+        "to": "ProjectBundle"
+      },
+      {
+        "from": "StageBundle",
+        "refs": 1,
+        "to": "CategoryBundle"
+      },
+      {
+        "from": "StageBundle",
+        "refs": 7,
+        "to": "CoreBundle"
+      },
+      {
+        "from": "StageBundle",
+        "refs": 2,
+        "to": "LeadBundle"
+      },
+      {
+        "from": "StageBundle",
+        "refs": 2,
+        "to": "ProjectBundle"
+      },
+      {
+        "from": "UserBundle",
+        "refs": 18,
+        "to": "CoreBundle"
+      },
+      {
+        "from": "WebhookBundle",
+        "refs": 1,
+        "to": "CategoryBundle"
+      },
+      {
+        "from": "WebhookBundle",
+        "refs": 7,
+        "to": "CoreBundle"
+      }
+    ],
+    "note": "Entity/ files of a bundle that name Entity classes of another bundle; the order is for the schema and repository port",
+    "order": [
+      "CoreBundle",
+      "CategoryBundle",
+      "ProjectBundle",
+      "UserBundle",
+      "LeadBundle",
+      "NotificationBundle",
+      "PointBundle",
+      "StageBundle",
+      "FormBundle",
+      "AssetBundle",
+      "CampaignBundle",
+      "ChannelBundle",
+      "EmailBundle",
+      "PageBundle",
+      "ApiBundle",
+      "DashboardBundle",
+      "DynamicContentBundle",
+      "GrapesJsBuilderBundle",
+      "IntegrationsBundle",
+      "MauticFocusBundle",
+      "MauticTagManagerBundle",
+      "PluginBundle",
+      "ReportBundle",
+      "SmsBundle",
+      "WebhookBundle"
+    ]
+  },
+  "gaps": [
+    {
+      "kind": "bundle_graph",
+      "source": {
+        "file": "app/bundles"
+      },
+      "note": "an edge is a class name in non-test PHP: use imports, qualified names and FQCN strings; service ids, event name strings, route names, translation keys and JS calls across bundles are not edges"
+    },
+    {
+      "kind": "bundle_graph",
+      "source": {
+        "file": "app/bundles"
+      },
+      "note": "Twig refs (@MauticX/...) are counted on the edges but do not change the order"
+    },
+    {
+      "kind": "bundle_graph",
+      "source": {
+        "file": "app/bundles"
+      },
+      "note": "the order inside a cycle comes from a greedy feedback arc set heuristic (Eades, Lin and Smyth, weighted by refs); it is a proposal, not the minimum cut"
+    }
+  ],
+  "items": [
+    {
+      "from": "ApiBundle",
+      "to": "CategoryBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "ApiBundle",
+      "to": "ConfigBundle",
+      "refs": 3,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 3
+      },
+      "back_edge": true
+    },
+    {
+      "from": "ApiBundle",
+      "to": "CoreBundle",
+      "refs": 62,
+      "files": 25,
+      "by_target_layer": {
+        "(root)": 1,
+        "Controller": 4,
+        "DTO": 1,
+        "DependencyInjection": 1,
+        "Entity": 6,
+        "Event": 5,
+        "Exception": 1,
+        "Factory": 3,
+        "Form": 7,
+        "Helper": 14,
+        "Model": 7,
+        "Security": 8,
+        "Service": 1,
+        "Translation": 3
+      },
+      "twig_refs": 14
+    },
+    {
+      "from": "ApiBundle",
+      "to": "UserBundle",
+      "refs": 13,
+      "files": 11,
+      "by_target_layer": {
+        "Controller": 1,
+        "Entity": 11,
+        "Form": 1
+      },
+      "twig_refs": 2,
+      "back_edge": true
+    },
+    {
+      "from": "ApiBundle",
+      "to": "WebhookBundle",
+      "refs": 0,
+      "files": 0,
+      "by_target_layer": {},
+      "twig_refs": 1
+    },
+    {
+      "from": "AssetBundle",
+      "to": "ApiBundle",
+      "refs": 3,
+      "files": 2,
+      "by_target_layer": {
+        "Controller": 1,
+        "Helper": 1,
+        "Serializer": 1
+      }
+    },
+    {
+      "from": "AssetBundle",
+      "to": "CampaignBundle",
+      "refs": 3,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 2,
+        "Executioner": 1
+      }
+    },
+    {
+      "from": "AssetBundle",
+      "to": "CategoryBundle",
+      "refs": 4,
+      "files": 4,
+      "by_target_layer": {
+        "Entity": 2,
+        "Form": 2
+      }
+    },
+    {
+      "from": "AssetBundle",
+      "to": "ConfigBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 1
+      }
+    },
+    {
+      "from": "AssetBundle",
+      "to": "CoreBundle",
+      "refs": 99,
+      "files": 33,
+      "by_target_layer": {
+        "(root)": 1,
+        "Controller": 4,
+        "DTO": 2,
+        "DependencyInjection": 1,
+        "Entity": 8,
+        "Event": 13,
+        "EventListener": 2,
+        "Exception": 2,
+        "Factory": 1,
+        "Form": 9,
+        "Helper": 31,
+        "Model": 5,
+        "Security": 9,
+        "Serializer": 1,
+        "Service": 2,
+        "Translation": 3,
+        "Twig": 2,
+        "Validator": 3
+      },
+      "twig_refs": 51
+    },
+    {
+      "from": "AssetBundle",
+      "to": "DashboardBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 1,
+        "EventListener": 1
+      }
+    },
+    {
+      "from": "AssetBundle",
+      "to": "EmailBundle",
+      "refs": 8,
+      "files": 5,
+      "by_target_layer": {
+        "Entity": 4,
+        "Event": 4
+      },
+      "back_edge": true
+    },
+    {
+      "from": "AssetBundle",
+      "to": "FormBundle",
+      "refs": 4,
+      "files": 1,
+      "by_target_layer": {
+        "(root)": 1,
+        "Entity": 1,
+        "Event": 2
+      },
+      "twig_refs": 1
+    },
+    {
+      "from": "AssetBundle",
+      "to": "LeadBundle",
+      "refs": 16,
+      "files": 6,
+      "by_target_layer": {
+        "Entity": 4,
+        "Event": 4,
+        "Model": 2,
+        "Report": 1,
+        "Tracker": 5
+      }
+    },
+    {
+      "from": "AssetBundle",
+      "to": "PageBundle",
+      "refs": 4,
+      "files": 3,
+      "by_target_layer": {
+        "Entity": 1,
+        "Event": 3
+      }
+    },
+    {
+      "from": "AssetBundle",
+      "to": "PluginBundle",
+      "refs": 4,
+      "files": 3,
+      "by_target_layer": {
+        "Helper": 2,
+        "Integration": 2
+      }
+    },
+    {
+      "from": "AssetBundle",
+      "to": "PointBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 1,
+        "Model": 1
+      }
+    },
+    {
+      "from": "AssetBundle",
+      "to": "ProjectBundle",
+      "refs": 3,
+      "files": 3,
+      "by_target_layer": {
+        "Entity": 2,
+        "Form": 1
+      },
+      "twig_refs": 2
+    },
+    {
+      "from": "AssetBundle",
+      "to": "ReportBundle",
+      "refs": 4,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 4
+      }
+    },
+    {
+      "from": "CacheBundle",
+      "to": "CoreBundle",
+      "refs": 3,
+      "files": 3,
+      "by_target_layer": {
+        "DependencyInjection": 1,
+        "Helper": 2
+      }
+    },
+    {
+      "from": "CampaignBundle",
+      "to": "ApiBundle",
+      "refs": 13,
+      "files": 8,
+      "by_target_layer": {
+        "Controller": 3,
+        "Helper": 3,
+        "Serializer": 7
+      }
+    },
+    {
+      "from": "CampaignBundle",
+      "to": "AssetBundle",
+      "refs": 2,
+      "files": 2,
+      "by_target_layer": {
+        "Entity": 1,
+        "Event": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "CampaignBundle",
+      "to": "CacheBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Cache": 1
+      }
+    },
+    {
+      "from": "CampaignBundle",
+      "to": "CategoryBundle",
+      "refs": 4,
+      "files": 4,
+      "by_target_layer": {
+        "Entity": 2,
+        "Form": 1,
+        "Model": 1
+      }
+    },
+    {
+      "from": "CampaignBundle",
+      "to": "ChannelBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "CampaignBundle",
+      "to": "ConfigBundle",
+      "refs": 3,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 3
+      },
+      "back_edge": true
+    },
+    {
+      "from": "CampaignBundle",
+      "to": "CoreBundle",
+      "refs": 225,
+      "files": 74,
+      "by_target_layer": {
+        "(root)": 1,
+        "Command": 3,
+        "Controller": 8,
+        "DTO": 1,
+        "DependencyInjection": 1,
+        "Doctrine": 3,
+        "Entity": 27,
+        "Event": 29,
+        "EventListener": 2,
+        "Exception": 2,
+        "Factory": 5,
+        "Form": 13,
+        "Helper": 74,
+        "Model": 10,
+        "ProcessSignal": 8,
+        "Security": 12,
+        "Service": 9,
+        "Translation": 6,
+        "Twig": 10,
+        "Validator": 1
+      },
+      "twig_refs": 57
+    },
+    {
+      "from": "CampaignBundle",
+      "to": "DashboardBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 1,
+        "EventListener": 1
+      }
+    },
+    {
+      "from": "CampaignBundle",
+      "to": "DynamicContentBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "CampaignBundle",
+      "to": "EmailBundle",
+      "refs": 7,
+      "files": 7,
+      "by_target_layer": {
+        "Entity": 5,
+        "Helper": 1,
+        "Stats": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "CampaignBundle",
+      "to": "FormBundle",
+      "refs": 13,
+      "files": 7,
+      "by_target_layer": {
+        "Entity": 10,
+        "Exception": 1,
+        "Helper": 2
+      },
+      "back_edge": true
+    },
+    {
+      "from": "CampaignBundle",
+      "to": "LeadBundle",
+      "refs": 77,
+      "files": 48,
+      "by_target_layer": {
+        "Controller": 4,
+        "Entity": 51,
+        "Event": 3,
+        "Helper": 1,
+        "Model": 10,
+        "Report": 1,
+        "Segment": 2,
+        "Services": 2,
+        "Tracker": 3
+      }
+    },
+    {
+      "from": "CampaignBundle",
+      "to": "MauticFocusBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "CampaignBundle",
+      "to": "NotificationBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "CampaignBundle",
+      "to": "PageBundle",
+      "refs": 2,
+      "files": 2,
+      "by_target_layer": {
+        "Entity": 2
+      }
+    },
+    {
+      "from": "CampaignBundle",
+      "to": "PointBundle",
+      "refs": 2,
+      "files": 2,
+      "by_target_layer": {
+        "Entity": 1,
+        "Event": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "CampaignBundle",
+      "to": "ProjectBundle",
+      "refs": 4,
+      "files": 3,
+      "by_target_layer": {
+        "Entity": 3,
+        "Form": 1
+      },
+      "twig_refs": 2,
+      "back_edge": true
+    },
+    {
+      "from": "CampaignBundle",
+      "to": "ReportBundle",
+      "refs": 4,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 4
+      },
+      "back_edge": true
+    },
+    {
+      "from": "CampaignBundle",
+      "to": "SmsBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "CampaignBundle",
+      "to": "StageBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "CampaignBundle",
+      "to": "UserBundle",
+      "refs": 4,
+      "files": 2,
+      "by_target_layer": {
+        "Entity": 2,
+        "Model": 2
+      },
+      "back_edge": true
+    },
+    {
+      "from": "CategoryBundle",
+      "to": "ApiBundle",
+      "refs": 3,
+      "files": 2,
+      "by_target_layer": {
+        "Controller": 1,
+        "Helper": 1,
+        "Serializer": 1
+      }
+    },
+    {
+      "from": "CategoryBundle",
+      "to": "CoreBundle",
+      "refs": 37,
+      "files": 16,
+      "by_target_layer": {
+        "Controller": 3,
+        "DependencyInjection": 1,
+        "Entity": 5,
+        "Event": 6,
+        "Exception": 1,
+        "Factory": 1,
+        "Form": 5,
+        "Helper": 7,
+        "Model": 3,
+        "Security": 2,
+        "Service": 1,
+        "Translation": 1,
+        "Twig": 1
+      },
+      "twig_refs": 15
+    },
+    {
+      "from": "CategoryBundle",
+      "to": "LeadBundle",
+      "refs": 2,
+      "files": 2,
+      "by_target_layer": {
+        "Form": 1,
+        "Model": 1
+      }
+    },
+    {
+      "from": "ChannelBundle",
+      "to": "ApiBundle",
+      "refs": 4,
+      "files": 3,
+      "by_target_layer": {
+        "Controller": 1,
+        "Helper": 1,
+        "Serializer": 2
+      }
+    },
+    {
+      "from": "ChannelBundle",
+      "to": "CampaignBundle",
+      "refs": 17,
+      "files": 6,
+      "by_target_layer": {
+        "Entity": 9,
+        "Event": 2,
+        "EventCollector": 2,
+        "Executioner": 4
+      },
+      "twig_refs": 1
+    },
+    {
+      "from": "ChannelBundle",
+      "to": "CategoryBundle",
+      "refs": 2,
+      "files": 2,
+      "by_target_layer": {
+        "Entity": 2
+      }
+    },
+    {
+      "from": "ChannelBundle",
+      "to": "CoreBundle",
+      "refs": 51,
+      "files": 25,
+      "by_target_layer": {
+        "Command": 2,
+        "Controller": 4,
+        "DTO": 1,
+        "DependencyInjection": 1,
+        "Entity": 10,
+        "Event": 7,
+        "Factory": 2,
+        "Form": 3,
+        "Helper": 9,
+        "Model": 5,
+        "Security": 3,
+        "Service": 1,
+        "Translation": 2,
+        "Twig": 1
+      },
+      "twig_refs": 12
+    },
+    {
+      "from": "ChannelBundle",
+      "to": "EmailBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Model": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "ChannelBundle",
+      "to": "LeadBundle",
+      "refs": 23,
+      "files": 11,
+      "by_target_layer": {
+        "Controller": 1,
+        "Entity": 11,
+        "Event": 1,
+        "Exception": 1,
+        "Form": 1,
+        "Model": 7,
+        "Twig": 1
+      }
+    },
+    {
+      "from": "ChannelBundle",
+      "to": "ProjectBundle",
+      "refs": 3,
+      "files": 3,
+      "by_target_layer": {
+        "Entity": 2,
+        "Form": 1
+      }
+    },
+    {
+      "from": "ChannelBundle",
+      "to": "ReportBundle",
+      "refs": 3,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 3
+      }
+    },
+    {
+      "from": "ConfigBundle",
+      "to": "CoreBundle",
+      "refs": 27,
+      "files": 13,
+      "by_target_layer": {
+        "Configurator": 1,
+        "Controller": 2,
+        "DependencyInjection": 1,
+        "Entity": 2,
+        "Event": 1,
+        "Form": 3,
+        "Helper": 15,
+        "Loader": 1,
+        "Model": 1
+      },
+      "twig_refs": 4
+    },
+    {
+      "from": "ConfigBundle",
+      "to": "InstallBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Configurator": 1,
+        "Install": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "ConfigBundle",
+      "to": "UserBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "CoreBundle",
+      "to": "ApiBundle",
+      "refs": 7,
+      "files": 6,
+      "by_target_layer": {
+        "Controller": 3,
+        "Helper": 2,
+        "Serializer": 2
+      },
+      "back_edge": true
+    },
+    {
+      "from": "CoreBundle",
+      "to": "AssetBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "CoreBundle",
+      "to": "CampaignBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 2
+      },
+      "back_edge": true
+    },
+    {
+      "from": "CoreBundle",
+      "to": "CategoryBundle",
+      "refs": 5,
+      "files": 5,
+      "by_target_layer": {
+        "Entity": 3,
+        "Form": 1,
+        "Model": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "CoreBundle",
+      "to": "ConfigBundle",
+      "refs": 5,
+      "files": 3,
+      "by_target_layer": {
+        "Event": 5
+      },
+      "back_edge": true
+    },
+    {
+      "from": "CoreBundle",
+      "to": "DashboardBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 1,
+        "EventListener": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "CoreBundle",
+      "to": "DynamicContentBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1
+      },
+      "twig_refs": 1,
+      "back_edge": true
+    },
+    {
+      "from": "CoreBundle",
+      "to": "EmailBundle",
+      "refs": 6,
+      "files": 6,
+      "by_target_layer": {
+        "Entity": 4,
+        "Model": 1,
+        "Validator": 1
+      },
+      "twig_refs": 3,
+      "back_edge": true
+    },
+    {
+      "from": "CoreBundle",
+      "to": "FormBundle",
+      "refs": 4,
+      "files": 4,
+      "by_target_layer": {
+        "Enum": 1,
+        "Helper": 3
+      },
+      "twig_refs": 1,
+      "back_edge": true
+    },
+    {
+      "from": "CoreBundle",
+      "to": "InstallBundle",
+      "refs": 2,
+      "files": 2,
+      "by_target_layer": {
+        "Configurator": 1,
+        "Install": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "CoreBundle",
+      "to": "IntegrationsBundle",
+      "refs": 9,
+      "files": 5,
+      "by_target_layer": {
+        "Exception": 4,
+        "Helper": 5
+      },
+      "back_edge": true
+    },
+    {
+      "from": "CoreBundle",
+      "to": "LeadBundle",
+      "refs": 26,
+      "files": 21,
+      "by_target_layer": {
+        "Entity": 11,
+        "Form": 2,
+        "Helper": 5,
+        "Model": 4,
+        "Segment": 1,
+        "Tracker": 1,
+        "Twig": 1,
+        "Validator": 1
+      },
+      "twig_refs": 2,
+      "back_edge": true
+    },
+    {
+      "from": "CoreBundle",
+      "to": "MarketplaceBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "DTO": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "CoreBundle",
+      "to": "PageBundle",
+      "refs": 10,
+      "files": 6,
+      "by_target_layer": {
+        "Controller": 2,
+        "Entity": 4,
+        "Form": 1,
+        "Model": 3
+      },
+      "twig_refs": 1,
+      "back_edge": true
+    },
+    {
+      "from": "CoreBundle",
+      "to": "PluginBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Helper": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "CoreBundle",
+      "to": "ReportBundle",
+      "refs": 4,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 4
+      },
+      "back_edge": true
+    },
+    {
+      "from": "CoreBundle",
+      "to": "StageBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "CoreBundle",
+      "to": "UserBundle",
+      "refs": 27,
+      "files": 22,
+      "by_target_layer": {
+        "Entity": 23,
+        "Event": 2,
+        "Form": 2
+      },
+      "back_edge": true
+    },
+    {
+      "from": "DashboardBundle",
+      "to": "ApiBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Controller": 1,
+        "Helper": 1
+      }
+    },
+    {
+      "from": "DashboardBundle",
+      "to": "CacheBundle",
+      "refs": 3,
+      "files": 3,
+      "by_target_layer": {
+        "Cache": 3
+      }
+    },
+    {
+      "from": "DashboardBundle",
+      "to": "CoreBundle",
+      "refs": 38,
+      "files": 13,
+      "by_target_layer": {
+        "Controller": 2,
+        "DependencyInjection": 1,
+        "Doctrine": 1,
+        "Entity": 2,
+        "Event": 3,
+        "Factory": 1,
+        "Form": 2,
+        "Helper": 16,
+        "Model": 1,
+        "Release": 1,
+        "Security": 6,
+        "Translation": 2
+      },
+      "twig_refs": 6
+    },
+    {
+      "from": "DashboardBundle",
+      "to": "PageBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1
+      }
+    },
+    {
+      "from": "DynamicContentBundle",
+      "to": "ApiBundle",
+      "refs": 4,
+      "files": 3,
+      "by_target_layer": {
+        "Controller": 1,
+        "Helper": 1,
+        "Serializer": 2
+      }
+    },
+    {
+      "from": "DynamicContentBundle",
+      "to": "AssetBundle",
+      "refs": 2,
+      "files": 2,
+      "by_target_layer": {
+        "Event": 1,
+        "Helper": 1
+      }
+    },
+    {
+      "from": "DynamicContentBundle",
+      "to": "CacheBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Cache": 1
+      }
+    },
+    {
+      "from": "DynamicContentBundle",
+      "to": "CampaignBundle",
+      "refs": 4,
+      "files": 2,
+      "by_target_layer": {
+        "Event": 3,
+        "Executioner": 1
+      }
+    },
+    {
+      "from": "DynamicContentBundle",
+      "to": "CategoryBundle",
+      "refs": 2,
+      "files": 2,
+      "by_target_layer": {
+        "Entity": 1,
+        "Form": 1
+      }
+    },
+    {
+      "from": "DynamicContentBundle",
+      "to": "ChannelBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 1
+      }
+    },
+    {
+      "from": "DynamicContentBundle",
+      "to": "CoreBundle",
+      "refs": 70,
+      "files": 22,
+      "by_target_layer": {
+        "(root)": 1,
+        "Controller": 5,
+        "DTO": 1,
+        "DependencyInjection": 1,
+        "Entity": 13,
+        "Event": 12,
+        "EventListener": 2,
+        "Factory": 1,
+        "Form": 9,
+        "Helper": 9,
+        "Model": 8,
+        "Security": 4,
+        "Serializer": 1,
+        "Service": 1,
+        "Translation": 1,
+        "Twig": 1
+      },
+      "twig_refs": 34
+    },
+    {
+      "from": "DynamicContentBundle",
+      "to": "EmailBundle",
+      "refs": 4,
+      "files": 4,
+      "by_target_layer": {
+        "EventListener": 2,
+        "Form": 1,
+        "Helper": 1
+      }
+    },
+    {
+      "from": "DynamicContentBundle",
+      "to": "FormBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Helper": 1
+      }
+    },
+    {
+      "from": "DynamicContentBundle",
+      "to": "LeadBundle",
+      "refs": 27,
+      "files": 12,
+      "by_target_layer": {
+        "Entity": 11,
+        "Event": 3,
+        "Exception": 1,
+        "Form": 2,
+        "Helper": 3,
+        "Model": 4,
+        "Segment": 1,
+        "Tracker": 2
+      },
+      "twig_refs": 1
+    },
+    {
+      "from": "DynamicContentBundle",
+      "to": "MauticFocusBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Helper": 1
+      }
+    },
+    {
+      "from": "DynamicContentBundle",
+      "to": "PageBundle",
+      "refs": 6,
+      "files": 3,
+      "by_target_layer": {
+        "Entity": 1,
+        "Event": 1,
+        "Helper": 1,
+        "Model": 3
+      },
+      "twig_refs": 1
+    },
+    {
+      "from": "DynamicContentBundle",
+      "to": "ProjectBundle",
+      "refs": 3,
+      "files": 3,
+      "by_target_layer": {
+        "Entity": 2,
+        "Form": 1
+      }
+    },
+    {
+      "from": "DynamicContentBundle",
+      "to": "ReportBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Model": 1
+      }
+    },
+    {
+      "from": "EmailBundle",
+      "to": "ApiBundle",
+      "refs": 8,
+      "files": 6,
+      "by_target_layer": {
+        "Controller": 1,
+        "Helper": 1,
+        "Model": 2,
+        "Serializer": 4
+      }
+    },
+    {
+      "from": "EmailBundle",
+      "to": "AssetBundle",
+      "refs": 9,
+      "files": 7,
+      "by_target_layer": {
+        "Entity": 4,
+        "Event": 1,
+        "Form": 1,
+        "Model": 3
+      }
+    },
+    {
+      "from": "EmailBundle",
+      "to": "CacheBundle",
+      "refs": 3,
+      "files": 3,
+      "by_target_layer": {
+        "Cache": 3
+      }
+    },
+    {
+      "from": "EmailBundle",
+      "to": "CampaignBundle",
+      "refs": 21,
+      "files": 9,
+      "by_target_layer": {
+        "Entity": 3,
+        "Event": 6,
+        "Executioner": 7,
+        "Form": 4,
+        "Model": 1
+      }
+    },
+    {
+      "from": "EmailBundle",
+      "to": "CategoryBundle",
+      "refs": 9,
+      "files": 7,
+      "by_target_layer": {
+        "Entity": 6,
+        "Form": 1,
+        "Model": 2
+      }
+    },
+    {
+      "from": "EmailBundle",
+      "to": "ChannelBundle",
+      "refs": 10,
+      "files": 7,
+      "by_target_layer": {
+        "Entity": 4,
+        "Event": 4,
+        "Model": 2
+      }
+    },
+    {
+      "from": "EmailBundle",
+      "to": "ConfigBundle",
+      "refs": 4,
+      "files": 2,
+      "by_target_layer": {
+        "Event": 3,
+        "Form": 1
+      }
+    },
+    {
+      "from": "EmailBundle",
+      "to": "CoreBundle",
+      "refs": 236,
+      "files": 87,
+      "by_target_layer": {
+        "(root)": 1,
+        "Command": 1,
+        "Controller": 9,
+        "DTO": 1,
+        "DependencyInjection": 1,
+        "Doctrine": 11,
+        "Entity": 25,
+        "Event": 23,
+        "EventListener": 2,
+        "Exception": 9,
+        "Factory": 2,
+        "Form": 36,
+        "Helper": 79,
+        "Model": 17,
+        "Security": 11,
+        "Serializer": 1,
+        "Service": 2,
+        "Translation": 2,
+        "Twig": 2,
+        "Validator": 1
+      },
+      "twig_refs": 79
+    },
+    {
+      "from": "EmailBundle",
+      "to": "DashboardBundle",
+      "refs": 5,
+      "files": 2,
+      "by_target_layer": {
+        "Entity": 1,
+        "Event": 2,
+        "EventListener": 2
+      }
+    },
+    {
+      "from": "EmailBundle",
+      "to": "DynamicContentBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "DynamicContent": 1,
+        "Model": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "EmailBundle",
+      "to": "FormBundle",
+      "refs": 11,
+      "files": 6,
+      "by_target_layer": {
+        "(root)": 1,
+        "Entity": 5,
+        "Event": 2,
+        "Form": 1,
+        "Model": 2
+      },
+      "twig_refs": 1
+    },
+    {
+      "from": "EmailBundle",
+      "to": "IntegrationsBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Exception": 1,
+        "Helper": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "EmailBundle",
+      "to": "LeadBundle",
+      "refs": 110,
+      "files": 52,
+      "by_target_layer": {
+        "Controller": 3,
+        "DataObject": 2,
+        "Entity": 51,
+        "Event": 6,
+        "Exception": 3,
+        "Form": 11,
+        "Helper": 8,
+        "Model": 14,
+        "Report": 2,
+        "Segment": 1,
+        "Tracker": 6,
+        "Validator": 3
+      }
+    },
+    {
+      "from": "EmailBundle",
+      "to": "MessengerBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Message": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "EmailBundle",
+      "to": "PageBundle",
+      "refs": 29,
+      "files": 14,
+      "by_target_layer": {
+        "(root)": 1,
+        "Entity": 15,
+        "Event": 2,
+        "EventListener": 1,
+        "Exception": 1,
+        "Form": 3,
+        "Model": 6
+      },
+      "twig_refs": 1
+    },
+    {
+      "from": "EmailBundle",
+      "to": "PluginBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Helper": 1,
+        "Integration": 1
+      }
+    },
+    {
+      "from": "EmailBundle",
+      "to": "PointBundle",
+      "refs": 6,
+      "files": 3,
+      "by_target_layer": {
+        "Event": 3,
+        "Model": 3
+      }
+    },
+    {
+      "from": "EmailBundle",
+      "to": "ProjectBundle",
+      "refs": 3,
+      "files": 3,
+      "by_target_layer": {
+        "Entity": 2,
+        "Form": 1
+      },
+      "twig_refs": 2
+    },
+    {
+      "from": "EmailBundle",
+      "to": "ReportBundle",
+      "refs": 6,
+      "files": 3,
+      "by_target_layer": {
+        "Event": 4,
+        "Model": 2
+      }
+    },
+    {
+      "from": "EmailBundle",
+      "to": "StageBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1
+      }
+    },
+    {
+      "from": "EmailBundle",
+      "to": "StatsBundle",
+      "refs": 12,
+      "files": 11,
+      "by_target_layer": {
+        "Aggregate": 10,
+        "Event": 2
+      }
+    },
+    {
+      "from": "EmailBundle",
+      "to": "UserBundle",
+      "refs": 6,
+      "files": 6,
+      "by_target_layer": {
+        "Entity": 1,
+        "Form": 3,
+        "Hash": 1,
+        "Model": 1
+      }
+    },
+    {
+      "from": "EmailBundle",
+      "to": "WebhookBundle",
+      "refs": 3,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 2,
+        "Model": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "FormBundle",
+      "to": "ApiBundle",
+      "refs": 8,
+      "files": 6,
+      "by_target_layer": {
+        "Controller": 2,
+        "Helper": 2,
+        "Serializer": 4
+      }
+    },
+    {
+      "from": "FormBundle",
+      "to": "CacheBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Cache": 1
+      }
+    },
+    {
+      "from": "FormBundle",
+      "to": "CampaignBundle",
+      "refs": 8,
+      "files": 3,
+      "by_target_layer": {
+        "Entity": 1,
+        "Event": 3,
+        "Executioner": 1,
+        "Helper": 1,
+        "Membership": 1,
+        "Model": 1
+      }
+    },
+    {
+      "from": "FormBundle",
+      "to": "CategoryBundle",
+      "refs": 2,
+      "files": 2,
+      "by_target_layer": {
+        "Entity": 1,
+        "Form": 1
+      }
+    },
+    {
+      "from": "FormBundle",
+      "to": "ConfigBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "FormBundle",
+      "to": "CoreBundle",
+      "refs": 209,
+      "files": 65,
+      "by_target_layer": {
+        "(root)": 1,
+        "Controller": 7,
+        "DTO": 3,
+        "DependencyInjection": 1,
+        "Doctrine": 9,
+        "Entity": 17,
+        "Event": 25,
+        "EventListener": 4,
+        "Exception": 5,
+        "Factory": 6,
+        "Form": 26,
+        "Helper": 60,
+        "Model": 12,
+        "Security": 13,
+        "Serializer": 3,
+        "Service": 3,
+        "Translation": 7,
+        "Twig": 6,
+        "Validator": 1
+      },
+      "twig_refs": 87
+    },
+    {
+      "from": "FormBundle",
+      "to": "DashboardBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 1,
+        "EventListener": 1
+      }
+    },
+    {
+      "from": "FormBundle",
+      "to": "EmailBundle",
+      "refs": 4,
+      "files": 4,
+      "by_target_layer": {
+        "Entity": 1,
+        "Event": 1,
+        "Form": 1,
+        "Helper": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "FormBundle",
+      "to": "LeadBundle",
+      "refs": 41,
+      "files": 16,
+      "by_target_layer": {
+        "DataObject": 1,
+        "Deduplicate": 2,
+        "Entity": 14,
+        "Event": 3,
+        "Field": 1,
+        "Form": 1,
+        "Helper": 7,
+        "Model": 8,
+        "Report": 1,
+        "Tracker": 3
+      }
+    },
+    {
+      "from": "FormBundle",
+      "to": "PageBundle",
+      "refs": 10,
+      "files": 8,
+      "by_target_layer": {
+        "Entity": 4,
+        "Event": 2,
+        "Helper": 1,
+        "Model": 3
+      }
+    },
+    {
+      "from": "FormBundle",
+      "to": "PointBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 1,
+        "Model": 1
+      }
+    },
+    {
+      "from": "FormBundle",
+      "to": "ProjectBundle",
+      "refs": 3,
+      "files": 3,
+      "by_target_layer": {
+        "Entity": 2,
+        "Form": 1
+      },
+      "twig_refs": 2
+    },
+    {
+      "from": "FormBundle",
+      "to": "ReportBundle",
+      "refs": 5,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 4,
+        "Helper": 1
+      }
+    },
+    {
+      "from": "FormBundle",
+      "to": "StageBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 2
+      }
+    },
+    {
+      "from": "FormBundle",
+      "to": "UserBundle",
+      "refs": 4,
+      "files": 3,
+      "by_target_layer": {
+        "Entity": 4
+      },
+      "back_edge": true
+    },
+    {
+      "from": "FormBundle",
+      "to": "WebhookBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 1,
+        "Model": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "GrapesJsBuilderBundle",
+      "to": "CoreBundle",
+      "refs": 23,
+      "files": 12,
+      "by_target_layer": {
+        "Controller": 2,
+        "DependencyInjection": 1,
+        "Entity": 1,
+        "Event": 8,
+        "Exception": 2,
+        "Helper": 8,
+        "Model": 1
+      }
+    },
+    {
+      "from": "GrapesJsBuilderBundle",
+      "to": "EmailBundle",
+      "refs": 15,
+      "files": 7,
+      "by_target_layer": {
+        "Entity": 10,
+        "Event": 1,
+        "Helper": 2,
+        "Model": 2
+      }
+    },
+    {
+      "from": "GrapesJsBuilderBundle",
+      "to": "InstallBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Install": 1
+      }
+    },
+    {
+      "from": "GrapesJsBuilderBundle",
+      "to": "IntegrationsBundle",
+      "refs": 8,
+      "files": 5,
+      "by_target_layer": {
+        "Bundle": 1,
+        "Exception": 1,
+        "Helper": 1,
+        "Integration": 5
+      }
+    },
+    {
+      "from": "GrapesJsBuilderBundle",
+      "to": "PageBundle",
+      "refs": 4,
+      "files": 3,
+      "by_target_layer": {
+        "Entity": 3,
+        "Model": 1
+      }
+    },
+    {
+      "from": "GrapesJsBuilderBundle",
+      "to": "PluginBundle",
+      "refs": 3,
+      "files": 2,
+      "by_target_layer": {
+        "Entity": 3
+      }
+    },
+    {
+      "from": "InstallBundle",
+      "to": "CoreBundle",
+      "refs": 33,
+      "files": 12,
+      "by_target_layer": {
+        "Configurator": 8,
+        "Controller": 2,
+        "DependencyInjection": 1,
+        "Doctrine": 4,
+        "Form": 4,
+        "Helper": 9,
+        "Loader": 2,
+        "Release": 2,
+        "Security": 1
+      },
+      "twig_refs": 2
+    },
+    {
+      "from": "InstallBundle",
+      "to": "LeadBundle",
+      "refs": 4,
+      "files": 2,
+      "by_target_layer": {
+        "Entity": 1,
+        "Field": 1,
+        "Model": 2
+      }
+    },
+    {
+      "from": "InstallBundle",
+      "to": "ReportBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1
+      }
+    },
+    {
+      "from": "InstallBundle",
+      "to": "UserBundle",
+      "refs": 5,
+      "files": 3,
+      "by_target_layer": {
+        "Entity": 4,
+        "Form": 1
+      }
+    },
+    {
+      "from": "IntegrationsBundle",
+      "to": "ChannelBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Helper": 1
+      }
+    },
+    {
+      "from": "IntegrationsBundle",
+      "to": "CoreBundle",
+      "refs": 19,
+      "files": 14,
+      "by_target_layer": {
+        "Controller": 4,
+        "DependencyInjection": 1,
+        "Entity": 2,
+        "Event": 4,
+        "Form": 2,
+        "Helper": 2,
+        "Model": 2,
+        "Service": 1,
+        "Twig": 1
+      },
+      "twig_refs": 4
+    },
+    {
+      "from": "IntegrationsBundle",
+      "to": "EmailBundle",
+      "refs": 3,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 3
+      }
+    },
+    {
+      "from": "IntegrationsBundle",
+      "to": "LeadBundle",
+      "refs": 45,
+      "files": 19,
+      "by_target_layer": {
+        "(root)": 1,
+        "DataObject": 1,
+        "Entity": 23,
+        "Event": 5,
+        "Exception": 2,
+        "Field": 7,
+        "Model": 6
+      }
+    },
+    {
+      "from": "IntegrationsBundle",
+      "to": "PluginBundle",
+      "refs": 22,
+      "files": 20,
+      "by_target_layer": {
+        "Bundle": 1,
+        "Controller": 1,
+        "Entity": 18,
+        "Integration": 2
+      }
+    },
+    {
+      "from": "IntegrationsBundle",
+      "to": "UserBundle",
+      "refs": 2,
+      "files": 2,
+      "by_target_layer": {
+        "Entity": 2
+      }
+    },
+    {
+      "from": "LeadBundle",
+      "to": "ApiBundle",
+      "refs": 26,
+      "files": 19,
+      "by_target_layer": {
+        "Controller": 7,
+        "Helper": 7,
+        "Serializer": 12
+      },
+      "back_edge": true
+    },
+    {
+      "from": "LeadBundle",
+      "to": "AssetBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Model": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "LeadBundle",
+      "to": "CacheBundle",
+      "refs": 5,
+      "files": 5,
+      "by_target_layer": {
+        "Cache": 5
+      }
+    },
+    {
+      "from": "LeadBundle",
+      "to": "CampaignBundle",
+      "refs": 30,
+      "files": 15,
+      "by_target_layer": {
+        "Entity": 8,
+        "Event": 10,
+        "EventCollector": 1,
+        "Form": 1,
+        "Helper": 2,
+        "Membership": 2,
+        "Model": 6
+      },
+      "back_edge": true
+    },
+    {
+      "from": "LeadBundle",
+      "to": "CategoryBundle",
+      "refs": 13,
+      "files": 11,
+      "by_target_layer": {
+        "Entity": 8,
+        "Form": 1,
+        "Model": 4
+      },
+      "back_edge": true
+    },
+    {
+      "from": "LeadBundle",
+      "to": "ChannelBundle",
+      "refs": 4,
+      "files": 4,
+      "by_target_layer": {
+        "Entity": 1,
+        "Helper": 3
+      },
+      "back_edge": true
+    },
+    {
+      "from": "LeadBundle",
+      "to": "ConfigBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "LeadBundle",
+      "to": "CoreBundle",
+      "refs": 558,
+      "files": 234,
+      "by_target_layer": {
+        "Cache": 12,
+        "Command": 3,
+        "Controller": 14,
+        "DTO": 1,
+        "DependencyInjection": 1,
+        "Doctrine": 19,
+        "Entity": 54,
+        "Event": 54,
+        "EventListener": 4,
+        "Exception": 23,
+        "Factory": 11,
+        "Form": 66,
+        "Helper": 201,
+        "Model": 31,
+        "ProcessSignal": 4,
+        "Security": 23,
+        "Serializer": 2,
+        "Service": 5,
+        "Translation": 21,
+        "Twig": 9
+      },
+      "twig_refs": 235
+    },
+    {
+      "from": "LeadBundle",
+      "to": "DashboardBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 1,
+        "EventListener": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "LeadBundle",
+      "to": "DynamicContentBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "LeadBundle",
+      "to": "EmailBundle",
+      "refs": 34,
+      "files": 18,
+      "by_target_layer": {
+        "Entity": 11,
+        "Event": 7,
+        "Exception": 1,
+        "Form": 1,
+        "Helper": 9,
+        "Model": 5
+      },
+      "back_edge": true
+    },
+    {
+      "from": "LeadBundle",
+      "to": "FormBundle",
+      "refs": 15,
+      "files": 5,
+      "by_target_layer": {
+        "(root)": 1,
+        "Crate": 2,
+        "Entity": 4,
+        "Event": 5,
+        "Form": 1,
+        "Helper": 1,
+        "Model": 1
+      },
+      "twig_refs": 3,
+      "back_edge": true
+    },
+    {
+      "from": "LeadBundle",
+      "to": "NotificationBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "LeadBundle",
+      "to": "PageBundle",
+      "refs": 4,
+      "files": 4,
+      "by_target_layer": {
+        "Entity": 1,
+        "Event": 2,
+        "Form": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "LeadBundle",
+      "to": "PluginBundle",
+      "refs": 5,
+      "files": 4,
+      "by_target_layer": {
+        "Entity": 1,
+        "Helper": 3,
+        "Model": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "LeadBundle",
+      "to": "PointBundle",
+      "refs": 21,
+      "files": 14,
+      "by_target_layer": {
+        "(root)": 1,
+        "Entity": 10,
+        "Event": 2,
+        "Form": 3,
+        "Model": 5
+      },
+      "back_edge": true
+    },
+    {
+      "from": "LeadBundle",
+      "to": "ProjectBundle",
+      "refs": 6,
+      "files": 6,
+      "by_target_layer": {
+        "Entity": 4,
+        "Form": 2
+      },
+      "twig_refs": 4,
+      "back_edge": true
+    },
+    {
+      "from": "LeadBundle",
+      "to": "ReportBundle",
+      "refs": 22,
+      "files": 10,
+      "by_target_layer": {
+        "Entity": 2,
+        "Event": 19,
+        "Model": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "LeadBundle",
+      "to": "SmsBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "(root)": 1,
+        "Event": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "LeadBundle",
+      "to": "StageBundle",
+      "refs": 13,
+      "files": 10,
+      "by_target_layer": {
+        "Entity": 7,
+        "Form": 2,
+        "Model": 4
+      },
+      "back_edge": true
+    },
+    {
+      "from": "LeadBundle",
+      "to": "UserBundle",
+      "refs": 39,
+      "files": 28,
+      "by_target_layer": {
+        "Entity": 27,
+        "Form": 5,
+        "Model": 5,
+        "Security": 2
+      },
+      "back_edge": true
+    },
+    {
+      "from": "LeadBundle",
+      "to": "WebhookBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 1,
+        "Model": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "MarketplaceBundle",
+      "to": "CampaignBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1
+      }
+    },
+    {
+      "from": "MarketplaceBundle",
+      "to": "CoreBundle",
+      "refs": 19,
+      "files": 13,
+      "by_target_layer": {
+        "Controller": 6,
+        "DependencyInjection": 1,
+        "Event": 3,
+        "Helper": 8,
+        "Security": 1
+      },
+      "twig_refs": 24
+    },
+    {
+      "from": "MarketplaceBundle",
+      "to": "PluginBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Bundle": 1
+      }
+    },
+    {
+      "from": "MarketplaceBundle",
+      "to": "UserBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1,
+        "Model": 1
+      }
+    },
+    {
+      "from": "MauticCloudStorageBundle",
+      "to": "AssetBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "(root)": 1,
+        "Event": 1
+      }
+    },
+    {
+      "from": "MauticCloudStorageBundle",
+      "to": "CoreBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "DependencyInjection": 1
+      }
+    },
+    {
+      "from": "MauticCloudStorageBundle",
+      "to": "PluginBundle",
+      "refs": 2,
+      "files": 2,
+      "by_target_layer": {
+        "Bundle": 1,
+        "Integration": 1
+      }
+    },
+    {
+      "from": "MauticCrmBundle",
+      "to": "CoreBundle",
+      "refs": 11,
+      "files": 6,
+      "by_target_layer": {
+        "Controller": 1,
+        "DependencyInjection": 1,
+        "Entity": 4,
+        "Form": 2,
+        "Helper": 3
+      }
+    },
+    {
+      "from": "MauticCrmBundle",
+      "to": "EmailBundle",
+      "refs": 2,
+      "files": 2,
+      "by_target_layer": {
+        "Helper": 2
+      }
+    },
+    {
+      "from": "MauticCrmBundle",
+      "to": "FormBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1
+      }
+    },
+    {
+      "from": "MauticCrmBundle",
+      "to": "LeadBundle",
+      "refs": 26,
+      "files": 9,
+      "by_target_layer": {
+        "DataObject": 2,
+        "Entity": 19,
+        "Event": 2,
+        "Helper": 1,
+        "Model": 2
+      }
+    },
+    {
+      "from": "MauticCrmBundle",
+      "to": "PluginBundle",
+      "refs": 28,
+      "files": 19,
+      "by_target_layer": {
+        "Bundle": 2,
+        "Entity": 8,
+        "Event": 1,
+        "Exception": 13,
+        "Helper": 2,
+        "Integration": 2
+      }
+    },
+    {
+      "from": "MauticCrmBundle",
+      "to": "StageBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 2
+      }
+    },
+    {
+      "from": "MauticCrmBundle",
+      "to": "UserBundle",
+      "refs": 5,
+      "files": 3,
+      "by_target_layer": {
+        "Entity": 4,
+        "Model": 1
+      }
+    },
+    {
+      "from": "MauticEmailMarketingBundle",
+      "to": "CacheBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Cache": 1
+      }
+    },
+    {
+      "from": "MauticEmailMarketingBundle",
+      "to": "CoreBundle",
+      "refs": 3,
+      "files": 3,
+      "by_target_layer": {
+        "DependencyInjection": 1,
+        "Form": 2
+      }
+    },
+    {
+      "from": "MauticEmailMarketingBundle",
+      "to": "IntegrationsBundle",
+      "refs": 23,
+      "files": 7,
+      "by_target_layer": {
+        "Exception": 4,
+        "Helper": 1,
+        "Integration": 18
+      }
+    },
+    {
+      "from": "MauticEmailMarketingBundle",
+      "to": "LeadBundle",
+      "refs": 7,
+      "files": 5,
+      "by_target_layer": {
+        "Entity": 5,
+        "Field": 1,
+        "Model": 1
+      }
+    },
+    {
+      "from": "MauticEmailMarketingBundle",
+      "to": "PluginBundle",
+      "refs": 2,
+      "files": 2,
+      "by_target_layer": {
+        "Bundle": 1,
+        "Helper": 1
+      }
+    },
+    {
+      "from": "MauticFocusBundle",
+      "to": "ApiBundle",
+      "refs": 3,
+      "files": 2,
+      "by_target_layer": {
+        "Controller": 1,
+        "Helper": 1,
+        "Serializer": 1
+      }
+    },
+    {
+      "from": "MauticFocusBundle",
+      "to": "AssetBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Helper": 1
+      }
+    },
+    {
+      "from": "MauticFocusBundle",
+      "to": "CacheBundle",
+      "refs": 2,
+      "files": 2,
+      "by_target_layer": {
+        "Cache": 2
+      }
+    },
+    {
+      "from": "MauticFocusBundle",
+      "to": "CampaignBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 2
+      }
+    },
+    {
+      "from": "MauticFocusBundle",
+      "to": "CategoryBundle",
+      "refs": 2,
+      "files": 2,
+      "by_target_layer": {
+        "Entity": 1,
+        "Form": 1
+      }
+    },
+    {
+      "from": "MauticFocusBundle",
+      "to": "CoreBundle",
+      "refs": 59,
+      "files": 23,
+      "by_target_layer": {
+        "Controller": 4,
+        "DTO": 2,
+        "DependencyInjection": 1,
+        "Entity": 6,
+        "Event": 5,
+        "EventListener": 1,
+        "Factory": 1,
+        "Form": 11,
+        "Helper": 14,
+        "Model": 3,
+        "Security": 7,
+        "Service": 1,
+        "Translation": 3
+      },
+      "twig_refs": 45
+    },
+    {
+      "from": "MauticFocusBundle",
+      "to": "EmailBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Form": 1
+      }
+    },
+    {
+      "from": "MauticFocusBundle",
+      "to": "FormBundle",
+      "refs": 8,
+      "files": 5,
+      "by_target_layer": {
+        "Entity": 4,
+        "Event": 1,
+        "Form": 1,
+        "Model": 1,
+        "ProgressiveProfiling": 1
+      },
+      "twig_refs": 2
+    },
+    {
+      "from": "MauticFocusBundle",
+      "to": "LeadBundle",
+      "refs": 9,
+      "files": 6,
+      "by_target_layer": {
+        "Entity": 4,
+        "Event": 1,
+        "Helper": 1,
+        "Model": 1,
+        "Tracker": 2
+      }
+    },
+    {
+      "from": "MauticFocusBundle",
+      "to": "PageBundle",
+      "refs": 10,
+      "files": 6,
+      "by_target_layer": {
+        "Entity": 2,
+        "Event": 3,
+        "Helper": 2,
+        "Model": 3
+      },
+      "twig_refs": 1
+    },
+    {
+      "from": "MauticFocusBundle",
+      "to": "PluginBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Bundle": 1
+      }
+    },
+    {
+      "from": "MauticFocusBundle",
+      "to": "ProjectBundle",
+      "refs": 3,
+      "files": 3,
+      "by_target_layer": {
+        "Entity": 2,
+        "Form": 1
+      },
+      "twig_refs": 2
+    },
+    {
+      "from": "MauticFocusBundle",
+      "to": "ReportBundle",
+      "refs": 3,
+      "files": 2,
+      "by_target_layer": {
+        "Event": 3
+      }
+    },
+    {
+      "from": "MauticFullContactBundle",
+      "to": "CoreBundle",
+      "refs": 12,
+      "files": 8,
+      "by_target_layer": {
+        "DependencyInjection": 1,
+        "Event": 2,
+        "Form": 5,
+        "Helper": 2,
+        "Model": 1,
+        "Twig": 1
+      }
+    },
+    {
+      "from": "MauticFullContactBundle",
+      "to": "FormBundle",
+      "refs": 2,
+      "files": 2,
+      "by_target_layer": {
+        "Controller": 2
+      }
+    },
+    {
+      "from": "MauticFullContactBundle",
+      "to": "LeadBundle",
+      "refs": 21,
+      "files": 5,
+      "by_target_layer": {
+        "Entity": 13,
+        "Event": 2,
+        "Model": 6
+      }
+    },
+    {
+      "from": "MauticFullContactBundle",
+      "to": "PluginBundle",
+      "refs": 4,
+      "files": 4,
+      "by_target_layer": {
+        "Bundle": 1,
+        "Helper": 2,
+        "Integration": 1
+      }
+    },
+    {
+      "from": "MauticFullContactBundle",
+      "to": "UserBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1,
+        "Model": 1
+      }
+    },
+    {
+      "from": "MauticGmailBundle",
+      "to": "CoreBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "DependencyInjection": 1
+      }
+    },
+    {
+      "from": "MauticGmailBundle",
+      "to": "IntegrationsBundle",
+      "refs": 4,
+      "files": 2,
+      "by_target_layer": {
+        "Integration": 4
+      }
+    },
+    {
+      "from": "MauticGmailBundle",
+      "to": "PluginBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Bundle": 1
+      }
+    },
+    {
+      "from": "MauticOutlookBundle",
+      "to": "CoreBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "DependencyInjection": 1
+      }
+    },
+    {
+      "from": "MauticOutlookBundle",
+      "to": "IntegrationsBundle",
+      "refs": 4,
+      "files": 2,
+      "by_target_layer": {
+        "Integration": 4
+      }
+    },
+    {
+      "from": "MauticOutlookBundle",
+      "to": "PluginBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Bundle": 1
+      }
+    },
+    {
+      "from": "MauticTagManagerBundle",
+      "to": "CampaignBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Model": 1
+      }
+    },
+    {
+      "from": "MauticTagManagerBundle",
+      "to": "CoreBundle",
+      "refs": 14,
+      "files": 10,
+      "by_target_layer": {
+        "Controller": 2,
+        "DTO": 1,
+        "DependencyInjection": 1,
+        "Event": 1,
+        "Form": 4,
+        "Helper": 2,
+        "Model": 1,
+        "Security": 1,
+        "Service": 1
+      },
+      "twig_refs": 22
+    },
+    {
+      "from": "MauticTagManagerBundle",
+      "to": "FormBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Model": 1
+      }
+    },
+    {
+      "from": "MauticTagManagerBundle",
+      "to": "IntegrationsBundle",
+      "refs": 3,
+      "files": 2,
+      "by_target_layer": {
+        "Integration": 3
+      }
+    },
+    {
+      "from": "MauticTagManagerBundle",
+      "to": "LeadBundle",
+      "refs": 12,
+      "files": 8,
+      "by_target_layer": {
+        "Entity": 8,
+        "Form": 1,
+        "Model": 3
+      }
+    },
+    {
+      "from": "MauticTagManagerBundle",
+      "to": "PluginBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Bundle": 1
+      }
+    },
+    {
+      "from": "MauticTagManagerBundle",
+      "to": "PointBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Model": 1
+      }
+    },
+    {
+      "from": "MauticTagManagerBundle",
+      "to": "ReportBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Model": 1
+      }
+    },
+    {
+      "from": "MauticZapierBundle",
+      "to": "CoreBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "DependencyInjection": 1
+      }
+    },
+    {
+      "from": "MauticZapierBundle",
+      "to": "PluginBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Bundle": 1
+      }
+    },
+    {
+      "from": "MessengerBundle",
+      "to": "ConfigBundle",
+      "refs": 2,
+      "files": 2,
+      "by_target_layer": {
+        "Event": 1,
+        "Form": 1
+      }
+    },
+    {
+      "from": "MessengerBundle",
+      "to": "CoreBundle",
+      "refs": 6,
+      "files": 6,
+      "by_target_layer": {
+        "Controller": 1,
+        "Helper": 5
+      }
+    },
+    {
+      "from": "MessengerBundle",
+      "to": "EmailBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Model": 1
+      }
+    },
+    {
+      "from": "MessengerBundle",
+      "to": "LeadBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1
+      }
+    },
+    {
+      "from": "MessengerBundle",
+      "to": "PageBundle",
+      "refs": 5,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 4,
+        "Model": 1
+      }
+    },
+    {
+      "from": "MessengerBundle",
+      "to": "ReportBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Model": 1
+      }
+    },
+    {
+      "from": "NotificationBundle",
+      "to": "ApiBundle",
+      "refs": 4,
+      "files": 3,
+      "by_target_layer": {
+        "Controller": 1,
+        "Helper": 1,
+        "Serializer": 2
+      }
+    },
+    {
+      "from": "NotificationBundle",
+      "to": "AssetBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Helper": 1
+      }
+    },
+    {
+      "from": "NotificationBundle",
+      "to": "CampaignBundle",
+      "refs": 5,
+      "files": 2,
+      "by_target_layer": {
+        "Entity": 1,
+        "Event": 4
+      }
+    },
+    {
+      "from": "NotificationBundle",
+      "to": "CategoryBundle",
+      "refs": 3,
+      "files": 3,
+      "by_target_layer": {
+        "Entity": 1,
+        "Form": 2
+      }
+    },
+    {
+      "from": "NotificationBundle",
+      "to": "ChannelBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 1,
+        "Model": 1
+      }
+    },
+    {
+      "from": "NotificationBundle",
+      "to": "ConfigBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 1
+      }
+    },
+    {
+      "from": "NotificationBundle",
+      "to": "CoreBundle",
+      "refs": 76,
+      "files": 30,
+      "by_target_layer": {
+        "(root)": 1,
+        "Controller": 7,
+        "DTO": 1,
+        "DependencyInjection": 1,
+        "Doctrine": 1,
+        "Entity": 10,
+        "Event": 8,
+        "EventListener": 1,
+        "Factory": 3,
+        "Form": 20,
+        "Helper": 9,
+        "Model": 7,
+        "Security": 3,
+        "Service": 1,
+        "Translation": 1,
+        "Twig": 2
+      },
+      "twig_refs": 60
+    },
+    {
+      "from": "NotificationBundle",
+      "to": "EmailBundle",
+      "refs": 3,
+      "files": 3,
+      "by_target_layer": {
+        "Form": 2,
+        "Validator": 1
+      }
+    },
+    {
+      "from": "NotificationBundle",
+      "to": "IntegrationsBundle",
+      "refs": 8,
+      "files": 3,
+      "by_target_layer": {
+        "Exception": 1,
+        "Helper": 1,
+        "Integration": 6
+      }
+    },
+    {
+      "from": "NotificationBundle",
+      "to": "LeadBundle",
+      "refs": 20,
+      "files": 13,
+      "by_target_layer": {
+        "Controller": 2,
+        "Entity": 12,
+        "Form": 1,
+        "Helper": 1,
+        "Model": 3,
+        "Tracker": 1
+      }
+    },
+    {
+      "from": "NotificationBundle",
+      "to": "PageBundle",
+      "refs": 9,
+      "files": 6,
+      "by_target_layer": {
+        "Entity": 2,
+        "Event": 2,
+        "Helper": 1,
+        "Model": 4
+      },
+      "twig_refs": 2
+    },
+    {
+      "from": "NotificationBundle",
+      "to": "PluginBundle",
+      "refs": 2,
+      "files": 2,
+      "by_target_layer": {
+        "Helper": 2
+      }
+    },
+    {
+      "from": "NotificationBundle",
+      "to": "ReportBundle",
+      "refs": 4,
+      "files": 2,
+      "by_target_layer": {
+        "Event": 3,
+        "Model": 1
+      }
+    },
+    {
+      "from": "PageBundle",
+      "to": "ApiBundle",
+      "refs": 7,
+      "files": 6,
+      "by_target_layer": {
+        "Controller": 1,
+        "Helper": 1,
+        "Serializer": 5
+      }
+    },
+    {
+      "from": "PageBundle",
+      "to": "AssetBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "PageBundle",
+      "to": "CacheBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Cache": 1
+      }
+    },
+    {
+      "from": "PageBundle",
+      "to": "CampaignBundle",
+      "refs": 4,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 3,
+        "Executioner": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "PageBundle",
+      "to": "CategoryBundle",
+      "refs": 5,
+      "files": 4,
+      "by_target_layer": {
+        "Entity": 4,
+        "Form": 1
+      }
+    },
+    {
+      "from": "PageBundle",
+      "to": "ConfigBundle",
+      "refs": 3,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 3
+      },
+      "back_edge": true
+    },
+    {
+      "from": "PageBundle",
+      "to": "CoreBundle",
+      "refs": 155,
+      "files": 51,
+      "by_target_layer": {
+        "(root)": 1,
+        "Controller": 6,
+        "DTO": 2,
+        "DependencyInjection": 1,
+        "Doctrine": 1,
+        "Entity": 23,
+        "Event": 18,
+        "EventListener": 3,
+        "Exception": 2,
+        "Factory": 3,
+        "Form": 13,
+        "Helper": 50,
+        "Model": 13,
+        "Security": 10,
+        "Serializer": 1,
+        "Service": 1,
+        "Shortener": 1,
+        "Translation": 2,
+        "Twig": 3,
+        "Validator": 1
+      },
+      "twig_refs": 61
+    },
+    {
+      "from": "PageBundle",
+      "to": "DashboardBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 1,
+        "EventListener": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "PageBundle",
+      "to": "EmailBundle",
+      "refs": 11,
+      "files": 6,
+      "by_target_layer": {
+        "Entity": 4,
+        "Event": 3,
+        "Helper": 4
+      },
+      "back_edge": true
+    },
+    {
+      "from": "PageBundle",
+      "to": "FormBundle",
+      "refs": 2,
+      "files": 2,
+      "by_target_layer": {
+        "Entity": 1,
+        "Model": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "PageBundle",
+      "to": "LeadBundle",
+      "refs": 49,
+      "files": 19,
+      "by_target_layer": {
+        "DataObject": 1,
+        "Entity": 25,
+        "Event": 4,
+        "Form": 1,
+        "Helper": 4,
+        "Model": 5,
+        "Report": 1,
+        "Tracker": 8
+      }
+    },
+    {
+      "from": "PageBundle",
+      "to": "MessengerBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Message": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "PageBundle",
+      "to": "PluginBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Helper": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "PageBundle",
+      "to": "PointBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 1,
+        "Model": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "PageBundle",
+      "to": "ProjectBundle",
+      "refs": 3,
+      "files": 3,
+      "by_target_layer": {
+        "Entity": 2,
+        "Form": 1
+      },
+      "twig_refs": 2,
+      "back_edge": true
+    },
+    {
+      "from": "PageBundle",
+      "to": "ReportBundle",
+      "refs": 4,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 4
+      },
+      "back_edge": true
+    },
+    {
+      "from": "PageBundle",
+      "to": "UserBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "PageBundle",
+      "to": "WebhookBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 1,
+        "Model": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "PluginBundle",
+      "to": "CacheBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Cache": 1
+      }
+    },
+    {
+      "from": "PluginBundle",
+      "to": "CampaignBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 2
+      }
+    },
+    {
+      "from": "PluginBundle",
+      "to": "CoreBundle",
+      "refs": 37,
+      "files": 20,
+      "by_target_layer": {
+        "Cache": 3,
+        "Controller": 3,
+        "DependencyInjection": 1,
+        "Doctrine": 1,
+        "Entity": 10,
+        "Event": 2,
+        "Form": 4,
+        "Helper": 9,
+        "Model": 3,
+        "Security": 1
+      },
+      "twig_refs": 11
+    },
+    {
+      "from": "PluginBundle",
+      "to": "FormBundle",
+      "refs": 3,
+      "files": 1,
+      "by_target_layer": {
+        "(root)": 1,
+        "Event": 2
+      },
+      "twig_refs": 1,
+      "back_edge": true
+    },
+    {
+      "from": "PluginBundle",
+      "to": "IntegrationsBundle",
+      "refs": 7,
+      "files": 4,
+      "by_target_layer": {
+        "Exception": 2,
+        "Helper": 1,
+        "Integration": 3,
+        "Migration": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "PluginBundle",
+      "to": "LeadBundle",
+      "refs": 21,
+      "files": 7,
+      "by_target_layer": {
+        "DataObject": 1,
+        "Entity": 11,
+        "Event": 2,
+        "Field": 2,
+        "Helper": 1,
+        "Model": 4
+      }
+    },
+    {
+      "from": "PluginBundle",
+      "to": "PointBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "PluginBundle",
+      "to": "UserBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 2
+      },
+      "back_edge": true
+    },
+    {
+      "from": "PointBundle",
+      "to": "ApiBundle",
+      "refs": 14,
+      "files": 10,
+      "by_target_layer": {
+        "Controller": 4,
+        "Helper": 4,
+        "Serializer": 6
+      }
+    },
+    {
+      "from": "PointBundle",
+      "to": "CategoryBundle",
+      "refs": 6,
+      "files": 6,
+      "by_target_layer": {
+        "Entity": 3,
+        "Form": 3
+      }
+    },
+    {
+      "from": "PointBundle",
+      "to": "CoreBundle",
+      "refs": 146,
+      "files": 50,
+      "by_target_layer": {
+        "(root)": 1,
+        "Controller": 8,
+        "DTO": 1,
+        "DependencyInjection": 1,
+        "Entity": 28,
+        "Event": 10,
+        "EventListener": 2,
+        "Factory": 6,
+        "Form": 24,
+        "Helper": 35,
+        "Model": 11,
+        "Security": 11,
+        "Serializer": 1,
+        "Service": 1,
+        "Translation": 6
+      },
+      "twig_refs": 84
+    },
+    {
+      "from": "PointBundle",
+      "to": "DashboardBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 1,
+        "EventListener": 1
+      }
+    },
+    {
+      "from": "PointBundle",
+      "to": "LeadBundle",
+      "refs": 32,
+      "files": 17,
+      "by_target_layer": {
+        "Controller": 1,
+        "Entity": 14,
+        "Event": 6,
+        "Field": 1,
+        "Model": 5,
+        "Provider": 1,
+        "Report": 1,
+        "Segment": 1,
+        "Tracker": 2
+      }
+    },
+    {
+      "from": "PointBundle",
+      "to": "ProjectBundle",
+      "refs": 8,
+      "files": 7,
+      "by_target_layer": {
+        "DTO": 1,
+        "Entity": 4,
+        "Event": 1,
+        "Form": 2
+      }
+    },
+    {
+      "from": "PointBundle",
+      "to": "ReportBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 2
+      }
+    },
+    {
+      "from": "ProjectBundle",
+      "to": "ApiBundle",
+      "refs": 6,
+      "files": 4,
+      "by_target_layer": {
+        "Controller": 1,
+        "Event": 1,
+        "Helper": 1,
+        "Serializer": 3
+      }
+    },
+    {
+      "from": "ProjectBundle",
+      "to": "AssetBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "ProjectBundle",
+      "to": "CampaignBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1
+      }
+    },
+    {
+      "from": "ProjectBundle",
+      "to": "ChannelBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "ProjectBundle",
+      "to": "CoreBundle",
+      "refs": 30,
+      "files": 15,
+      "by_target_layer": {
+        "Controller": 3,
+        "DependencyInjection": 1,
+        "Entity": 6,
+        "Factory": 2,
+        "Form": 3,
+        "Helper": 4,
+        "Model": 4,
+        "Security": 6,
+        "Translation": 1
+      },
+      "twig_refs": 23
+    },
+    {
+      "from": "ProjectBundle",
+      "to": "DynamicContentBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "ProjectBundle",
+      "to": "EmailBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "ProjectBundle",
+      "to": "FormBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "ProjectBundle",
+      "to": "LeadBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 2
+      }
+    },
+    {
+      "from": "ProjectBundle",
+      "to": "MauticFocusBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "ProjectBundle",
+      "to": "PageBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1
+      }
+    },
+    {
+      "from": "ProjectBundle",
+      "to": "PointBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 2
+      },
+      "back_edge": true
+    },
+    {
+      "from": "ProjectBundle",
+      "to": "SmsBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "ProjectBundle",
+      "to": "StageBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "ProjectBundle",
+      "to": "UserBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Form": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "ReportBundle",
+      "to": "ApiBundle",
+      "refs": 3,
+      "files": 2,
+      "by_target_layer": {
+        "Controller": 1,
+        "Helper": 1,
+        "Serializer": 1
+      }
+    },
+    {
+      "from": "ReportBundle",
+      "to": "ChannelBundle",
+      "refs": 5,
+      "files": 5,
+      "by_target_layer": {
+        "Helper": 5
+      },
+      "back_edge": true
+    },
+    {
+      "from": "ReportBundle",
+      "to": "ConfigBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "ReportBundle",
+      "to": "CoreBundle",
+      "refs": 85,
+      "files": 38,
+      "by_target_layer": {
+        "(root)": 1,
+        "Controller": 3,
+        "DTO": 1,
+        "DependencyInjection": 1,
+        "Doctrine": 8,
+        "Entity": 6,
+        "Event": 6,
+        "EventListener": 1,
+        "Exception": 3,
+        "Factory": 2,
+        "Form": 10,
+        "Helper": 27,
+        "Model": 3,
+        "Security": 6,
+        "Service": 2,
+        "Translation": 2,
+        "Twig": 3
+      },
+      "twig_refs": 35
+    },
+    {
+      "from": "ReportBundle",
+      "to": "DashboardBundle",
+      "refs": 3,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1,
+        "Event": 1,
+        "EventListener": 1
+      }
+    },
+    {
+      "from": "ReportBundle",
+      "to": "EmailBundle",
+      "refs": 3,
+      "files": 2,
+      "by_target_layer": {
+        "(root)": 1,
+        "Helper": 1,
+        "Validator": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "ReportBundle",
+      "to": "LeadBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Model": 1
+      }
+    },
+    {
+      "from": "ReportBundle",
+      "to": "UserBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Form": 1
+      },
+      "back_edge": true
+    },
+    {
+      "from": "SmsBundle",
+      "to": "ApiBundle",
+      "refs": 4,
+      "files": 3,
+      "by_target_layer": {
+        "Controller": 1,
+        "Helper": 1,
+        "Serializer": 2
+      }
+    },
+    {
+      "from": "SmsBundle",
+      "to": "AssetBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Helper": 1
+      }
+    },
+    {
+      "from": "SmsBundle",
+      "to": "CacheBundle",
+      "refs": 2,
+      "files": 2,
+      "by_target_layer": {
+        "Cache": 2
+      }
+    },
+    {
+      "from": "SmsBundle",
+      "to": "CampaignBundle",
+      "refs": 13,
+      "files": 4,
+      "by_target_layer": {
+        "Entity": 1,
+        "Event": 4,
+        "Executioner": 8
+      }
+    },
+    {
+      "from": "SmsBundle",
+      "to": "CategoryBundle",
+      "refs": 2,
+      "files": 2,
+      "by_target_layer": {
+        "Entity": 1,
+        "Form": 1
+      }
+    },
+    {
+      "from": "SmsBundle",
+      "to": "ChannelBundle",
+      "refs": 9,
+      "files": 6,
+      "by_target_layer": {
+        "Entity": 3,
+        "Event": 4,
+        "Model": 2
+      }
+    },
+    {
+      "from": "SmsBundle",
+      "to": "ConfigBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 1
+      }
+    },
+    {
+      "from": "SmsBundle",
+      "to": "CoreBundle",
+      "refs": 64,
+      "files": 21,
+      "by_target_layer": {
+        "(root)": 1,
+        "Controller": 3,
+        "DTO": 1,
+        "DependencyInjection": 1,
+        "Entity": 9,
+        "Event": 6,
+        "EventListener": 1,
+        "Factory": 2,
+        "Form": 10,
+        "Helper": 15,
+        "Model": 6,
+        "Security": 4,
+        "Service": 1,
+        "Translation": 2,
+        "Twig": 1,
+        "Validator": 1
+      },
+      "twig_refs": 35
+    },
+    {
+      "from": "SmsBundle",
+      "to": "EmailBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Model": 1
+      }
+    },
+    {
+      "from": "SmsBundle",
+      "to": "LeadBundle",
+      "refs": 44,
+      "files": 29,
+      "by_target_layer": {
+        "Controller": 2,
+        "Entity": 30,
+        "Event": 3,
+        "EventListener": 1,
+        "Form": 2,
+        "Helper": 1,
+        "Model": 4,
+        "Tracker": 1
+      }
+    },
+    {
+      "from": "SmsBundle",
+      "to": "PageBundle",
+      "refs": 4,
+      "files": 2,
+      "by_target_layer": {
+        "Entity": 1,
+        "Helper": 1,
+        "Model": 2
+      },
+      "twig_refs": 1
+    },
+    {
+      "from": "SmsBundle",
+      "to": "PluginBundle",
+      "refs": 4,
+      "files": 4,
+      "by_target_layer": {
+        "Bundle": 1,
+        "Helper": 2,
+        "Integration": 1
+      }
+    },
+    {
+      "from": "SmsBundle",
+      "to": "ProjectBundle",
+      "refs": 3,
+      "files": 3,
+      "by_target_layer": {
+        "Entity": 2,
+        "Form": 1
+      },
+      "twig_refs": 2
+    },
+    {
+      "from": "SmsBundle",
+      "to": "ReportBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Model": 1
+      }
+    },
+    {
+      "from": "SmsBundle",
+      "to": "WebhookBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 1,
+        "Model": 1
+      }
+    },
+    {
+      "from": "StageBundle",
+      "to": "ApiBundle",
+      "refs": 3,
+      "files": 2,
+      "by_target_layer": {
+        "Controller": 1,
+        "Helper": 1,
+        "Serializer": 1
+      }
+    },
+    {
+      "from": "StageBundle",
+      "to": "CampaignBundle",
+      "refs": 3,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 1,
+        "Event": 2
+      }
+    },
+    {
+      "from": "StageBundle",
+      "to": "CategoryBundle",
+      "refs": 2,
+      "files": 2,
+      "by_target_layer": {
+        "Entity": 1,
+        "Form": 1
+      }
+    },
+    {
+      "from": "StageBundle",
+      "to": "CoreBundle",
+      "refs": 47,
+      "files": 17,
+      "by_target_layer": {
+        "(root)": 1,
+        "Controller": 3,
+        "DTO": 1,
+        "DependencyInjection": 1,
+        "Entity": 7,
+        "Event": 4,
+        "EventListener": 1,
+        "Factory": 2,
+        "Form": 8,
+        "Helper": 9,
+        "Model": 3,
+        "Security": 5,
+        "Service": 1,
+        "Translation": 1
+      },
+      "twig_refs": 19
+    },
+    {
+      "from": "StageBundle",
+      "to": "DashboardBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 1,
+        "EventListener": 1
+      }
+    },
+    {
+      "from": "StageBundle",
+      "to": "LeadBundle",
+      "refs": 11,
+      "files": 6,
+      "by_target_layer": {
+        "Controller": 1,
+        "Entity": 4,
+        "Event": 3,
+        "Model": 3
+      }
+    },
+    {
+      "from": "StageBundle",
+      "to": "ProjectBundle",
+      "refs": 5,
+      "files": 4,
+      "by_target_layer": {
+        "DTO": 1,
+        "Entity": 2,
+        "Event": 1,
+        "Form": 1
+      }
+    },
+    {
+      "from": "StatsBundle",
+      "to": "CoreBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "DependencyInjection": 1
+      }
+    },
+    {
+      "from": "UserBundle",
+      "to": "ApiBundle",
+      "refs": 9,
+      "files": 6,
+      "by_target_layer": {
+        "Controller": 3,
+        "Entity": 2,
+        "Helper": 2,
+        "Serializer": 2
+      }
+    },
+    {
+      "from": "UserBundle",
+      "to": "CacheBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Cache": 1
+      }
+    },
+    {
+      "from": "UserBundle",
+      "to": "ConfigBundle",
+      "refs": 5,
+      "files": 2,
+      "by_target_layer": {
+        "Event": 4,
+        "Form": 1
+      }
+    },
+    {
+      "from": "UserBundle",
+      "to": "CoreBundle",
+      "refs": 107,
+      "files": 44,
+      "by_target_layer": {
+        "(root)": 1,
+        "Cache": 4,
+        "Controller": 5,
+        "DTO": 1,
+        "DependencyInjection": 1,
+        "Entity": 19,
+        "Event": 8,
+        "Factory": 4,
+        "Form": 13,
+        "Helper": 29,
+        "Model": 9,
+        "Security": 7,
+        "Service": 3,
+        "Translation": 3
+      },
+      "twig_refs": 49
+    },
+    {
+      "from": "UserBundle",
+      "to": "EmailBundle",
+      "refs": 2,
+      "files": 2,
+      "by_target_layer": {
+        "Helper": 2
+      },
+      "back_edge": true
+    },
+    {
+      "from": "UserBundle",
+      "to": "LeadBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Twig": 1
+      }
+    },
+    {
+      "from": "UserBundle",
+      "to": "PluginBundle",
+      "refs": 4,
+      "files": 4,
+      "by_target_layer": {
+        "Helper": 3,
+        "Integration": 1
+      }
+    },
+    {
+      "from": "WebhookBundle",
+      "to": "ApiBundle",
+      "refs": 5,
+      "files": 4,
+      "by_target_layer": {
+        "Controller": 1,
+        "Helper": 1,
+        "Serializer": 3
+      }
+    },
+    {
+      "from": "WebhookBundle",
+      "to": "CampaignBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 2
+      }
+    },
+    {
+      "from": "WebhookBundle",
+      "to": "CategoryBundle",
+      "refs": 2,
+      "files": 2,
+      "by_target_layer": {
+        "Entity": 1,
+        "Form": 1
+      }
+    },
+    {
+      "from": "WebhookBundle",
+      "to": "ConfigBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Event": 1
+      }
+    },
+    {
+      "from": "WebhookBundle",
+      "to": "CoreBundle",
+      "refs": 56,
+      "files": 27,
+      "by_target_layer": {
+        "Controller": 3,
+        "DependencyInjection": 1,
+        "Entity": 8,
+        "Event": 4,
+        "EventListener": 1,
+        "Factory": 1,
+        "Form": 6,
+        "Helper": 23,
+        "Model": 3,
+        "Security": 4,
+        "Translation": 2
+      },
+      "twig_refs": 26
+    },
+    {
+      "from": "WebhookBundle",
+      "to": "EmailBundle",
+      "refs": 1,
+      "files": 1,
+      "by_target_layer": {
+        "Helper": 1
+      }
+    },
+    {
+      "from": "WebhookBundle",
+      "to": "LeadBundle",
+      "refs": 4,
+      "files": 2,
+      "by_target_layer": {
+        "Entity": 3,
+        "Helper": 1
+      }
+    },
+    {
+      "from": "WebhookBundle",
+      "to": "UserBundle",
+      "refs": 2,
+      "files": 1,
+      "by_target_layer": {
+        "Entity": 2
+      }
+    }
+  ],
+  "kind": "bundle_graph",
+  "levels": [
+    [
+      "ApiBundle",
+      "AssetBundle",
+      "CacheBundle",
+      "CampaignBundle",
+      "CategoryBundle",
+      "ChannelBundle",
+      "ConfigBundle",
+      "CoreBundle",
+      "DashboardBundle",
+      "DynamicContentBundle",
+      "EmailBundle",
+      "FormBundle",
+      "InstallBundle",
+      "IntegrationsBundle",
+      "LeadBundle",
+      "MarketplaceBundle",
+      "MauticFocusBundle",
+      "MessengerBundle",
+      "NotificationBundle",
+      "PageBundle",
+      "PluginBundle",
+      "PointBundle",
+      "ProjectBundle",
+      "QueueBundle",
+      "ReportBundle",
+      "SmsBundle",
+      "StageBundle",
+      "StatsBundle",
+      "UserBundle",
+      "WebhookBundle"
+    ],
+    [
+      "GrapesJsBuilderBundle",
+      "MauticCloudStorageBundle",
+      "MauticCrmBundle",
+      "MauticEmailMarketingBundle",
+      "MauticFullContactBundle",
+      "MauticGmailBundle",
+      "MauticOutlookBundle",
+      "MauticTagManagerBundle",
+      "MauticZapierBundle"
+    ]
+  ],
+  "nodes": [
+    {
+      "bundle": "CoreBundle",
+      "plugin": false,
+      "php_files": 530,
+      "classes": 527,
+      "depends_on": 18,
+      "used_by": 37,
+      "scc": 0,
+      "port_order": 1
+    },
+    {
+      "bundle": "CacheBundle",
+      "plugin": false,
+      "php_files": 17,
+      "classes": 15,
+      "depends_on": 1,
+      "used_by": 12,
+      "scc": 0,
+      "port_order": 2
+    },
+    {
+      "bundle": "StatsBundle",
+      "plugin": false,
+      "php_files": 18,
+      "classes": 16,
+      "depends_on": 1,
+      "used_by": 1,
+      "scc": 0,
+      "port_order": 3
+    },
+    {
+      "bundle": "LeadBundle",
+      "plugin": false,
+      "php_files": 510,
+      "classes": 508,
+      "depends_on": 22,
+      "used_by": 26,
+      "scc": 0,
+      "port_order": 4
+    },
+    {
+      "bundle": "ApiBundle",
+      "plugin": false,
+      "php_files": 54,
+      "classes": 52,
+      "depends_on": 4,
+      "used_by": 20,
+      "scc": 0,
+      "port_order": 5
+    },
+    {
+      "bundle": "CategoryBundle",
+      "plugin": false,
+      "php_files": 21,
+      "classes": 19,
+      "depends_on": 3,
+      "used_by": 16,
+      "scc": 0,
+      "port_order": 6
+    },
+    {
+      "bundle": "PageBundle",
+      "plugin": false,
+      "php_files": 82,
+      "classes": 80,
+      "depends_on": 18,
+      "used_by": 14,
+      "scc": 0,
+      "port_order": 7
+    },
+    {
+      "bundle": "DashboardBundle",
+      "plugin": false,
+      "php_files": 21,
+      "classes": 19,
+      "depends_on": 4,
+      "used_by": 10,
+      "scc": 0,
+      "port_order": 8
+    },
+    {
+      "bundle": "CampaignBundle",
+      "plugin": false,
+      "php_files": 188,
+      "classes": 186,
+      "depends_on": 21,
+      "used_by": 17,
+      "scc": 0,
+      "port_order": 9
+    },
+    {
+      "bundle": "PluginBundle",
+      "plugin": false,
+      "php_files": 62,
+      "classes": 60,
+      "depends_on": 8,
+      "used_by": 20,
+      "scc": 0,
+      "port_order": 10
+    },
+    {
+      "bundle": "ProjectBundle",
+      "plugin": false,
+      "php_files": 27,
+      "classes": 25,
+      "depends_on": 15,
+      "used_by": 12,
+      "scc": 0,
+      "port_order": 11
+    },
+    {
+      "bundle": "StageBundle",
+      "plugin": false,
+      "php_files": 30,
+      "classes": 28,
+      "depends_on": 7,
+      "used_by": 7,
+      "scc": 0,
+      "port_order": 12
+    },
+    {
+      "bundle": "ReportBundle",
+      "plugin": false,
+      "php_files": 83,
+      "classes": 81,
+      "depends_on": 8,
+      "used_by": 16,
+      "scc": 0,
+      "port_order": 13
+    },
+    {
+      "bundle": "PointBundle",
+      "plugin": false,
+      "php_files": 65,
+      "classes": 63,
+      "depends_on": 7,
+      "used_by": 9,
+      "scc": 0,
+      "port_order": 14
+    },
+    {
+      "bundle": "FormBundle",
+      "plugin": false,
+      "php_files": 133,
+      "classes": 131,
+      "depends_on": 16,
+      "used_by": 13,
+      "scc": 0,
+      "port_order": 15
+    },
+    {
+      "bundle": "ChannelBundle",
+      "plugin": false,
+      "php_files": 41,
+      "classes": 39,
+      "depends_on": 8,
+      "used_by": 9,
+      "scc": 0,
+      "port_order": 16
+    },
+    {
+      "bundle": "ConfigBundle",
+      "plugin": false,
+      "php_files": 24,
+      "classes": 22,
+      "depends_on": 3,
+      "used_by": 14,
+      "scc": 0,
+      "port_order": 17
+    },
+    {
+      "bundle": "UserBundle",
+      "plugin": false,
+      "php_files": 127,
+      "classes": 125,
+      "depends_on": 7,
+      "used_by": 17,
+      "scc": 0,
+      "port_order": 18
+    },
+    {
+      "bundle": "AssetBundle",
+      "plugin": false,
+      "php_files": 54,
+      "classes": 52,
+      "depends_on": 14,
+      "used_by": 11,
+      "scc": 0,
+      "port_order": 19
+    },
+    {
+      "bundle": "EmailBundle",
+      "plugin": false,
+      "php_files": 218,
+      "classes": 216,
+      "depends_on": 23,
+      "used_by": 19,
+      "scc": 0,
+      "port_order": 20
+    },
+    {
+      "bundle": "IntegrationsBundle",
+      "plugin": false,
+      "php_files": 221,
+      "classes": 219,
+      "depends_on": 6,
+      "used_by": 9,
+      "scc": 0,
+      "port_order": 21
+    },
+    {
+      "bundle": "MauticFocusBundle",
+      "plugin": true,
+      "php_files": 37,
+      "classes": 35,
+      "depends_on": 13,
+      "used_by": 3,
+      "scc": 0,
+      "port_order": 22
+    },
+    {
+      "bundle": "MessengerBundle",
+      "plugin": false,
+      "php_files": 25,
+      "classes": 23,
+      "depends_on": 6,
+      "used_by": 2,
+      "scc": 0,
+      "port_order": 23
+    },
+    {
+      "bundle": "WebhookBundle",
+      "plugin": false,
+      "php_files": 42,
+      "classes": 40,
+      "depends_on": 8,
+      "used_by": 5,
+      "scc": 0,
+      "port_order": 24
+    },
+    {
+      "bundle": "DynamicContentBundle",
+      "plugin": false,
+      "php_files": 39,
+      "classes": 37,
+      "depends_on": 14,
+      "used_by": 5,
+      "scc": 0,
+      "port_order": 25
+    },
+    {
+      "bundle": "InstallBundle",
+      "plugin": false,
+      "php_files": 22,
+      "classes": 20,
+      "depends_on": 4,
+      "used_by": 3,
+      "scc": 0,
+      "port_order": 26
+    },
+    {
+      "bundle": "SmsBundle",
+      "plugin": false,
+      "php_files": 66,
+      "classes": 64,
+      "depends_on": 15,
+      "used_by": 3,
+      "scc": 0,
+      "port_order": 27
+    },
+    {
+      "bundle": "NotificationBundle",
+      "plugin": false,
+      "php_files": 49,
+      "classes": 47,
+      "depends_on": 13,
+      "used_by": 2,
+      "scc": 0,
+      "port_order": 28
+    },
+    {
+      "bundle": "MarketplaceBundle",
+      "plugin": false,
+      "php_files": 37,
+      "classes": 35,
+      "depends_on": 4,
+      "used_by": 1,
+      "scc": 0,
+      "port_order": 29
+    },
+    {
+      "bundle": "GrapesJsBuilderBundle",
+      "plugin": true,
+      "php_files": 21,
+      "classes": 19,
+      "depends_on": 6,
+      "used_by": 0,
+      "scc": 1,
+      "port_order": 30
+    },
+    {
+      "bundle": "MauticCloudStorageBundle",
+      "plugin": true,
+      "php_files": 9,
+      "classes": 7,
+      "depends_on": 3,
+      "used_by": 0,
+      "scc": 2,
+      "port_order": 31
+    },
+    {
+      "bundle": "MauticCrmBundle",
+      "plugin": true,
+      "php_files": 40,
+      "classes": 38,
+      "depends_on": 7,
+      "used_by": 0,
+      "scc": 3,
+      "port_order": 32
+    },
+    {
+      "bundle": "MauticEmailMarketingBundle",
+      "plugin": true,
+      "php_files": 24,
+      "classes": 22,
+      "depends_on": 5,
+      "used_by": 0,
+      "scc": 4,
+      "port_order": 33
+    },
+    {
+      "bundle": "MauticFullContactBundle",
+      "plugin": true,
+      "php_files": 22,
+      "classes": 20,
+      "depends_on": 5,
+      "used_by": 0,
+      "scc": 5,
+      "port_order": 34
+    },
+    {
+      "bundle": "MauticGmailBundle",
+      "plugin": true,
+      "php_files": 7,
+      "classes": 5,
+      "depends_on": 3,
+      "used_by": 0,
+      "scc": 6,
+      "port_order": 35
+    },
+    {
+      "bundle": "MauticOutlookBundle",
+      "plugin": true,
+      "php_files": 7,
+      "classes": 5,
+      "depends_on": 3,
+      "used_by": 0,
+      "scc": 7,
+      "port_order": 36
+    },
+    {
+      "bundle": "MauticTagManagerBundle",
+      "plugin": true,
+      "php_files": 17,
+      "classes": 15,
+      "depends_on": 8,
+      "used_by": 0,
+      "scc": 8,
+      "port_order": 37
+    },
+    {
+      "bundle": "MauticZapierBundle",
+      "plugin": true,
+      "php_files": 4,
+      "classes": 2,
+      "depends_on": 2,
+      "used_by": 0,
+      "scc": 9,
+      "port_order": 38
+    },
+    {
+      "bundle": "QueueBundle",
+      "plugin": false,
+      "php_files": 1,
+      "classes": 0,
+      "depends_on": 0,
+      "used_by": 0,
+      "scc": 10,
+      "port_order": 39
+    }
+  ],
+  "order_definition": "dependencies first: a bundle comes after every bundle it imports, except along the feedback edges of its cycle",
+  "per_bundle": {
+    "ApiBundle": 4,
+    "AssetBundle": 14,
+    "CacheBundle": 1,
+    "CampaignBundle": 21,
+    "CategoryBundle": 3,
+    "ChannelBundle": 8,
+    "ConfigBundle": 3,
+    "CoreBundle": 18,
+    "DashboardBundle": 4,
+    "DynamicContentBundle": 14,
+    "EmailBundle": 23,
+    "FormBundle": 16,
+    "GrapesJsBuilderBundle": 6,
+    "InstallBundle": 4,
+    "IntegrationsBundle": 6,
+    "LeadBundle": 22,
+    "MarketplaceBundle": 4,
+    "MauticCloudStorageBundle": 3,
+    "MauticCrmBundle": 7,
+    "MauticEmailMarketingBundle": 5,
+    "MauticFocusBundle": 13,
+    "MauticFullContactBundle": 5,
+    "MauticGmailBundle": 3,
+    "MauticOutlookBundle": 3,
+    "MauticTagManagerBundle": 8,
+    "MauticZapierBundle": 2,
+    "MessengerBundle": 6,
+    "NotificationBundle": 13,
+    "PageBundle": 18,
+    "PluginBundle": 8,
+    "PointBundle": 7,
+    "ProjectBundle": 15,
+    "ReportBundle": 8,
+    "SmsBundle": 15,
+    "StageBundle": 7,
+    "StatsBundle": 1,
+    "UserBundle": 7,
+    "WebhookBundle": 8
+  },
+  "port_order": [
+    "CoreBundle",
+    "CacheBundle",
+    "StatsBundle",
+    "LeadBundle",
+    "ApiBundle",
+    "CategoryBundle",
+    "PageBundle",
+    "DashboardBundle",
+    "CampaignBundle",
+    "PluginBundle",
+    "ProjectBundle",
+    "StageBundle",
+    "ReportBundle",
+    "PointBundle",
+    "FormBundle",
+    "ChannelBundle",
+    "ConfigBundle",
+    "UserBundle",
+    "AssetBundle",
+    "EmailBundle",
+    "IntegrationsBundle",
+    "MauticFocusBundle",
+    "MessengerBundle",
+    "WebhookBundle",
+    "DynamicContentBundle",
+    "InstallBundle",
+    "SmsBundle",
+    "NotificationBundle",
+    "MarketplaceBundle",
+    "GrapesJsBuilderBundle",
+    "MauticCloudStorageBundle",
+    "MauticCrmBundle",
+    "MauticEmailMarketingBundle",
+    "MauticFullContactBundle",
+    "MauticGmailBundle",
+    "MauticOutlookBundle",
+    "MauticTagManagerBundle",
+    "MauticZapierBundle",
+    "QueueBundle"
+  ],
+  "scc_count": 11,
+  "total_refs": 4474,
+  "twig_only_edges": [
+    "ApiBundle -\u003e WebhookBundle"
+  ]
+}

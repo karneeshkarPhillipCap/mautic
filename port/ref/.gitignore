@@ -1,0 +1,14 @@
+# DB and media dumps made by snapshot.sh. They can hold large data, so keep them out of git.
+snapshots/
+
+# Local overrides for docker compose (REF_UID, REF_GID).
+.env
+
+# Notes: build output that the Mautic install writes in the repo.
+# The repo .gitignore already ignores all paths that up.sh writes
+# (checked with `git check-ignore` and `git status --porcelain` after a full run).
+# If a new path shows up in `git status` after ./up.sh, add it to this list
+# and report it. Do not edit the repo .gitignore.
+
+# The repo .gitignore ignores all dotfiles (".*"). Keep the Docker build-context filter tracked.
+!.dockerignore

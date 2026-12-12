@@ -1,0 +1,2584 @@
+{
+  "count": 62,
+  "description": "Console commands with options and arguments",
+  "gaps": [
+    {
+      "kind": "commands",
+      "source": {
+        "file": "app/bundles/CoreBundle"
+      },
+      "note": "vendor commands (doctrine:*, messenger:*, cache:*, debug:*, and so on) are not listed; the extractor does not read vendor/, so it works when vendor/ is missing"
+    }
+  ],
+  "items": [
+    {
+      "name": "lead:list:count-cache-update",
+      "class": "Mautic\\LeadBundle\\Command\\SegmentCountCacheCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Update segment count cache for changed segments.",
+      "options": [],
+      "arguments": [],
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Command/SegmentCountCacheCommand.php",
+        "line": 20
+      }
+    },
+    {
+      "name": "mautic:anonymize:ip",
+      "class": "Mautic\\CoreBundle\\Command\\AnonymizeIpCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Delete all stored ip addresses.",
+      "options": [],
+      "arguments": [],
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Command/AnonymizeIpCommand.php",
+        "line": 20
+      }
+    },
+    {
+      "name": "mautic:assets:cleanup",
+      "class": "Mautic\\CoreBundle\\Command\\CleanupMediaAssetsCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Cleans up obsolete files in the media folder that are present in the app/assets folder",
+      "help": "                The \u003cinfo\u003e%command.name%\u003c/info\u003e command is used to clean up obsolete files in the media folder that are present in the app/assets folder.\n\n\u003cinfo\u003ephp %command.full_name%\u003c/info\u003e",
+      "options": [],
+      "arguments": [],
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Command/CleanupMediaAssetsCommand.php",
+        "line": 26
+      }
+    },
+    {
+      "name": "mautic:assets:generate",
+      "class": "Mautic\\CoreBundle\\Command\\GenerateProductionAssetsCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Combines and minifies asset files into single production files",
+      "help": "                The \u003cinfo\u003e%command.name%\u003c/info\u003e command builds Symfony Asset Mapper assets, combines and minifies legacy files from node_modules and each bundle's Assets/css/* and Assets/js/* folders into production files stored in root/media/css and root/media/js respectively. It also runs the command elfinder:install internally to install ElFinder assets.\n\n\u003cinfo\u003ephp %command.full_name%\u003c/info\u003e",
+      "options": [],
+      "arguments": [],
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Command/GenerateProductionAssetsCommand.php",
+        "line": 33
+      }
+    },
+    {
+      "name": "mautic:broadcasts:send",
+      "class": "Mautic\\ChannelBundle\\Command\\SendChannelBroadcastCommand",
+      "parent": "Mautic\\CoreBundle\\Command\\ModeratedCommand",
+      "description": "Process contacts pending to receive a channel broadcast.",
+      "help": "                The \u003cinfo\u003e%command.name%\u003c/info\u003e command is send a channel broadcast to pending contacts.\n\n\u003cinfo\u003ephp %command.full_name% --channel=email --id=3\u003c/info\u003e",
+      "moderated": true,
+      "options": [
+        {
+          "name": "channel",
+          "shortcut": "c",
+          "mode": [
+            "optional"
+          ],
+          "description": "A specific channel to process broadcasts for pending contacts."
+        },
+        {
+          "name": "id",
+          "shortcut": "i",
+          "mode": [
+            "optional"
+          ],
+          "description": "The ID for a specifc channel to process broadcasts for pending contacts."
+        },
+        {
+          "name": "min-contact-id",
+          "mode": [
+            "optional"
+          ],
+          "description": "Min contact ID to filter recipients."
+        },
+        {
+          "name": "max-contact-id",
+          "mode": [
+            "optional"
+          ],
+          "description": "Max contact ID to filter recipients."
+        },
+        {
+          "name": "limit",
+          "shortcut": "l",
+          "mode": [
+            "optional"
+          ],
+          "description": "Limit how many contacts to load from database to process."
+        },
+        {
+          "name": "batch",
+          "shortcut": "b",
+          "mode": [
+            "optional"
+          ],
+          "description": "Limit how many messages to send at once."
+        },
+        {
+          "name": "thread-id",
+          "mode": [
+            "optional"
+          ],
+          "description": "The number of this current process if running multiple in parallel."
+        },
+        {
+          "name": "max-threads",
+          "mode": [
+            "optional"
+          ],
+          "description": "The maximum number of processes you intend to run in parallel."
+        },
+        {
+          "name": "bypass-locking",
+          "mode": [
+            "none"
+          ],
+          "description": "Bypass locking.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "timeout",
+          "shortcut": "t",
+          "mode": [
+            "required"
+          ],
+          "description": "If getmypid() is disabled on this system, lock files will be used. This option will assume the process is dead after the specified number of seconds and will execute anyway. This is disabled by default.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "lock_mode",
+          "shortcut": "x",
+          "mode": [
+            "required"
+          ],
+          "description": "Allowed value are \"pid\", \"flock\" or redis. By default, lock will try with pid, if not available will use file system",
+          "default": "pid",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "force",
+          "shortcut": "f",
+          "mode": [
+            "none"
+          ],
+          "description": "Deprecated; use --bypass-locking instead.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        }
+      ],
+      "arguments": [],
+      "bundle": "ChannelBundle",
+      "source": {
+        "file": "app/bundles/ChannelBundle/Command/SendChannelBroadcastCommand.php",
+        "line": 30
+      }
+    },
+    {
+      "name": "mautic:cache:clear",
+      "class": "Mautic\\CacheBundle\\Command\\ClearCacheCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Clears Mautic's cache",
+      "options": [],
+      "arguments": [],
+      "bundle": "CacheBundle",
+      "source": {
+        "file": "app/bundles/CacheBundle/Command/ClearCacheCommand.php",
+        "line": 20
+      }
+    },
+    {
+      "name": "mautic:campaign:delete-event-logs",
+      "class": "Mautic\\CampaignBundle\\Command\\CampaignDeleteEventLogsCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Delete campaign event logs",
+      "options": [
+        {
+          "name": "campaign-id",
+          "shortcut": "i",
+          "mode": [
+            "optional"
+          ],
+          "description": "Delete campaign also otherwise will delete event and event log only."
+        }
+      ],
+      "arguments": [
+        {
+          "name": "campaign_event_ids",
+          "mode": [
+            "optional",
+            "array"
+          ],
+          "description": "Campaign event ids to delete event logs."
+        }
+      ],
+      "bundle": "CampaignBundle",
+      "source": {
+        "file": "app/bundles/CampaignBundle/Command/CampaignDeleteEventLogsCommand.php",
+        "line": 21
+      }
+    },
+    {
+      "name": "mautic:campaigns:execute",
+      "class": "Mautic\\CampaignBundle\\Command\\ExecuteEventCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Execute specific scheduled events.",
+      "options": [
+        {
+          "name": "scheduled-log-ids",
+          "mode": [
+            "required"
+          ],
+          "description": "CSV of specific scheduled log IDs to execute."
+        },
+        {
+          "name": "execution-time",
+          "mode": [
+            "required"
+          ],
+          "description": "Scheduled execution time of event log"
+        }
+      ],
+      "arguments": [],
+      "bundle": "CampaignBundle",
+      "source": {
+        "file": "app/bundles/CampaignBundle/Command/ExecuteEventCommand.php",
+        "line": 18
+      }
+    },
+    {
+      "name": "mautic:campaigns:rebuild",
+      "aliases": [
+        "mautic:campaigns:update"
+      ],
+      "class": "Mautic\\CampaignBundle\\Command\\UpdateLeadCampaignsCommand",
+      "parent": "Mautic\\CoreBundle\\Command\\ModeratedCommand",
+      "description": "Rebuild campaigns based on contact segments.",
+      "moderated": true,
+      "options": [
+        {
+          "name": "batch-limit",
+          "shortcut": "l",
+          "mode": [
+            "optional"
+          ],
+          "description": "Set batch size of contacts to process per round. Defaults to 300.",
+          "default": 300
+        },
+        {
+          "name": "max-contacts",
+          "shortcut": "m",
+          "mode": [
+            "optional"
+          ],
+          "description": "Set max number of contacts to process per campaign for this script execution. Defaults to all.",
+          "default": 0
+        },
+        {
+          "name": "campaign-id",
+          "shortcut": "i",
+          "mode": [
+            "optional"
+          ],
+          "description": "Build membership for a specific campaign.  Otherwise, all campaigns will be rebuilt."
+        },
+        {
+          "name": "contact-id",
+          "mode": [
+            "optional"
+          ],
+          "description": "Build membership for a specific contact."
+        },
+        {
+          "name": "contact-ids",
+          "mode": [
+            "optional"
+          ],
+          "description": "CSV of contact IDs to evaluate."
+        },
+        {
+          "name": "min-contact-id",
+          "mode": [
+            "optional"
+          ],
+          "description": "Build membership starting at a specific contact ID."
+        },
+        {
+          "name": "max-contact-id",
+          "mode": [
+            "optional"
+          ],
+          "description": "Build membership up to a specific contact ID."
+        },
+        {
+          "name": "thread-id",
+          "mode": [
+            "optional"
+          ],
+          "description": "The number of this current process if running multiple in parallel."
+        },
+        {
+          "name": "max-threads",
+          "mode": [
+            "optional"
+          ],
+          "description": "The maximum number of processes you intend to run in parallel."
+        },
+        {
+          "name": "exclude",
+          "shortcut": "d",
+          "mode": [
+            "optional",
+            "array"
+          ],
+          "description": "Exclude a specific campaign from being rebuilt. Otherwise, all campaigns will be rebuilt.",
+          "default": null
+        },
+        {
+          "name": "bypass-locking",
+          "mode": [
+            "none"
+          ],
+          "description": "Bypass locking.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "timeout",
+          "shortcut": "t",
+          "mode": [
+            "required"
+          ],
+          "description": "If getmypid() is disabled on this system, lock files will be used. This option will assume the process is dead after the specified number of seconds and will execute anyway. This is disabled by default.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "lock_mode",
+          "shortcut": "x",
+          "mode": [
+            "required"
+          ],
+          "description": "Allowed value are \"pid\", \"flock\" or redis. By default, lock will try with pid, if not available will use file system",
+          "default": "pid",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "force",
+          "shortcut": "f",
+          "mode": [
+            "none"
+          ],
+          "description": "Deprecated; use --bypass-locking instead.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        }
+      ],
+      "arguments": [],
+      "bundle": "CampaignBundle",
+      "source": {
+        "file": "app/bundles/CampaignBundle/Command/UpdateLeadCampaignsCommand.php",
+        "line": 27
+      }
+    },
+    {
+      "name": "mautic:campaigns:resume-stuck",
+      "class": "Mautic\\CampaignBundle\\Command\\ResumeStuckCampaignCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Resume execution for contacts stuck in campaign workflows.",
+      "options": [
+        {
+          "name": "dry-run",
+          "mode": [
+            "none"
+          ],
+          "description": "Find next events without executing them."
+        },
+        {
+          "name": "min-contact-id",
+          "mode": [
+            "optional"
+          ],
+          "description": "Fix contacts starting at a specific contact ID."
+        },
+        {
+          "name": "max-contact-id",
+          "mode": [
+            "optional"
+          ],
+          "description": "Fix contacts up to a specific contact ID."
+        },
+        {
+          "name": "batch-limit",
+          "shortcut": "l",
+          "mode": [
+            "optional"
+          ],
+          "description": "Set batch size of contacts to process per round. Defaults to 100.",
+          "default": 100
+        }
+      ],
+      "arguments": [
+        {
+          "name": "campaign-id",
+          "mode": [
+            "required"
+          ],
+          "description": "The ID of the campaign to resume."
+        }
+      ],
+      "bundle": "CampaignBundle",
+      "source": {
+        "file": "app/bundles/CampaignBundle/Command/ResumeStuckCampaignCommand.php",
+        "line": 36
+      }
+    },
+    {
+      "name": "mautic:campaigns:summarize",
+      "class": "Mautic\\CampaignBundle\\Command\\SummarizeCommand",
+      "parent": "Mautic\\CoreBundle\\Command\\ModeratedCommand",
+      "description": "Builds historical campaign summary statistics if they do not already exist.",
+      "moderated": true,
+      "options": [
+        {
+          "name": "batch-limit",
+          "shortcut": "l",
+          "mode": [
+            "optional"
+          ],
+          "description": "Number of hours to process per batch. 1 hour is default value.",
+          "default": "1"
+        },
+        {
+          "name": "max-hours",
+          "mode": [
+            "optional"
+          ],
+          "description": "Optionally specify how many hours back in time you wish to summarize."
+        },
+        {
+          "name": "rebuild",
+          "mode": [
+            "none"
+          ],
+          "description": "Rebuild existing data. To be used only if database exceptions have been known to cause inaccuracies."
+        },
+        {
+          "name": "bypass-locking",
+          "mode": [
+            "none"
+          ],
+          "description": "Bypass locking.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "timeout",
+          "shortcut": "t",
+          "mode": [
+            "required"
+          ],
+          "description": "If getmypid() is disabled on this system, lock files will be used. This option will assume the process is dead after the specified number of seconds and will execute anyway. This is disabled by default.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "lock_mode",
+          "shortcut": "x",
+          "mode": [
+            "required"
+          ],
+          "description": "Allowed value are \"pid\", \"flock\" or redis. By default, lock will try with pid, if not available will use file system",
+          "default": "pid",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "force",
+          "shortcut": "f",
+          "mode": [
+            "none"
+          ],
+          "description": "Deprecated; use --bypass-locking instead.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        }
+      ],
+      "arguments": [],
+      "bundle": "CampaignBundle",
+      "source": {
+        "file": "app/bundles/CampaignBundle/Command/SummarizeCommand.php",
+        "line": 23
+      }
+    },
+    {
+      "name": "mautic:campaigns:trigger",
+      "class": "Mautic\\CampaignBundle\\Command\\TriggerCampaignCommand",
+      "parent": "Mautic\\CoreBundle\\Command\\ModeratedCommand",
+      "description": "Trigger timed events for published campaigns.",
+      "moderated": true,
+      "options": [
+        {
+          "name": "campaign-id",
+          "shortcut": "i",
+          "mode": [
+            "optional"
+          ],
+          "description": "Trigger events for a specific campaign.  Otherwise, all campaigns will be triggered."
+        },
+        {
+          "name": "campaign-limit",
+          "mode": [
+            "optional"
+          ],
+          "description": "Limit number of contacts on a per campaign basis"
+        },
+        {
+          "name": "contact-id",
+          "mode": [
+            "optional"
+          ],
+          "description": "Trigger events for a specific contact."
+        },
+        {
+          "name": "contact-ids",
+          "mode": [
+            "optional"
+          ],
+          "description": "CSV of contact IDs to evaluate."
+        },
+        {
+          "name": "min-contact-id",
+          "mode": [
+            "optional"
+          ],
+          "description": "Trigger events starting at a specific contact ID."
+        },
+        {
+          "name": "max-contact-id",
+          "mode": [
+            "optional"
+          ],
+          "description": "Trigger events starting up to a specific contact ID."
+        },
+        {
+          "name": "thread-id",
+          "mode": [
+            "optional"
+          ],
+          "description": "The number of this current process if running multiple in parallel."
+        },
+        {
+          "name": "max-threads",
+          "mode": [
+            "optional"
+          ],
+          "description": "The maximum number of processes you intend to run in parallel."
+        },
+        {
+          "name": "kickoff-only",
+          "mode": [
+            "none"
+          ],
+          "description": "Just kickoff the campaign"
+        },
+        {
+          "name": "scheduled-only",
+          "mode": [
+            "none"
+          ],
+          "description": "Just execute scheduled events"
+        },
+        {
+          "name": "inactive-only",
+          "mode": [
+            "none"
+          ],
+          "description": "Just execute scheduled events"
+        },
+        {
+          "name": "batch-limit",
+          "shortcut": "l",
+          "mode": [
+            "optional"
+          ],
+          "description": "Set batch size of contacts to process per round. Defaults to 100.",
+          "default": 100
+        },
+        {
+          "name": "exclude",
+          "shortcut": "d",
+          "mode": [
+            "optional",
+            "array"
+          ],
+          "description": "Exclude a specific campaign from being triggered. Otherwise, all campaigns will be triggered.",
+          "default": null
+        },
+        {
+          "name": "bypass-locking",
+          "mode": [
+            "none"
+          ],
+          "description": "Bypass locking.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "timeout",
+          "shortcut": "t",
+          "mode": [
+            "required"
+          ],
+          "description": "If getmypid() is disabled on this system, lock files will be used. This option will assume the process is dead after the specified number of seconds and will execute anyway. This is disabled by default.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "lock_mode",
+          "shortcut": "x",
+          "mode": [
+            "required"
+          ],
+          "description": "Allowed value are \"pid\", \"flock\" or redis. By default, lock will try with pid, if not available will use file system",
+          "default": "pid",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "force",
+          "shortcut": "f",
+          "mode": [
+            "none"
+          ],
+          "description": "Deprecated; use --bypass-locking instead.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        }
+      ],
+      "arguments": [],
+      "bundle": "CampaignBundle",
+      "source": {
+        "file": "app/bundles/CampaignBundle/Command/TriggerCampaignCommand.php",
+        "line": 41
+      }
+    },
+    {
+      "name": "mautic:campaigns:validate",
+      "class": "Mautic\\CampaignBundle\\Command\\ValidateEventCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Validate if a contact has been inactive for a decision and execute events if so.",
+      "options": [
+        {
+          "name": "decision-id",
+          "mode": [
+            "required"
+          ],
+          "description": "ID of the decision to evaluate."
+        },
+        {
+          "name": "contact-id",
+          "mode": [
+            "optional"
+          ],
+          "description": "Evaluate for specific contact"
+        },
+        {
+          "name": "contact-ids",
+          "mode": [
+            "optional"
+          ],
+          "description": "CSV of contact IDs to evaluate."
+        }
+      ],
+      "arguments": [],
+      "bundle": "CampaignBundle",
+      "source": {
+        "file": "app/bundles/CampaignBundle/Command/ValidateEventCommand.php",
+        "line": 19
+      }
+    },
+    {
+      "name": "mautic:company:delete_company_leads",
+      "class": "Mautic\\LeadBundle\\Command\\DeleteCompanyLeads",
+      "description": "Delete Company referance from leads and update leads with new primary company.",
+      "invokable": true,
+      "options": [
+        {
+          "name": "company-id",
+          "shortcut": "i",
+          "mode": [
+            "optional"
+          ],
+          "description": "Company id to delete references."
+        }
+      ],
+      "arguments": [],
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Command/DeleteCompanyLeads.php",
+        "line": 19
+      }
+    },
+    {
+      "name": "mautic:company:update_lead_company",
+      "class": "Mautic\\LeadBundle\\Command\\UpdateCompanyNameOnLeadsCommand",
+      "description": "Update company name in leads table.",
+      "invokable": true,
+      "options": [
+        {
+          "name": "company-id",
+          "shortcut": "i",
+          "mode": [
+            "optional"
+          ],
+          "description": "Company id to update."
+        }
+      ],
+      "arguments": [],
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Command/UpdateCompanyNameOnLeadsCommand.php",
+        "line": 19
+      }
+    },
+    {
+      "name": "mautic:contact:delete:secondary-companies",
+      "class": "Mautic\\LeadBundle\\Command\\DeleteContactSecondaryCompaniesCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Deletes all contact\\'s secondary companies.",
+      "help": "The \u003cinfo\u003e%command.name%\u003c/info\u003e command deletes non-primary companies of every contact.\n\n\u003cinfo\u003ephp %command.full_name%\u003c/info\u003e",
+      "options": [],
+      "arguments": [],
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Command/DeleteContactSecondaryCompaniesCommand.php",
+        "line": 26
+      }
+    },
+    {
+      "name": "mautic:contacts:cleanup_exported_files",
+      "class": "Mautic\\LeadBundle\\Command\\CleanupExportedFilesCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Remove contact export cache files from `contacts_export` directory if file is older than the week/7 days",
+      "options": [],
+      "arguments": [
+        {
+          "name": "cleanupAfterDays",
+          "mode": [
+            "optional"
+          ],
+          "description": "Remove exported files after days"
+        }
+      ],
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Command/CleanupExportedFilesCommand.php",
+        "line": 20
+      }
+    },
+    {
+      "name": "mautic:contacts:deduplicate",
+      "class": "Mautic\\LeadBundle\\Command\\DeduplicateCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Merge contacts based on same unique identifiers",
+      "help": "The \u003cinfo\u003e%command.name%\u003c/info\u003e command will dedpulicate contacts based on unique identifier values. \n\n\u003cinfo\u003ephp %command.full_name%\u003c/info\u003e",
+      "options": [
+        {
+          "name": "newer-into-older",
+          "mode": [
+            "none"
+          ],
+          "description": "By default, this command will merge older contacts and activity into the newer. Use this flag to reverse that behavior."
+        },
+        {
+          "name": "batch",
+          "mode": [
+            "required"
+          ],
+          "description": "How many contact duplicates to process at once. Defaults to 100.",
+          "default": 100
+        },
+        {
+          "name": "processes",
+          "mode": [
+            "required"
+          ],
+          "description": "The commands can run in multiple PHP processes. This option defines how many processes to run. Defaults to 1.",
+          "default": 1
+        }
+      ],
+      "arguments": [],
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Command/DeduplicateCommand.php",
+        "line": 28
+      }
+    },
+    {
+      "name": "mautic:contacts:deduplicate:ids",
+      "class": "Mautic\\LeadBundle\\Command\\DeduplicateIdsCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Merge contacts based on same unique identifiers",
+      "help": "The \u003cinfo\u003e%command.name%\u003c/info\u003e command will dedpulicate contacts based on unique identifier values. \n\n\u003cinfo\u003ephp %command.full_name%\u003c/info\u003e",
+      "options": [
+        {
+          "name": "newer-into-older",
+          "mode": [
+            "none"
+          ],
+          "description": "By default, this command will merge older contacts and activity into the newer. Use this flag to reverse that behavior."
+        },
+        {
+          "name": "contact-ids",
+          "mode": [
+            "required"
+          ],
+          "description": "Comma separated list of contact IDs to deduplicate. If not provided, all contacts will be deduplicated. Example: --contact-ids=23,3,11"
+        }
+      ],
+      "arguments": [],
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Command/DeduplicateIdsCommand.php",
+        "line": 25
+      }
+    },
+    {
+      "name": "mautic:contacts:scheduled_export",
+      "class": "Mautic\\LeadBundle\\Command\\ContactScheduledExportCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Export contacts which are scheduled in `contact_export_scheduler` table.",
+      "options": [
+        {
+          "name": "ids",
+          "mode": [
+            "required"
+          ],
+          "description": "Comma separated contact_export_scheduler ids."
+        }
+      ],
+      "arguments": [],
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Command/ContactScheduledExportCommand.php",
+        "line": 26
+      }
+    },
+    {
+      "name": "mautic:custom-field:create-column",
+      "class": "Mautic\\LeadBundle\\Field\\Command\\CreateCustomFieldCommand",
+      "parent": "Mautic\\CoreBundle\\Command\\ModeratedCommand",
+      "description": "Create custom field column in the background",
+      "help": "The \u003cinfo\u003e%command.name%\u003c/info\u003e command will create columns in a lead_fields table if the process should run in background.\n\n\u003cinfo\u003ephp %command.full_name%\u003c/info\u003e",
+      "moderated": true,
+      "options": [
+        {
+          "name": "bypass-locking",
+          "mode": [
+            "none"
+          ],
+          "description": "Bypass locking.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "timeout",
+          "shortcut": "t",
+          "mode": [
+            "required"
+          ],
+          "description": "If getmypid() is disabled on this system, lock files will be used. This option will assume the process is dead after the specified number of seconds and will execute anyway. This is disabled by default.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "lock_mode",
+          "shortcut": "x",
+          "mode": [
+            "required"
+          ],
+          "description": "Allowed value are \"pid\", \"flock\" or redis. By default, lock will try with pid, if not available will use file system",
+          "default": "pid",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "force",
+          "shortcut": "f",
+          "mode": [
+            "none"
+          ],
+          "description": "Deprecated; use --bypass-locking instead.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "id",
+          "shortcut": "i",
+          "mode": [
+            "optional"
+          ],
+          "description": "LeadField ID."
+        },
+        {
+          "name": "user",
+          "shortcut": "u",
+          "mode": [
+            "optional"
+          ],
+          "description": "User ID - User which receives a notification."
+        }
+      ],
+      "arguments": [],
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Field/Command/CreateCustomFieldCommand.php",
+        "line": 35
+      }
+    },
+    {
+      "name": "mautic:custom-field:delete-column",
+      "class": "Mautic\\LeadBundle\\Field\\Command\\DeleteCustomFieldCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Delete custom field column in the background",
+      "help": "The \u003cinfo\u003e%command.name%\u003c/info\u003e command will delete a column in a lead_fields table if the proces should run in background.\n\n\u003cinfo\u003ephp %command.full_name%\u003c/info\u003e",
+      "options": [
+        {
+          "name": "id",
+          "shortcut": "i",
+          "mode": [
+            "required"
+          ],
+          "description": "LeadField ID."
+        },
+        {
+          "name": "user",
+          "shortcut": "u",
+          "mode": [
+            "optional"
+          ],
+          "description": "User ID - User which receives a notification."
+        }
+      ],
+      "arguments": [],
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Field/Command/DeleteCustomFieldCommand.php",
+        "line": 30
+      }
+    },
+    {
+      "name": "mautic:custom-field:update-column",
+      "class": "Mautic\\LeadBundle\\Field\\Command\\UpdateCustomFieldCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Create custom field column in the background",
+      "help": "The \u003cinfo\u003e%command.name%\u003c/info\u003e command will create a column in a lead_fields table if the proces should run in background.\n\n\u003cinfo\u003ephp %command.full_name%\u003c/info\u003e",
+      "options": [
+        {
+          "name": "id",
+          "shortcut": "i",
+          "mode": [
+            "required"
+          ],
+          "description": "LeadField ID."
+        },
+        {
+          "name": "user",
+          "shortcut": "u",
+          "mode": [
+            "optional"
+          ],
+          "description": "User ID - User which receives a notification."
+        }
+      ],
+      "arguments": [],
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Field/Command/UpdateCustomFieldCommand.php",
+        "line": 29
+      }
+    },
+    {
+      "name": "mautic:donotsell:download",
+      "class": "Mautic\\CoreBundle\\Command\\UpdateDoNotSellListCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Fetch remote do not sell list from MaxMind",
+      "help": "                The \u003cinfo\u003e%command.name%\u003c/info\u003e command is used to update MaxMind Do Not Sell list.\n\n\u003cinfo\u003ephp %command.full_name%\u003c/info\u003e",
+      "options": [],
+      "arguments": [],
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Command/UpdateDoNotSellListCommand.php",
+        "line": 23
+      }
+    },
+    {
+      "name": "mautic:email:fetch",
+      "aliases": [
+        "mautic:emails:fetch"
+      ],
+      "class": "Mautic\\EmailBundle\\Command\\ProcessFetchEmailCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Fetch and process monitored email.",
+      "help": "                The \u003cinfo\u003e%command.name%\u003c/info\u003e command is used to fetch and process messages such as bounces and unsubscribe requests. Configure the Monitored Email settings in Mautic's Configuration.\n\n\u003cinfo\u003ephp %command.full_name%\u003c/info\u003e",
+      "options": [
+        {
+          "name": "message-limit",
+          "shortcut": "m",
+          "mode": [
+            "optional"
+          ],
+          "description": "Limit number of messages to process at a time."
+        }
+      ],
+      "arguments": [],
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Command/ProcessFetchEmailCommand.php",
+        "line": 28
+      }
+    },
+    {
+      "name": "mautic:email:sendwinner",
+      "class": "Mautic\\EmailBundle\\Command\\SendWinnerEmailCommand",
+      "parent": "Mautic\\CoreBundle\\Command\\ModeratedCommand",
+      "help": "The \u003cinfo\u003e%command.name%\u003c/info\u003e command is used to send winner email variant to remaining contacts after predetermined amount of time\n\n\u003cinfo\u003ephp %command.full_name%\u003c/info\u003e",
+      "moderated": true,
+      "options": [
+        {
+          "name": "id",
+          "mode": [
+            "optional"
+          ],
+          "description": "Parent variant email id."
+        },
+        {
+          "name": "bypass-locking",
+          "mode": [
+            "none"
+          ],
+          "description": "Bypass locking.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "timeout",
+          "shortcut": "t",
+          "mode": [
+            "required"
+          ],
+          "description": "If getmypid() is disabled on this system, lock files will be used. This option will assume the process is dead after the specified number of seconds and will execute anyway. This is disabled by default.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "lock_mode",
+          "shortcut": "x",
+          "mode": [
+            "required"
+          ],
+          "description": "Allowed value are \"pid\", \"flock\" or redis. By default, lock will try with pid, if not available will use file system",
+          "default": "pid",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "force",
+          "shortcut": "f",
+          "mode": [
+            "none"
+          ],
+          "description": "Deprecated; use --bypass-locking instead.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        }
+      ],
+      "arguments": [],
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Command/SendWinnerEmailCommand.php",
+        "line": 29
+      }
+    },
+    {
+      "name": "mautic:entity:export",
+      "class": "Mautic\\CoreBundle\\Command\\EntityExportCommand",
+      "parent": "Mautic\\CoreBundle\\Command\\ModeratedCommand",
+      "description": "Export entity data.",
+      "moderated": true,
+      "options": [
+        {
+          "name": "entity",
+          "mode": [
+            "required"
+          ],
+          "description": "The name of the entity to export (e.g., campaign, email)"
+        },
+        {
+          "name": "id",
+          "mode": [
+            "required"
+          ],
+          "description": "Comma-separated list of entity IDs to export (e.g., --id=1,2,3)"
+        },
+        {
+          "name": "json-only",
+          "mode": [
+            "none"
+          ],
+          "description": "Output only JSON data."
+        },
+        {
+          "name": "zip-file",
+          "mode": [
+            "none"
+          ],
+          "description": "Save JSON data to a zip file."
+        },
+        {
+          "name": "path",
+          "mode": [
+            "required"
+          ],
+          "description": "Custom directory to save exported files."
+        },
+        {
+          "name": "bypass-locking",
+          "mode": [
+            "none"
+          ],
+          "description": "Bypass locking.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "timeout",
+          "shortcut": "t",
+          "mode": [
+            "required"
+          ],
+          "description": "If getmypid() is disabled on this system, lock files will be used. This option will assume the process is dead after the specified number of seconds and will execute anyway. This is disabled by default.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "lock_mode",
+          "shortcut": "x",
+          "mode": [
+            "required"
+          ],
+          "description": "Allowed value are \"pid\", \"flock\" or redis. By default, lock will try with pid, if not available will use file system",
+          "default": "pid",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "force",
+          "shortcut": "f",
+          "mode": [
+            "none"
+          ],
+          "description": "Deprecated; use --bypass-locking instead.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        }
+      ],
+      "arguments": [],
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Command/EntityExportCommand.php",
+        "line": 22
+      }
+    },
+    {
+      "name": "mautic:entity:import",
+      "class": "Mautic\\CoreBundle\\Command\\EntityImportCommand",
+      "parent": "Mautic\\CoreBundle\\Command\\ModeratedCommand",
+      "description": "Import entity data from a ZIP file.",
+      "moderated": true,
+      "options": [
+        {
+          "name": "entity",
+          "mode": [
+            "required"
+          ],
+          "description": "The name of the entity to import (e.g., campaign, email)"
+        },
+        {
+          "name": "file",
+          "mode": [
+            "required"
+          ],
+          "description": "The file path of the ZIP file to import."
+        },
+        {
+          "name": "user",
+          "mode": [
+            "optional"
+          ],
+          "description": "The user ID of the person importing the entity."
+        },
+        {
+          "name": "bypass-locking",
+          "mode": [
+            "none"
+          ],
+          "description": "Bypass locking.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "timeout",
+          "shortcut": "t",
+          "mode": [
+            "required"
+          ],
+          "description": "If getmypid() is disabled on this system, lock files will be used. This option will assume the process is dead after the specified number of seconds and will execute anyway. This is disabled by default.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "lock_mode",
+          "shortcut": "x",
+          "mode": [
+            "required"
+          ],
+          "description": "Allowed value are \"pid\", \"flock\" or redis. By default, lock will try with pid, if not available will use file system",
+          "default": "pid",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "force",
+          "shortcut": "f",
+          "mode": [
+            "none"
+          ],
+          "description": "Deprecated; use --bypass-locking instead.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        }
+      ],
+      "arguments": [],
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Command/EntityImportCommand.php",
+        "line": 21
+      }
+    },
+    {
+      "name": "mautic:fields:analyse",
+      "class": "Mautic\\LeadBundle\\Field\\Command\\AnalyseCustomFieldCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Analyse actual usage of custom columns in leads table.",
+      "options": [
+        {
+          "name": "display-table",
+          "shortcut": "t",
+          "mode": [
+            "none"
+          ],
+          "description": "Display results in table format"
+        }
+      ],
+      "arguments": [],
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Field/Command/AnalyseCustomFieldCommand.php",
+        "line": 23
+      }
+    },
+    {
+      "name": "mautic:fields:modify",
+      "class": "Mautic\\LeadBundle\\Field\\Command\\ModifyCustomFieldCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Change the sizes of the fields",
+      "options": [],
+      "arguments": [
+        {
+          "name": "csv-path",
+          "mode": [
+            "required"
+          ],
+          "description": "Path to a CSV file containing alteration details."
+        }
+      ],
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Field/Command/ModifyCustomFieldCommand.php",
+        "line": 20
+      }
+    },
+    {
+      "name": "mautic:forms:delete-orphan-form-submission-records-from-form-results-table",
+      "class": "Mautic\\FormBundle\\Command\\DeleteOrphanSubmissionRecordsFromFormResultsTableCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Deletes records from form results table for whom associated form submission records is deleted",
+      "options": [],
+      "arguments": [],
+      "bundle": "FormBundle",
+      "source": {
+        "file": "app/bundles/FormBundle/Command/DeleteOrphanSubmissionRecordsFromFormResultsTableCommand.php",
+        "line": 21
+      }
+    },
+    {
+      "name": "mautic:forms:delete-results-table",
+      "class": "Mautic\\FormBundle\\Command\\DeleteOrphanFormResultsTableCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Deletes form results table for already deleted forms",
+      "options": [],
+      "arguments": [],
+      "bundle": "FormBundle",
+      "source": {
+        "file": "app/bundles/FormBundle/Command/DeleteOrphanFormResultsTableCommand.php",
+        "line": 23
+      }
+    },
+    {
+      "name": "mautic:import",
+      "class": "Mautic\\LeadBundle\\Command\\ImportCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Imports data to Mautic",
+      "help": "The \u003cinfo\u003e%command.name%\u003c/info\u003e command starts to import CSV files when some are created.\n\n\u003cinfo\u003ephp %command.full_name%\u003c/info\u003e",
+      "options": [
+        {
+          "name": "id",
+          "shortcut": "i",
+          "mode": [
+            "optional"
+          ],
+          "description": "Specific ID to import. Defaults to next in the queue.",
+          "default": false
+        },
+        {
+          "name": "limit",
+          "shortcut": "l",
+          "mode": [
+            "optional"
+          ],
+          "description": "Maximum number of records to import for this script execution.",
+          "default": 0
+        }
+      ],
+      "arguments": [],
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Command/ImportCommand.php",
+        "line": 33
+      }
+    },
+    {
+      "name": "mautic:install",
+      "class": "Mautic\\InstallBundle\\Command\\InstallCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Installs Mautic",
+      "help": "This command allows you to trigger the install process. It will try to get configuration values both from the local config file and command line options/arguments, where the latter takes precedence.",
+      "options": [
+        {
+          "name": "force",
+          "shortcut": "f",
+          "mode": [
+            "none"
+          ],
+          "description": "Do not ask confirmation if recommendations triggered."
+        },
+        {
+          "name": "db_driver",
+          "mode": [
+            "required"
+          ],
+          "description": "Database driver."
+        },
+        {
+          "name": "db_host",
+          "mode": [
+            "required"
+          ],
+          "description": "Database host."
+        },
+        {
+          "name": "db_port",
+          "mode": [
+            "required"
+          ],
+          "description": "Database port."
+        },
+        {
+          "name": "db_name",
+          "mode": [
+            "required"
+          ],
+          "description": "Database name."
+        },
+        {
+          "name": "db_user",
+          "mode": [
+            "required"
+          ],
+          "description": "Database user."
+        },
+        {
+          "name": "db_password",
+          "mode": [
+            "required"
+          ],
+          "description": "Database password."
+        },
+        {
+          "name": "db_table_prefix",
+          "mode": [
+            "required"
+          ],
+          "description": "Database tables prefix."
+        },
+        {
+          "name": "db_backup_tables",
+          "mode": [
+            "required"
+          ],
+          "description": "Backup database tables if they exist; otherwise drop them. (true|false)"
+        },
+        {
+          "name": "db_backup_prefix",
+          "mode": [
+            "required"
+          ],
+          "description": "Database backup tables prefix."
+        },
+        {
+          "name": "admin_firstname",
+          "mode": [
+            "required"
+          ],
+          "description": "Admin first name."
+        },
+        {
+          "name": "admin_lastname",
+          "mode": [
+            "required"
+          ],
+          "description": "Admin last name."
+        },
+        {
+          "name": "admin_username",
+          "mode": [
+            "required"
+          ],
+          "description": "Admin username."
+        },
+        {
+          "name": "admin_email",
+          "mode": [
+            "required"
+          ],
+          "description": "Admin email."
+        },
+        {
+          "name": "admin_password",
+          "mode": [
+            "required"
+          ],
+          "description": "Admin user."
+        }
+      ],
+      "arguments": [
+        {
+          "name": "site_url",
+          "mode": [
+            "required"
+          ],
+          "description": "Site URL."
+        },
+        {
+          "name": "step",
+          "mode": [
+            "optional"
+          ],
+          "description": "Install process start index. 0 for requirements check, 1 for database, 2 for admin, 3 for configuration, 4 for final step. Each successful step will trigger the next until completion.",
+          "default": "0"
+        }
+      ],
+      "bundle": "InstallBundle",
+      "source": {
+        "file": "app/bundles/InstallBundle/Command/InstallCommand.php",
+        "line": 30
+      }
+    },
+    {
+      "name": "mautic:install:data",
+      "class": "Mautic\\CoreBundle\\Command\\InstallDataCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Installs Mautic with sample data",
+      "help": "The \u003cinfo\u003e%command.name%\u003c/info\u003e command re-installs Mautic with sample data.\n\n\u003cinfo\u003ephp %command.full_name%\u003c/info\u003e\n\nYou can optionally specify to bypass the verification check with the --force option:\n\n\u003cinfo\u003ephp %command.full_name% --force\u003c/info\u003e",
+      "options": [
+        {
+          "name": "force",
+          "mode": [
+            "none"
+          ],
+          "description": "Bypasses the verification check."
+        }
+      ],
+      "arguments": [],
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Command/InstallDataCommand.php",
+        "line": 31
+      }
+    },
+    {
+      "name": "mautic:integration:fetchleads",
+      "aliases": [
+        "mautic:integration:synccontacts"
+      ],
+      "class": "Mautic\\PluginBundle\\Command\\FetchLeadsCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Fetch leads from integration.",
+      "options": [
+        {
+          "name": "integration",
+          "shortcut": "i",
+          "mode": [
+            "required"
+          ],
+          "description": "Fetch leads from integration. Integration must be enabled and authorised."
+        },
+        {
+          "name": "start-date",
+          "shortcut": "d",
+          "mode": [
+            "required"
+          ],
+          "description": "Set start date for updated values."
+        },
+        {
+          "name": "end-date",
+          "shortcut": "t",
+          "mode": [
+            "required"
+          ],
+          "description": "Set end date for updated values."
+        },
+        {
+          "name": "fetch-all",
+          "mode": [
+            "none"
+          ],
+          "description": "Get all CRM contacts whatever the date is. Should be used at instance initialization only"
+        },
+        {
+          "name": "time-interval",
+          "shortcut": "a",
+          "mode": [
+            "optional"
+          ],
+          "description": "Send time interval to check updates on Salesforce, it should be a correct php formatted time interval in the past eg:(10 minutes)"
+        },
+        {
+          "name": "limit",
+          "shortcut": "l",
+          "mode": [
+            "optional"
+          ],
+          "description": "Number of records to process when syncing objects",
+          "default": 100
+        },
+        {
+          "name": "force",
+          "shortcut": "f",
+          "mode": [
+            "none"
+          ],
+          "description": "Force execution even if another process is assumed running."
+        }
+      ],
+      "arguments": [],
+      "bundle": "PluginBundle",
+      "source": {
+        "file": "app/bundles/PluginBundle/Command/FetchLeadsCommand.php",
+        "line": 21
+      }
+    },
+    {
+      "name": "mautic:integration:pushleadactivity",
+      "aliases": [
+        "mautic:integration:pushactivity"
+      ],
+      "class": "Mautic\\PluginBundle\\Command\\PushLeadActivityCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Push lead activity to integration.",
+      "options": [
+        {
+          "name": "integration",
+          "shortcut": "i",
+          "mode": [
+            "required"
+          ],
+          "description": "Integration name. Integration must be enabled and authorised."
+        },
+        {
+          "name": "start-date",
+          "shortcut": "d",
+          "mode": [
+            "required"
+          ],
+          "description": "Set start date for updated values."
+        },
+        {
+          "name": "end-date",
+          "shortcut": "t",
+          "mode": [
+            "required"
+          ],
+          "description": "Set end date for updated values."
+        },
+        {
+          "name": "time-interval",
+          "shortcut": "a",
+          "mode": [
+            "optional"
+          ],
+          "description": "Send time interval to check updates on Salesforce, it should be a correct php formatted time interval in the past eg:(-10 minutes)"
+        },
+        {
+          "name": "force",
+          "shortcut": "f",
+          "mode": [
+            "none"
+          ],
+          "description": "Force execution even if another process is assumed running."
+        }
+      ],
+      "arguments": [],
+      "bundle": "PluginBundle",
+      "source": {
+        "file": "app/bundles/PluginBundle/Command/PushLeadActivityCommand.php",
+        "line": 20
+      }
+    },
+    {
+      "name": "mautic:integrations:cleanup",
+      "class": "Mautic\\IntegrationsBundle\\Command\\CleanupCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Delete records from field changes which are invalid",
+      "options": [],
+      "arguments": [],
+      "bundle": "IntegrationsBundle",
+      "source": {
+        "file": "app/bundles/IntegrationsBundle/Command/CleanupCommand.php",
+        "line": 18
+      }
+    },
+    {
+      "name": "mautic:integrations:sync",
+      "class": "Mautic\\IntegrationsBundle\\Command\\SyncCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Fetch objects from integration.",
+      "options": [
+        {
+          "name": "start-datetime",
+          "shortcut": "t",
+          "mode": [
+            "optional"
+          ],
+          "description": "Set start date/time for updated values in UTC timezone."
+        },
+        {
+          "name": "end-datetime",
+          "mode": [
+            "optional"
+          ],
+          "description": "Set start date/time for updated values in UTC timezone."
+        },
+        {
+          "name": "mautic-object-id",
+          "mode": [
+            "optional",
+            "array"
+          ],
+          "description": "Provide specific Mautic object IDs you want to sync. If some object IDs are provided then the start/end dates have no effect. Example: --mautic-object-id=contact:12 --mautic-object-id=company:13"
+        },
+        {
+          "name": "integration-object-id",
+          "mode": [
+            "optional",
+            "array"
+          ],
+          "description": "Provide specific integration object IDs you want to sync. If some object IDs are provided then the start/end dates have no effect. It depends on each integration if this is supported. Example: --integration-object-id=Account:12 --integration-object-id=Lead:13"
+        },
+        {
+          "name": "first-time-sync",
+          "shortcut": "f",
+          "mode": [
+            "none"
+          ],
+          "description": "Notate if this is a first time sync where Mautic will sync existing objects instead of just tracked changes"
+        },
+        {
+          "name": "disable-push",
+          "mode": [
+            "none"
+          ],
+          "description": "Notate if the sync should execute only pushing items from Mautic to the integration"
+        },
+        {
+          "name": "disable-pull",
+          "mode": [
+            "none"
+          ],
+          "description": "Notate if the sync should execute only pulling items from integration to the Mautic"
+        },
+        {
+          "name": "option",
+          "mode": [
+            "optional",
+            "array"
+          ],
+          "description": "Provide option pass to InputOptions Example: --option=\"type:1\" --option=\"channel_id:1\""
+        },
+        {
+          "name": "disable-activity-push",
+          "mode": [
+            "none"
+          ],
+          "description": "Notate if the sync should disable the activities sync if the integration supports it"
+        }
+      ],
+      "arguments": [
+        {
+          "name": "integration",
+          "mode": [
+            "optional"
+          ],
+          "description": "Fetch objects from integration."
+        }
+      ],
+      "bundle": "IntegrationsBundle",
+      "source": {
+        "file": "app/bundles/IntegrationsBundle/Command/SyncCommand.php",
+        "line": 21
+      }
+    },
+    {
+      "name": "mautic:iplookup:download",
+      "class": "Mautic\\CoreBundle\\Command\\UpdateIpDataStoreCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Fetch remote datastores for IP lookup services that leverage local lookups",
+      "help": "                The \u003cinfo\u003e%command.name%\u003c/info\u003e command is used to update local IP lookup data if applicable.\n\n\u003cinfo\u003ephp %command.full_name%\u003c/info\u003e",
+      "options": [],
+      "arguments": [],
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Command/UpdateIpDataStoreCommand.php",
+        "line": 27
+      }
+    },
+    {
+      "name": "mautic:maintenance:cleanup",
+      "class": "Mautic\\CoreBundle\\Command\\CleanupMaintenanceCommand",
+      "parent": "Mautic\\CoreBundle\\Command\\ModeratedCommand",
+      "description": "Updates the Mautic application",
+      "help": "\u003cinfo\u003e%command.name%\u003c/info\u003e purges records of anonymous contacts (\u003ccomment\u003eunless the \u003cinfo\u003e--gdpr\u003c/info\u003e flag is set\u003c/comment\u003e) that are older than 365 days.\nAdjust the threshold by using \u003cinfo\u003e--days-old\u003c/info\u003e.\n\n\u003ccomment\u003e\u003cinfo\u003e%command.name% --gdpr\u003c/info\u003e purges records of anonymous \u003coptions=bold\u003eand identified\u003c/\u003e contacts.\nThe command purges only identified contacts that were \u003coptions=bold\u003einactive for more than 3 years\u003c/\u003e (1095 days).\u003c/comment\u003e\n\nIf you set \u003cinfo\u003e--gdpr\u003c/info\u003e then \u003cinfo\u003e%command.name%\u003c/info\u003e will ignore \u003cinfo\u003e--days-old\u003c/info\u003e.\nThe threshold is hard coded to \u003cinfo\u003e1095\u003c/info\u003e days. This is security measure to prevent accidental loss of contact data.\n\n\u003ccomment\u003eExamples:\u003c/comment\u003e\n\n\u003cinfo\u003ephp %command.full_name%\u003c/info\u003e\nDeletes records of anonymous contacts older than 365 days.\n\n\u003cinfo\u003ephp %command.full_name% --days-old=90\u003c/info\u003e\nDeletes records of anonymous contacts older than 90 days.\n\n\u003cinfo\u003ephp %command.full_name% --gdpr\u003c/info\u003e\nDeletes records of anonymous \u003coptions=bold\u003eand inactive identified\u003c/\u003e contacts older than 1095 days.\n\n\u003ccomment\u003eAdd \u003cinfo\u003e--dry-run\u003c/info\u003e to do a dry run without deleting any records.\u003c/comment\u003e\n\n\u003cinfo\u003ephp %command.full_name% --dry-run\u003c/info\u003e\nShows you how many records of anonymous contacts \u003cinfo\u003e%command.name%\u003c/info\u003e will purge.\n\nThe \u003cinfo\u003e%command.name%\u003c/info\u003e command dispatches the \u003cinfo\u003eMaintenanceEvent\u003c/info\u003e event in order to purge old data (data must be supported by event listeners, as not all data is applicable to be purged).",
+      "moderated": true,
+      "options": [
+        {
+          "name": "days-old",
+          "shortcut": "d",
+          "mode": [
+            "optional"
+          ],
+          "description": "Purge records older than this number of days. Defaults to 365.",
+          "default": 365
+        },
+        {
+          "name": "dry-run",
+          "shortcut": "r",
+          "mode": [
+            "none"
+          ],
+          "description": "Performs a dry run. Shows no. of affected rows. Won't actually delete anything."
+        },
+        {
+          "name": "gdpr",
+          "shortcut": "g",
+          "mode": [
+            "none"
+          ],
+          "description": "Deletes records of inactive users to fulfill GDPR requirements."
+        },
+        {
+          "name": "bypass-locking",
+          "mode": [
+            "none"
+          ],
+          "description": "Bypass locking.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "timeout",
+          "shortcut": "t",
+          "mode": [
+            "required"
+          ],
+          "description": "If getmypid() is disabled on this system, lock files will be used. This option will assume the process is dead after the specified number of seconds and will execute anyway. This is disabled by default.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "lock_mode",
+          "shortcut": "x",
+          "mode": [
+            "required"
+          ],
+          "description": "Allowed value are \"pid\", \"flock\" or redis. By default, lock will try with pid, if not available will use file system",
+          "default": "pid",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "force",
+          "shortcut": "f",
+          "mode": [
+            "none"
+          ],
+          "description": "Deprecated; use --bypass-locking instead.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        }
+      ],
+      "arguments": [],
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Command/CleanupMaintenanceCommand.php",
+        "line": 56
+      }
+    },
+    {
+      "name": "mautic:marketplace:install",
+      "class": "Mautic\\MarketplaceBundle\\Command\\InstallCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Installs a plugin or resource from the Marketplace",
+      "options": [
+        {
+          "name": "dry-run",
+          "mode": [
+            "none"
+          ],
+          "description": "Simulate the installation of the package. Doesn't actually install it."
+        },
+        {
+          "name": "user-id",
+          "mode": [
+            "required"
+          ],
+          "description": "ID of the admin user who will own the installed resource. Required for mautic-resource packages when not run interactively."
+        }
+      ],
+      "arguments": [
+        {
+          "name": "package",
+          "mode": [
+            "required"
+          ],
+          "description": "The Packagist package to install (e.g. mautic/example-plugin)"
+        }
+      ],
+      "bundle": "MarketplaceBundle",
+      "source": {
+        "file": "app/bundles/MarketplaceBundle/Command/InstallCommand.php",
+        "line": 25
+      }
+    },
+    {
+      "name": "mautic:marketplace:list",
+      "class": "Mautic\\MarketplaceBundle\\Command\\ListCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Lists plugins that are available at Packagist.org",
+      "options": [
+        {
+          "name": "page",
+          "shortcut": "p",
+          "mode": [
+            "optional"
+          ],
+          "description": "Page number",
+          "default": 1
+        },
+        {
+          "name": "limit",
+          "shortcut": "l",
+          "mode": [
+            "optional"
+          ],
+          "description": "Packages per page",
+          "default": 15
+        },
+        {
+          "name": "filter",
+          "shortcut": "f",
+          "mode": [
+            "optional"
+          ],
+          "description": "Filter the packages",
+          "default": ""
+        }
+      ],
+      "arguments": [],
+      "bundle": "MarketplaceBundle",
+      "source": {
+        "file": "app/bundles/MarketplaceBundle/Command/ListCommand.php",
+        "line": 20
+      }
+    },
+    {
+      "name": "mautic:marketplace:remove",
+      "class": "Mautic\\MarketplaceBundle\\Command\\RemoveCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Removes a plugin or resource that is currently installed",
+      "options": [],
+      "arguments": [
+        {
+          "name": "package",
+          "mode": [
+            "required"
+          ],
+          "description": "The Packagist package to remove (e.g. mautic/example-plugin)"
+        }
+      ],
+      "bundle": "MarketplaceBundle",
+      "source": {
+        "file": "app/bundles/MarketplaceBundle/Command/RemoveCommand.php",
+        "line": 22
+      }
+    },
+    {
+      "name": "mautic:max-mind:purge",
+      "class": "Mautic\\CoreBundle\\Command\\MaxMindDoNotSellPurgeCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Purge data connected to MaxMind Do Not Sell list.",
+      "help": "The \u003cinfo\u003e%command.name%\u003c/info\u003e command will purge all data from Mautic which is related to any IP found on the MaxMind Do Not Sell List.\n\n\u003cinfo\u003ephp %command.full_name% --dry-run\u003c/info\u003e\n\nPerforms a dry-run which will not actually purge any data, but will produce a list of what would be purged.\n\n\u003cinfo\u003ephp %command.full_name% --batch-size\u003c/info\u003e\n\nSet the number of records to return in a batch when processing the Do Not Sell List. This option is ignored if IPs are passed as an argument.",
+      "options": [
+        {
+          "name": "dry-run",
+          "shortcut": "d",
+          "mode": [
+            "none"
+          ],
+          "description": "Get a list of data that will be purged."
+        }
+      ],
+      "arguments": [],
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Command/MaxMindDoNotSellPurgeCommand.php",
+        "line": 36
+      }
+    },
+    {
+      "name": "mautic:messages:send",
+      "aliases": [
+        "mautic:campaigns:messagequeue",
+        "mautic:campaigns:messages"
+      ],
+      "class": "Mautic\\ChannelBundle\\Command\\ProcessMarketingMessagesQueueCommand",
+      "parent": "Mautic\\CoreBundle\\Command\\ModeratedCommand",
+      "description": "Process sending of messages queue.",
+      "moderated": true,
+      "options": [
+        {
+          "name": "channel",
+          "shortcut": "c",
+          "mode": [
+            "optional"
+          ],
+          "description": "Channel to use for sending messages i.e. email, sms."
+        },
+        {
+          "name": "channel-id",
+          "shortcut": "i",
+          "mode": [
+            "required"
+          ],
+          "description": "The ID of the message i.e. email ID, sms ID."
+        },
+        {
+          "name": "message-id",
+          "shortcut": "m",
+          "mode": [
+            "required"
+          ],
+          "description": "ID of a specific queued message"
+        },
+        {
+          "name": "limit",
+          "shortcut": "l",
+          "mode": [
+            "optional"
+          ],
+          "description": "Maximum number of messages to process"
+        },
+        {
+          "name": "batch",
+          "shortcut": "b",
+          "mode": [
+            "optional"
+          ],
+          "description": "Number of messages to process in each batch",
+          "default": 50
+        },
+        {
+          "name": "bypass-locking",
+          "mode": [
+            "none"
+          ],
+          "description": "Bypass locking.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "timeout",
+          "shortcut": "t",
+          "mode": [
+            "required"
+          ],
+          "description": "If getmypid() is disabled on this system, lock files will be used. This option will assume the process is dead after the specified number of seconds and will execute anyway. This is disabled by default.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "lock_mode",
+          "shortcut": "x",
+          "mode": [
+            "required"
+          ],
+          "description": "Allowed value are \"pid\", \"flock\" or redis. By default, lock will try with pid, if not available will use file system",
+          "default": "pid",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "force",
+          "shortcut": "f",
+          "mode": [
+            "none"
+          ],
+          "description": "Deprecated; use --bypass-locking instead.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        }
+      ],
+      "arguments": [],
+      "bundle": "ChannelBundle",
+      "source": {
+        "file": "app/bundles/ChannelBundle/Command/ProcessMarketingMessagesQueueCommand.php",
+        "line": 24
+      }
+    },
+    {
+      "name": "mautic:motd",
+      "class": "Mautic\\CoreBundle\\Command\\MessageOfTheDayCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Displays the Message of the Day",
+      "options": [],
+      "arguments": [],
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Command/MessageOfTheDayCommand.php",
+        "line": 21
+      }
+    },
+    {
+      "name": "mautic:phpunit:config",
+      "class": "Mautic\\CoreBundle\\Test\\PhpUnitConfigCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Outputs PHPUnit configuration with \u003ctestsuites\u003e split into passed [numberOfSuites]",
+      "options": [
+        {
+          "name": "slow-tests",
+          "mode": [
+            "required"
+          ],
+          "description": "Path to a PHP file containing an array of slow tests with keys \"slowTests\" and \"extraChunks\""
+        }
+      ],
+      "arguments": [
+        {
+          "name": "numberOfSuites",
+          "mode": [
+            "required"
+          ],
+          "description": "Number of test suites"
+        }
+      ],
+      "test_only": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Test/PhpUnitConfigCommand.php",
+        "line": 21
+      }
+    },
+    {
+      "name": "mautic:plugins:reload",
+      "aliases": [
+        "mautic:plugins:install",
+        "mautic:plugins:update"
+      ],
+      "class": "Mautic\\PluginBundle\\Command\\ReloadCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Installs, updates, enable and/or disable plugins.",
+      "options": [],
+      "arguments": [],
+      "bundle": "PluginBundle",
+      "source": {
+        "file": "app/bundles/PluginBundle/Command/ReloadCommand.php",
+        "line": 21
+      }
+    },
+    {
+      "name": "mautic:remove:anonymous_contacts",
+      "class": "Mautic\\CoreBundle\\Command\\RemoveAnonymousContactsCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Delete all anonymous contacts from segment, campaign and campaign event logs.",
+      "options": [],
+      "arguments": [],
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Command/RemoveAnonymousContactsCommand.php",
+        "line": 20
+      }
+    },
+    {
+      "name": "mautic:reports:scheduler",
+      "class": "Mautic\\ReportBundle\\Scheduler\\Command\\ExportSchedulerCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Processes scheduler for report's export",
+      "options": [
+        {
+          "name": "report",
+          "shortcut": "report",
+          "mode": [
+            "optional"
+          ],
+          "description": "ID of report. Process all reports if not set."
+        },
+        {
+          "name": "cleanup-only",
+          "shortcut": "co",
+          "mode": [
+            "none"
+          ],
+          "description": "Only cleanup old files without processing new export."
+        }
+      ],
+      "arguments": [],
+      "bundle": "ReportBundle",
+      "source": {
+        "file": "app/bundles/ReportBundle/Scheduler/Command/ExportSchedulerCommand.php",
+        "line": 22
+      }
+    },
+    {
+      "name": "mautic:segment:delete",
+      "class": "Mautic\\LeadBundle\\Command\\DeleteLeadListsCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Hard-delete segment(s) and all its references.",
+      "options": [],
+      "arguments": [
+        {
+          "name": "list-id",
+          "mode": [
+            "optional"
+          ],
+          "description": "Segment id to delete."
+        }
+      ],
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Command/DeleteLeadListsCommand.php",
+        "line": 21
+      }
+    },
+    {
+      "name": "mautic:segments:stat",
+      "class": "Mautic\\LeadBundle\\Command\\SegmentStatCommand",
+      "parent": "Mautic\\CoreBundle\\Command\\ModeratedCommand",
+      "description": "Gather Segment Statistics",
+      "moderated": true,
+      "options": [
+        {
+          "name": "bypass-locking",
+          "mode": [
+            "none"
+          ],
+          "description": "Bypass locking."
+        },
+        {
+          "name": "timeout",
+          "shortcut": "t",
+          "mode": [
+            "required"
+          ],
+          "description": "If getmypid() is disabled on this system, lock files will be used. This option will assume the process is dead after the specified number of seconds and will execute anyway. This is disabled by default."
+        },
+        {
+          "name": "lock_mode",
+          "shortcut": "x",
+          "mode": [
+            "required"
+          ],
+          "description": "Allowed value are \"pid\", \"flock\" or redis. By default, lock will try with pid, if not available will use file system",
+          "default": "pid"
+        },
+        {
+          "name": "force",
+          "shortcut": "f",
+          "mode": [
+            "none"
+          ],
+          "description": "Deprecated; use --bypass-locking instead."
+        }
+      ],
+      "arguments": [],
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Command/SegmentStatCommand.php",
+        "line": 22
+      }
+    },
+    {
+      "name": "mautic:segments:update",
+      "aliases": [
+        "mautic:segments:rebuild"
+      ],
+      "class": "Mautic\\LeadBundle\\Command\\UpdateLeadListsCommand",
+      "parent": "Mautic\\CoreBundle\\Command\\ModeratedCommand",
+      "description": "Update contacts in smart segments based on new contact data.",
+      "moderated": true,
+      "options": [
+        {
+          "name": "batch-limit",
+          "shortcut": "b",
+          "mode": [
+            "optional"
+          ],
+          "description": "Set batch size of contacts to process per round. Defaults to 300.",
+          "default": 300
+        },
+        {
+          "name": "max-contacts",
+          "shortcut": "m",
+          "mode": [
+            "optional"
+          ],
+          "description": "Set max number of contacts to process per segment for this script execution. Defaults to all.",
+          "default": false
+        },
+        {
+          "name": "list-id",
+          "shortcut": "i",
+          "mode": [
+            "optional"
+          ],
+          "description": "Specific ID to rebuild. Defaults to all.",
+          "default": false
+        },
+        {
+          "name": "timing",
+          "shortcut": "tm",
+          "mode": [
+            "optional"
+          ],
+          "description": "Measure timing of build with output to CLI .",
+          "default": false
+        },
+        {
+          "name": "exclude",
+          "shortcut": "d",
+          "mode": [
+            "optional",
+            "array"
+          ],
+          "description": "Exclude a specific segment from being rebuilt. Otherwise, all segments will be rebuilt.",
+          "default": null
+        },
+        {
+          "name": "bypass-locking",
+          "mode": [
+            "none"
+          ],
+          "description": "Bypass locking.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "timeout",
+          "shortcut": "t",
+          "mode": [
+            "required"
+          ],
+          "description": "If getmypid() is disabled on this system, lock files will be used. This option will assume the process is dead after the specified number of seconds and will execute anyway. This is disabled by default.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "lock_mode",
+          "shortcut": "x",
+          "mode": [
+            "required"
+          ],
+          "description": "Allowed value are \"pid\", \"flock\" or redis. By default, lock will try with pid, if not available will use file system",
+          "default": "pid",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "force",
+          "shortcut": "f",
+          "mode": [
+            "none"
+          ],
+          "description": "Deprecated; use --bypass-locking instead.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        }
+      ],
+      "arguments": [],
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Command/UpdateLeadListsCommand.php",
+        "line": 24
+      }
+    },
+    {
+      "name": "mautic:theme:json-config",
+      "class": "Mautic\\CoreBundle\\Command\\ConvertConfigCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Converts theme config to JSON from PHP",
+      "help": "The \u003cinfo\u003e%command.name%\u003c/info\u003e command converts a PHP theme config file to JSON.\n\n\u003cinfo\u003ephp %command.full_name%\u003c/info\u003e\n\nYou must specify the name of the theme via the --theme parameter:\n\n\u003cinfo\u003ephp %command.full_name% --theme=\u003ctheme\u003e\u003c/info\u003e\n\nYou may opt to save the PHP config file by using the --save-php-config option.\n\n\u003cinfo\u003ephp %command.full_name% --save-php-config\u003c/info\u003e",
+      "options": [
+        {
+          "name": "theme",
+          "mode": [
+            "required"
+          ],
+          "description": "The name of the theme whose config you are converting."
+        },
+        {
+          "name": "save-php-config",
+          "mode": [
+            "none"
+          ],
+          "description": "When used, the theme's PHP config file will be saved."
+        }
+      ],
+      "arguments": [],
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Command/ConvertConfigCommand.php",
+        "line": 34
+      }
+    },
+    {
+      "name": "mautic:transifex:pull",
+      "class": "Mautic\\CoreBundle\\Command\\PullTransifexCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Fetches translations for Mautic from Transifex",
+      "help": "The \u003cinfo\u003e%command.name%\u003c/info\u003e command is used to retrieve updated Mautic translations from Transifex and writes them to the filesystem.\n\n\u003cinfo\u003ephp %command.full_name%\u003c/info\u003e\n\nThe command can optionally only pull files for a specific language with the --language option\n\n\u003cinfo\u003ephp %command.full_name% --language=\u003clanguage_code\u003e\u003c/info\u003e",
+      "options": [
+        {
+          "name": "language",
+          "mode": [
+            "optional"
+          ],
+          "description": "Optional language to pull"
+        },
+        {
+          "name": "bundle",
+          "mode": [
+            "optional"
+          ],
+          "description": "Optional bundle to pull. Example value: WebhookBundle"
+        },
+        {
+          "name": "path",
+          "mode": [
+            "optional"
+          ],
+          "description": "Optional path to a directory where to store the traslations."
+        }
+      ],
+      "arguments": [],
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Command/PullTransifexCommand.php",
+        "line": 40
+      }
+    },
+    {
+      "name": "mautic:transifex:push",
+      "class": "Mautic\\CoreBundle\\Command\\PushTransifexCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Pushes Mautic translation resources to Transifex",
+      "help": "The \u003cinfo\u003e%command.name%\u003c/info\u003e command is used to push translation resources to Transifex\n\n\u003cinfo\u003ephp %command.full_name%\u003c/info\u003e\n\nYou can optionally choose to update resources for one bundle only with the --bundle option:\n\n\u003cinfo\u003ephp %command.full_name% --bundle AssetBundle\u003c/info\u003e",
+      "options": [
+        {
+          "name": "bundle",
+          "mode": [
+            "optional"
+          ],
+          "description": "Optional bundle to pull. Example value: WebhookBundle"
+        }
+      ],
+      "arguments": [],
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Command/PushTransifexCommand.php",
+        "line": 39
+      }
+    },
+    {
+      "name": "mautic:unusedip:delete",
+      "class": "Mautic\\CoreBundle\\Command\\UnusedIpDeleteCommand",
+      "parent": "Mautic\\CoreBundle\\Command\\ModeratedCommand",
+      "description": "Deletes IP addresses that are not used in any other database table",
+      "help": "                The \u003cinfo\u003e%command.name%\u003c/info\u003e command is used to delete IP addresses that are not used in any other database table.\n\n\u003cinfo\u003ephp %command.full_name%\u003c/info\u003e",
+      "moderated": true,
+      "options": [
+        {
+          "name": "limit",
+          "shortcut": "l",
+          "mode": [
+            "optional"
+          ],
+          "description": "LIMIT for deleted rows",
+          "default": 10000
+        },
+        {
+          "name": "bypass-locking",
+          "mode": [
+            "none"
+          ],
+          "description": "Bypass locking.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "timeout",
+          "shortcut": "t",
+          "mode": [
+            "required"
+          ],
+          "description": "If getmypid() is disabled on this system, lock files will be used. This option will assume the process is dead after the specified number of seconds and will execute anyway. This is disabled by default.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "lock_mode",
+          "shortcut": "x",
+          "mode": [
+            "required"
+          ],
+          "description": "Allowed value are \"pid\", \"flock\" or redis. By default, lock will try with pid, if not available will use file system",
+          "default": "pid",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        },
+        {
+          "name": "force",
+          "shortcut": "f",
+          "mode": [
+            "none"
+          ],
+          "description": "Deprecated; use --bypass-locking instead.",
+          "from": "Mautic\\CoreBundle\\Command\\ModeratedCommand"
+        }
+      ],
+      "arguments": [],
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Command/UnusedIpDeleteCommand.php",
+        "line": 29
+      }
+    },
+    {
+      "name": "mautic:update:apply",
+      "class": "Mautic\\CoreBundle\\Command\\ApplyUpdatesCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Updates the Mautic application",
+      "help": "                The \u003cinfo\u003e%command.name%\u003c/info\u003e command updates the Mautic application.\n\n\u003cinfo\u003ephp %command.full_name%\u003c/info\u003e\n\nYou can optionally specify to bypass the verification check with the --force option:\n\n\u003cinfo\u003ephp %command.full_name% --force\u003c/info\u003e\n\nTo force install a local package, pass the full path to the package as follows:\n\n\u003cinfo\u003ephp %command.full_name% --update-package=/path/to/updatepackage.zip\u003c/info\u003e",
+      "options": [
+        {
+          "name": "force",
+          "mode": [
+            "none"
+          ],
+          "description": "Bypasses the verification check."
+        },
+        {
+          "name": "update-package",
+          "shortcut": "p",
+          "mode": [
+            "optional"
+          ],
+          "description": "Optional full path to the update package to apply."
+        },
+        {
+          "name": "finish",
+          "mode": [
+            "none"
+          ],
+          "description": "Finalize the upgrade."
+        }
+      ],
+      "arguments": [],
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Command/ApplyUpdatesCommand.php",
+        "line": 39
+      }
+    },
+    {
+      "name": "mautic:update:find",
+      "class": "Mautic\\CoreBundle\\Command\\FindUpdatesCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Fetches updates for Mautic",
+      "help": "The \u003cinfo\u003e%command.name%\u003c/info\u003e command checks for updates for the Mautic application.\n\n\u003cinfo\u003ephp %command.full_name%\u003c/info\u003e",
+      "options": [],
+      "arguments": [],
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Command/FindUpdatesCommand.php",
+        "line": 24
+      }
+    },
+    {
+      "name": "mautic:webhooks:delete_logs",
+      "class": "Mautic\\WebhookBundle\\Command\\DeleteWebhookLogsCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Retains a rolling number of log records.",
+      "options": [],
+      "arguments": [],
+      "bundle": "WebhookBundle",
+      "source": {
+        "file": "app/bundles/WebhookBundle/Command/DeleteWebhookLogsCommand.php",
+        "line": 22
+      }
+    },
+    {
+      "name": "mautic:webhooks:process",
+      "class": "Mautic\\WebhookBundle\\Command\\ProcessWebhookQueuesCommand",
+      "parent": "Symfony\\Component\\Console\\Command\\Command",
+      "description": "Process queued webhook payloads",
+      "options": [
+        {
+          "name": "webhook-id",
+          "shortcut": "i",
+          "mode": [
+            "optional"
+          ],
+          "description": "Process payload for a specific webhook.  If not specified, all webhooks will be processed."
+        },
+        {
+          "name": "min-id",
+          "mode": [
+            "optional"
+          ],
+          "description": "Sets the minimum webhook queue ID to process (so called range mode)."
+        },
+        {
+          "name": "max-id",
+          "mode": [
+            "optional"
+          ],
+          "description": "Sets the maximum webhook queue ID to process (so called range mode)."
+        }
+      ],
+      "arguments": [],
+      "bundle": "WebhookBundle",
+      "source": {
+        "file": "app/bundles/WebhookBundle/Command/ProcessWebhookQueuesCommand.php",
+        "line": 22
+      }
+    }
+  ],
+  "kind": "commands",
+  "per_bundle": {
+    "CacheBundle": 1,
+    "CampaignBundle": 7,
+    "ChannelBundle": 2,
+    "CoreBundle": 19,
+    "EmailBundle": 2,
+    "FormBundle": 2,
+    "InstallBundle": 1,
+    "IntegrationsBundle": 2,
+    "LeadBundle": 17,
+    "MarketplaceBundle": 3,
+    "PluginBundle": 3,
+    "ReportBundle": 1,
+    "WebhookBundle": 2
+  }
+}

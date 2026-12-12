@@ -1,0 +1,5068 @@
+{
+  "count": 279,
+  "description": "Config parameters with defaults",
+  "duplicates": {
+    "marketplace_website_url": [
+      "CampaignBundle",
+      "MarketplaceBundle"
+    ]
+  },
+  "effective_total": 278,
+  "gaps": [
+    {
+      "kind": "parameters",
+      "source": {
+        "file": "app/bundles/FormBundle/Config/config.php",
+        "line": 44
+      },
+      "note": "default of blocked_free_email_providers is a run-time expression; kept as source text"
+    },
+    {
+      "kind": "parameters",
+      "source": {
+        "file": "app/config/config.php"
+      },
+      "note": "framework settings in app/config/*.php that read %env(MAUTIC_...)% directly (session name, mailer and messenger DSNs, DB server version, migrations table, elFinder paths) come from the Loader/EnvVars classes, not from bundle parameters; they are not listed"
+    },
+    {
+      "kind": "parameters",
+      "source": {
+        "file": "app/config/config.php"
+      },
+      "note": "container parameters set with setParameter in app/config (mautic.bundles, mautic.plugin.bundles, mautic.ip_lookup_services and others) are computed at build time and are not listed"
+    },
+    {
+      "kind": "parameters",
+      "source": {
+        "file": "app/bundles"
+      },
+      "note": "references are counted as exact string literals; names built at run time (for example 'mailer_'.$x) are not counted, so references=0 is a hint, not proof of dead config"
+    },
+    {
+      "kind": "parameters",
+      "source": {
+        "file": "config/local.php"
+      },
+      "note": "installation values in config/local.php override the defaults at run time; they are not part of the repo"
+    }
+  ],
+  "items": [
+    {
+      "name": "api_enabled",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_API_ENABLED",
+      "container_param": "mautic.api_enabled",
+      "config_form": "Mautic\\ApiBundle\\Form\\Type\\ConfigType",
+      "references": 7,
+      "effective": true,
+      "bundle": "ApiBundle",
+      "source": {
+        "file": "app/bundles/ApiBundle/Config/config.php",
+        "line": 37
+      }
+    },
+    {
+      "name": "api_enable_basic_auth",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_API_ENABLE_BASIC_AUTH",
+      "container_param": "mautic.api_enable_basic_auth",
+      "config_form": "Mautic\\ApiBundle\\Form\\Type\\ConfigType",
+      "references": 8,
+      "effective": true,
+      "bundle": "ApiBundle",
+      "source": {
+        "file": "app/bundles/ApiBundle/Config/config.php",
+        "line": 38
+      }
+    },
+    {
+      "name": "api_oauth2_access_token_lifetime",
+      "default": 60,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_API_OAUTH2_ACCESS_TOKEN_LIFETIME",
+      "container_param": "mautic.api_oauth2_access_token_lifetime",
+      "config_form": "Mautic\\ApiBundle\\Form\\Type\\ConfigType",
+      "references": 7,
+      "effective": true,
+      "bundle": "ApiBundle",
+      "source": {
+        "file": "app/bundles/ApiBundle/Config/config.php",
+        "line": 39
+      }
+    },
+    {
+      "name": "api_oauth2_refresh_token_lifetime",
+      "default": 14,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_API_OAUTH2_REFRESH_TOKEN_LIFETIME",
+      "container_param": "mautic.api_oauth2_refresh_token_lifetime",
+      "config_form": "Mautic\\ApiBundle\\Form\\Type\\ConfigType",
+      "references": 7,
+      "effective": true,
+      "bundle": "ApiBundle",
+      "source": {
+        "file": "app/bundles/ApiBundle/Config/config.php",
+        "line": 40
+      }
+    },
+    {
+      "name": "api_batch_max_limit",
+      "default": 200,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_API_BATCH_MAX_LIMIT",
+      "container_param": "mautic.api_batch_max_limit",
+      "references": 1,
+      "effective": true,
+      "bundle": "ApiBundle",
+      "source": {
+        "file": "app/bundles/ApiBundle/Config/config.php",
+        "line": 41
+      }
+    },
+    {
+      "name": "upload_dir",
+      "default": "%mautic.application_dir%/media/files",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_UPLOAD_DIR",
+      "container_param": "mautic.upload_dir",
+      "config_form": "Mautic\\AssetBundle\\Form\\Type\\ConfigType",
+      "references": 15,
+      "effective": true,
+      "bundle": "AssetBundle",
+      "source": {
+        "file": "app/bundles/AssetBundle/Config/config.php",
+        "line": 40
+      }
+    },
+    {
+      "name": "max_size",
+      "default": "6",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_MAX_SIZE",
+      "container_param": "mautic.max_size",
+      "config_form": "Mautic\\AssetBundle\\Form\\Type\\ConfigType",
+      "references": 8,
+      "effective": true,
+      "bundle": "AssetBundle",
+      "source": {
+        "file": "app/bundles/AssetBundle/Config/config.php",
+        "line": 41
+      }
+    },
+    {
+      "name": "allowed_extensions",
+      "default": [
+        "csv",
+        "doc",
+        "docx",
+        "epub",
+        "gif",
+        "jpg",
+        "jpeg",
+        "mpg",
+        "mpeg",
+        "mp3",
+        "odt",
+        "odp",
+        "ods",
+        "pdf",
+        "png",
+        "ppt",
+        "pptx",
+        "tif",
+        "tiff",
+        "txt",
+        "xls",
+        "xlsx",
+        "wav"
+      ],
+      "type": "array",
+      "env_processor": "json:",
+      "env_var": "MAUTIC_ALLOWED_EXTENSIONS",
+      "container_param": "mautic.allowed_extensions",
+      "config_form": "Mautic\\AssetBundle\\Form\\Type\\ConfigType",
+      "references": 8,
+      "effective": true,
+      "bundle": "AssetBundle",
+      "source": {
+        "file": "app/bundles/AssetBundle/Config/config.php",
+        "line": 42
+      }
+    },
+    {
+      "name": "streamed_extensions",
+      "default": [
+        "gif",
+        "jpg",
+        "jpeg",
+        "mpg",
+        "mpeg",
+        "mp3",
+        "pdf",
+        "png",
+        "wav"
+      ],
+      "type": "array",
+      "env_processor": "json:",
+      "env_var": "MAUTIC_STREAMED_EXTENSIONS",
+      "container_param": "mautic.streamed_extensions",
+      "references": 2,
+      "effective": true,
+      "bundle": "AssetBundle",
+      "source": {
+        "file": "app/bundles/AssetBundle/Config/config.php",
+        "line": 43
+      }
+    },
+    {
+      "name": "cache_adapter",
+      "default": "Mautic\\CacheBundle\\Cache\\Adapter\\FilesystemTagAwareAdapter",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_CACHE_ADAPTER",
+      "container_param": "mautic.cache_adapter",
+      "references": 1,
+      "effective": true,
+      "bundle": "CacheBundle",
+      "source": {
+        "file": "app/bundles/CacheBundle/Config/config.php",
+        "line": 16
+      }
+    },
+    {
+      "name": "cache_adapter_tag_aware",
+      "default": "Mautic\\CacheBundle\\Cache\\Adapter\\FilesystemTagAwareAdapter",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_CACHE_ADAPTER_TAG_AWARE",
+      "container_param": "mautic.cache_adapter_tag_aware",
+      "references": 1,
+      "effective": true,
+      "bundle": "CacheBundle",
+      "source": {
+        "file": "app/bundles/CacheBundle/Config/config.php",
+        "line": 17
+      }
+    },
+    {
+      "name": "cache_prefix",
+      "default": "",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_CACHE_PREFIX",
+      "container_param": "mautic.cache_prefix",
+      "references": 5,
+      "effective": true,
+      "bundle": "CacheBundle",
+      "source": {
+        "file": "app/bundles/CacheBundle/Config/config.php",
+        "line": 18
+      }
+    },
+    {
+      "name": "cache_lifetime",
+      "default": 86400,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_CACHE_LIFETIME",
+      "container_param": "mautic.cache_lifetime",
+      "references": 4,
+      "effective": true,
+      "bundle": "CacheBundle",
+      "source": {
+        "file": "app/bundles/CacheBundle/Config/config.php",
+        "line": 19
+      }
+    },
+    {
+      "name": "cache_adapter_memcached",
+      "default": {
+        "servers": [
+          "memcached://localhost"
+        ],
+        "options": {
+          "compression": true,
+          "libketama_compatible": true,
+          "serializer": "igbinary"
+        }
+      },
+      "type": "array",
+      "env_processor": "json:",
+      "env_var": "MAUTIC_CACHE_ADAPTER_MEMCACHED",
+      "container_param": "mautic.cache_adapter_memcached",
+      "references": 1,
+      "effective": true,
+      "bundle": "CacheBundle",
+      "source": {
+        "file": "app/bundles/CacheBundle/Config/config.php",
+        "line": 20
+      }
+    },
+    {
+      "name": "cache_adapter_redis",
+      "default": {
+        "dsn": "redis://localhost",
+        "options": {
+          "lazy": false,
+          "persistent": 0,
+          "persistent_id": null,
+          "timeout": 30,
+          "read_timeout": 0,
+          "retry_interval": 0
+        }
+      },
+      "type": "array",
+      "env_processor": "json:",
+      "env_var": "MAUTIC_CACHE_ADAPTER_REDIS",
+      "container_param": "mautic.cache_adapter_redis",
+      "references": 3,
+      "effective": true,
+      "bundle": "CacheBundle",
+      "source": {
+        "file": "app/bundles/CacheBundle/Config/config.php",
+        "line": 28
+      }
+    },
+    {
+      "name": "campaign_time_wait_on_event_false",
+      "default": "PT1H",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_CAMPAIGN_TIME_WAIT_ON_EVENT_FALSE",
+      "container_param": "mautic.campaign_time_wait_on_event_false",
+      "config_form": "Mautic\\CampaignBundle\\Form\\Type\\ConfigType",
+      "references": 7,
+      "effective": true,
+      "bundle": "CampaignBundle",
+      "source": {
+        "file": "app/bundles/CampaignBundle/Config/config.php",
+        "line": 50
+      }
+    },
+    {
+      "name": "campaign_use_summary",
+      "default": 0,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_CAMPAIGN_USE_SUMMARY",
+      "container_param": "mautic.campaign_use_summary",
+      "config_form": "Mautic\\CampaignBundle\\Form\\Type\\ConfigType",
+      "references": 8,
+      "effective": true,
+      "bundle": "CampaignBundle",
+      "source": {
+        "file": "app/bundles/CampaignBundle/Config/config.php",
+        "line": 51
+      }
+    },
+    {
+      "name": "campaign_by_range",
+      "default": 0,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_CAMPAIGN_BY_RANGE",
+      "container_param": "mautic.campaign_by_range",
+      "config_form": "Mautic\\CampaignBundle\\Form\\Type\\ConfigType",
+      "references": 4,
+      "effective": true,
+      "bundle": "CampaignBundle",
+      "source": {
+        "file": "app/bundles/CampaignBundle/Config/config.php",
+        "line": 52
+      }
+    },
+    {
+      "name": "delete_campaign_event_log_in_background",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_DELETE_CAMPAIGN_EVENT_LOG_IN_BACKGROUND",
+      "container_param": "mautic.delete_campaign_event_log_in_background",
+      "references": 1,
+      "effective": true,
+      "bundle": "CampaignBundle",
+      "source": {
+        "file": "app/bundles/CampaignBundle/Config/config.php",
+        "line": 53
+      }
+    },
+    {
+      "name": "campaign_email_stats_enabled",
+      "default": true,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_CAMPAIGN_EMAIL_STATS_ENABLED",
+      "container_param": "mautic.campaign_email_stats_enabled",
+      "config_form": "Mautic\\CampaignBundle\\Form\\Type\\ConfigType",
+      "references": 4,
+      "effective": true,
+      "bundle": "CampaignBundle",
+      "source": {
+        "file": "app/bundles/CampaignBundle/Config/config.php",
+        "line": 54
+      }
+    },
+    {
+      "name": "peak_interaction_timer_cache_timeout",
+      "default": 43800,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_PEAK_INTERACTION_TIMER_CACHE_TIMEOUT",
+      "container_param": "mautic.peak_interaction_timer_cache_timeout",
+      "config_form": "Mautic\\CampaignBundle\\Form\\Type\\ConfigType",
+      "references": 4,
+      "effective": true,
+      "bundle": "CampaignBundle",
+      "source": {
+        "file": "app/bundles/CampaignBundle/Config/config.php",
+        "line": 55
+      }
+    },
+    {
+      "name": "peak_interaction_timer_best_default_hour_start",
+      "default": 9,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_PEAK_INTERACTION_TIMER_BEST_DEFAULT_HOUR_START",
+      "container_param": "mautic.peak_interaction_timer_best_default_hour_start",
+      "config_form": "Mautic\\CampaignBundle\\Form\\Type\\ConfigType",
+      "references": 5,
+      "effective": true,
+      "bundle": "CampaignBundle",
+      "source": {
+        "file": "app/bundles/CampaignBundle/Config/config.php",
+        "line": 56
+      }
+    },
+    {
+      "name": "peak_interaction_timer_best_default_hour_end",
+      "default": 12,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_PEAK_INTERACTION_TIMER_BEST_DEFAULT_HOUR_END",
+      "container_param": "mautic.peak_interaction_timer_best_default_hour_end",
+      "config_form": "Mautic\\CampaignBundle\\Form\\Type\\ConfigType",
+      "references": 4,
+      "effective": true,
+      "bundle": "CampaignBundle",
+      "source": {
+        "file": "app/bundles/CampaignBundle/Config/config.php",
+        "line": 57
+      }
+    },
+    {
+      "name": "peak_interaction_timer_best_default_days",
+      "default": [
+        2,
+        1,
+        4
+      ],
+      "type": "array",
+      "env_processor": "json:",
+      "env_var": "MAUTIC_PEAK_INTERACTION_TIMER_BEST_DEFAULT_DAYS",
+      "container_param": "mautic.peak_interaction_timer_best_default_days",
+      "config_form": "Mautic\\CampaignBundle\\Form\\Type\\ConfigType",
+      "references": 4,
+      "effective": true,
+      "bundle": "CampaignBundle",
+      "source": {
+        "file": "app/bundles/CampaignBundle/Config/config.php",
+        "line": 58
+      }
+    },
+    {
+      "name": "peak_interaction_timer_fetch_interactions_from",
+      "default": "-60 days",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_PEAK_INTERACTION_TIMER_FETCH_INTERACTIONS_FROM",
+      "container_param": "mautic.peak_interaction_timer_fetch_interactions_from",
+      "config_form": "Mautic\\CampaignBundle\\Form\\Type\\ConfigType",
+      "references": 4,
+      "effective": true,
+      "bundle": "CampaignBundle",
+      "source": {
+        "file": "app/bundles/CampaignBundle/Config/config.php",
+        "line": 59
+      }
+    },
+    {
+      "name": "peak_interaction_timer_fetch_limit",
+      "default": 50,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_PEAK_INTERACTION_TIMER_FETCH_LIMIT",
+      "container_param": "mautic.peak_interaction_timer_fetch_limit",
+      "config_form": "Mautic\\CampaignBundle\\Form\\Type\\ConfigType",
+      "references": 4,
+      "effective": true,
+      "bundle": "CampaignBundle",
+      "source": {
+        "file": "app/bundles/CampaignBundle/Config/config.php",
+        "line": 60
+      }
+    },
+    {
+      "name": "peak_interaction_timer_max_optimal_days",
+      "default": 3,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_PEAK_INTERACTION_TIMER_MAX_OPTIMAL_DAYS",
+      "container_param": "mautic.peak_interaction_timer_max_optimal_days",
+      "references": 0,
+      "effective": true,
+      "bundle": "CampaignBundle",
+      "source": {
+        "file": "app/bundles/CampaignBundle/Config/config.php",
+        "line": 61
+      }
+    },
+    {
+      "name": "import_campaigns_dir",
+      "default": "%kernel.project_dir%/var/import",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_IMPORT_CAMPAIGNS_DIR",
+      "container_param": "mautic.import_campaigns_dir",
+      "references": 1,
+      "effective": true,
+      "bundle": "CampaignBundle",
+      "source": {
+        "file": "app/bundles/CampaignBundle/Config/config.php",
+        "line": 62
+      }
+    },
+    {
+      "name": "campaigns_resume_stuck_records_after",
+      "default": "2025-10-01 00:00:00",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_CAMPAIGNS_RESUME_STUCK_RECORDS_AFTER",
+      "container_param": "mautic.campaigns_resume_stuck_records_after",
+      "references": 1,
+      "effective": true,
+      "bundle": "CampaignBundle",
+      "source": {
+        "file": "app/bundles/CampaignBundle/Config/config.php",
+        "line": 63
+      }
+    },
+    {
+      "name": "campaign_republish_behavior",
+      "default": "count_all_time",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_CAMPAIGN_REPUBLISH_BEHAVIOR",
+      "container_param": "mautic.campaign_republish_behavior",
+      "config_form": "Mautic\\CampaignBundle\\Form\\Type\\ConfigType",
+      "references": 5,
+      "effective": true,
+      "bundle": "CampaignBundle",
+      "source": {
+        "file": "app/bundles/CampaignBundle/Config/config.php",
+        "line": 64
+      }
+    },
+    {
+      "name": "campaign_event_cache_ttl",
+      "default": 600,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_CAMPAIGN_EVENT_CACHE_TTL",
+      "container_param": "mautic.campaign_event_cache_ttl",
+      "references": 2,
+      "effective": true,
+      "bundle": "CampaignBundle",
+      "source": {
+        "file": "app/bundles/CampaignBundle/Config/config.php",
+        "line": 65
+      }
+    },
+    {
+      "name": "campaign_contact_count_cache_ttl",
+      "default": 43200,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_CAMPAIGN_CONTACT_COUNT_CACHE_TTL",
+      "container_param": "mautic.campaign_contact_count_cache_ttl",
+      "references": 1,
+      "effective": true,
+      "bundle": "CampaignBundle",
+      "source": {
+        "file": "app/bundles/CampaignBundle/Config/config.php",
+        "line": 66
+      }
+    },
+    {
+      "name": "marketplace_website_url",
+      "default": "%env(default::MARKETPLACE_WEBSITE_URL)%",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_MARKETPLACE_WEBSITE_URL",
+      "container_param": "mautic.marketplace_website_url",
+      "references": 2,
+      "overridden_by": [
+        "MarketplaceBundle"
+      ],
+      "effective": false,
+      "bundle": "CampaignBundle",
+      "source": {
+        "file": "app/bundles/CampaignBundle/Config/config.php",
+        "line": 67
+      }
+    },
+    {
+      "name": "config_allowed_parameters",
+      "default": [
+        "kernel.project_dir",
+        "kernel.logs_dir"
+      ],
+      "type": "array",
+      "env_processor": "json:",
+      "env_var": "MAUTIC_CONFIG_ALLOWED_PARAMETERS",
+      "container_param": "mautic.config_allowed_parameters",
+      "references": 1,
+      "effective": true,
+      "bundle": "ConfigBundle",
+      "source": {
+        "file": "app/bundles/ConfigBundle/Config/config.php",
+        "line": 34
+      }
+    },
+    {
+      "name": "site_url",
+      "default": "",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_SITE_URL",
+      "container_param": "mautic.site_url",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 38,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 170
+      }
+    },
+    {
+      "name": "webroot",
+      "default": "",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_WEBROOT",
+      "container_param": "mautic.webroot",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 5,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 171
+      }
+    },
+    {
+      "name": "404_page",
+      "default": "",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_404_PAGE",
+      "container_param": "mautic.404_page",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 5,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 172
+      }
+    },
+    {
+      "name": "cache_path",
+      "default": "%kernel.project_dir%/var/cache",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_CACHE_PATH",
+      "container_param": "mautic.cache_path",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 9,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 173
+      }
+    },
+    {
+      "name": "log_path",
+      "default": "%kernel.project_dir%/var/logs",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_LOG_PATH",
+      "container_param": "mautic.log_path",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 10,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 174
+      }
+    },
+    {
+      "name": "max_log_files",
+      "default": 7,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_MAX_LOG_FILES",
+      "container_param": "mautic.max_log_files",
+      "references": 1,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 175
+      }
+    },
+    {
+      "name": "log_file_name",
+      "default": "mautic_%kernel.environment%.php",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_LOG_FILE_NAME",
+      "container_param": "mautic.log_file_name",
+      "references": 1,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 176
+      }
+    },
+    {
+      "name": "image_path",
+      "default": "media/images",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_IMAGE_PATH",
+      "container_param": "mautic.image_path",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 10,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 177
+      }
+    },
+    {
+      "name": "media_path",
+      "default": "media",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_MEDIA_PATH",
+      "container_param": "mautic.media_path",
+      "references": 0,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 178
+      }
+    },
+    {
+      "name": "tmp_path",
+      "default": "%kernel.project_dir%/var/tmp",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_TMP_PATH",
+      "container_param": "mautic.tmp_path",
+      "references": 3,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 179
+      }
+    },
+    {
+      "name": "theme",
+      "default": "blank",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_THEME",
+      "container_param": "mautic.theme",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigThemeType",
+      "references": 42,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 180
+      }
+    },
+    {
+      "name": "theme_import_allowed_extensions",
+      "default": [
+        "json",
+        "twig",
+        "css",
+        "js",
+        "htm",
+        "html",
+        "txt",
+        "jpg",
+        "jpeg",
+        "png",
+        "gif"
+      ],
+      "type": "array",
+      "env_processor": "json:",
+      "env_var": "MAUTIC_THEME_IMPORT_ALLOWED_EXTENSIONS",
+      "container_param": "mautic.theme_import_allowed_extensions",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigThemeType",
+      "references": 5,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 181
+      }
+    },
+    {
+      "name": "brand_name",
+      "default": "Your Brand (configurable)",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_BRAND_NAME",
+      "container_param": "mautic.brand_name",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigThemeType",
+      "references": 9,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 182
+      }
+    },
+    {
+      "name": "primary_brand_color",
+      "default": "000000",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_PRIMARY_BRAND_COLOR",
+      "container_param": "mautic.primary_brand_color",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigThemeType",
+      "references": 4,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 183
+      }
+    },
+    {
+      "name": "rounded_corners",
+      "default": "0",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_ROUNDED_CORNERS",
+      "container_param": "mautic.rounded_corners",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigThemeType",
+      "references": 4,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 184
+      }
+    },
+    {
+      "name": "gravatar_enabled",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_GRAVATAR_ENABLED",
+      "container_param": "mautic.gravatar_enabled",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigPrivacyType",
+      "references": 6,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 185
+      }
+    },
+    {
+      "name": "db_driver",
+      "default": "pdo_mysql",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_DB_DRIVER",
+      "container_param": "mautic.db_driver",
+      "references": 10,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 186
+      }
+    },
+    {
+      "name": "db_host",
+      "default": "127.0.0.1",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_DB_HOST",
+      "container_param": "mautic.db_host",
+      "references": 2,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 187
+      }
+    },
+    {
+      "name": "db_port",
+      "default": 3306,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_DB_PORT",
+      "container_param": "mautic.db_port",
+      "references": 3,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 188
+      }
+    },
+    {
+      "name": "db_name",
+      "default": "",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_DB_NAME",
+      "container_param": "mautic.db_name",
+      "references": 3,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 189
+      }
+    },
+    {
+      "name": "db_user",
+      "default": "",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_DB_USER",
+      "container_param": "mautic.db_user",
+      "references": 3,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 190
+      }
+    },
+    {
+      "name": "db_password",
+      "default": "",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_DB_PASSWORD",
+      "container_param": "mautic.db_password",
+      "references": 5,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 191
+      }
+    },
+    {
+      "name": "db_table_prefix",
+      "default": "",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_DB_TABLE_PREFIX",
+      "container_param": "mautic.db_table_prefix",
+      "references": 14,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 192
+      }
+    },
+    {
+      "name": "db_host_ro",
+      "default": null,
+      "type": "null",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_DB_HOST_RO",
+      "container_param": "mautic.db_host_ro",
+      "references": 2,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 193
+      }
+    },
+    {
+      "name": "locale",
+      "default": "en_US",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_LOCALE",
+      "container_param": "mautic.locale",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 52,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 194
+      }
+    },
+    {
+      "name": "secret_key",
+      "default": "temp",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_SECRET_KEY",
+      "container_param": "mautic.secret_key",
+      "references": 13,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 195
+      }
+    },
+    {
+      "name": "dev_hosts",
+      "default": null,
+      "type": "array",
+      "env_processor": "json:",
+      "env_var": "MAUTIC_DEV_HOSTS",
+      "container_param": "mautic.dev_hosts",
+      "references": 4,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 196
+      }
+    },
+    {
+      "name": "trusted_hosts",
+      "default": null,
+      "type": "array",
+      "env_processor": "json:",
+      "env_var": "MAUTIC_TRUSTED_HOSTS",
+      "container_param": "mautic.trusted_hosts",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 8,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 197
+      }
+    },
+    {
+      "name": "trusted_proxies",
+      "default": null,
+      "type": "array",
+      "env_processor": "json:",
+      "env_var": "MAUTIC_TRUSTED_PROXIES",
+      "container_param": "mautic.trusted_proxies",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 6,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 198
+      }
+    },
+    {
+      "name": "validate_remote_domains",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_VALIDATE_REMOTE_DOMAINS",
+      "container_param": "mautic.validate_remote_domains",
+      "references": 2,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 199
+      }
+    },
+    {
+      "name": "allowed_remote_domains",
+      "default": null,
+      "type": "array",
+      "env_processor": "json:",
+      "env_var": "MAUTIC_ALLOWED_REMOTE_DOMAINS",
+      "container_param": "mautic.allowed_remote_domains",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 4,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 200
+      }
+    },
+    {
+      "name": "rememberme_key",
+      "default": "%mautic.secret_key%",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_REMEMBERME_KEY",
+      "container_param": "mautic.rememberme_key",
+      "references": 1,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 201
+      }
+    },
+    {
+      "name": "rememberme_lifetime",
+      "default": 7776000,
+      "type": "int",
+      "env_processor": "int:",
+      "env_var": "MAUTIC_REMEMBERME_LIFETIME",
+      "container_param": "mautic.rememberme_lifetime",
+      "references": 2,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 202
+      }
+    },
+    {
+      "name": "rememberme_path",
+      "default": "/",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_REMEMBERME_PATH",
+      "container_param": "mautic.rememberme_path",
+      "references": 1,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 203
+      }
+    },
+    {
+      "name": "rememberme_domain",
+      "default": "",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_REMEMBERME_DOMAIN",
+      "container_param": "mautic.rememberme_domain",
+      "references": 1,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 204
+      }
+    },
+    {
+      "name": "default_pagelimit",
+      "default": 30,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_DEFAULT_PAGELIMIT",
+      "container_param": "mautic.default_pagelimit",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 29,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 205
+      }
+    },
+    {
+      "name": "default_timezone",
+      "default": "UTC",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_DEFAULT_TIMEZONE",
+      "container_param": "mautic.default_timezone",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 9,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 206
+      }
+    },
+    {
+      "name": "date_format_full",
+      "default": "F j, Y g:i a T",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_DATE_FORMAT_FULL",
+      "container_param": "mautic.date_format_full",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 6,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 207
+      }
+    },
+    {
+      "name": "date_format_short",
+      "default": "D, M d",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_DATE_FORMAT_SHORT",
+      "container_param": "mautic.date_format_short",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 5,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 208
+      }
+    },
+    {
+      "name": "date_format_dateonly",
+      "default": "F j, Y",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_DATE_FORMAT_DATEONLY",
+      "container_param": "mautic.date_format_dateonly",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 10,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 209
+      }
+    },
+    {
+      "name": "date_format_timeonly",
+      "default": "g:i a",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_DATE_FORMAT_TIMEONLY",
+      "container_param": "mautic.date_format_timeonly",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 11,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 210
+      }
+    },
+    {
+      "name": "ip_lookup_service",
+      "default": "maxmind_download",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_IP_LOOKUP_SERVICE",
+      "container_param": "mautic.ip_lookup_service",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 13,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 211
+      }
+    },
+    {
+      "name": "ip_lookup_auth",
+      "default": "",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_IP_LOOKUP_AUTH",
+      "container_param": "mautic.ip_lookup_auth",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 6,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 212
+      }
+    },
+    {
+      "name": "ip_lookup_config",
+      "default": null,
+      "type": "array",
+      "env_processor": "json:",
+      "env_var": "MAUTIC_IP_LOOKUP_CONFIG",
+      "container_param": "mautic.ip_lookup_config",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 5,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 213
+      }
+    },
+    {
+      "name": "ip_lookup_create_organization",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_IP_LOOKUP_CREATE_ORGANIZATION",
+      "container_param": "mautic.ip_lookup_create_organization",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 6,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 214
+      }
+    },
+    {
+      "name": "transifex_api_token",
+      "default": "",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_TRANSIFEX_API_TOKEN",
+      "container_param": "mautic.transifex_api_token",
+      "references": 1,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 215
+      }
+    },
+    {
+      "name": "update_stability",
+      "default": "stable",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_UPDATE_STABILITY",
+      "container_param": "mautic.update_stability",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 6,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 216
+      }
+    },
+    {
+      "name": "cookie_path",
+      "default": "/",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_COOKIE_PATH",
+      "container_param": "mautic.cookie_path",
+      "references": 1,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 217
+      }
+    },
+    {
+      "name": "cookie_domain",
+      "default": "",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_COOKIE_DOMAIN",
+      "container_param": "mautic.cookie_domain",
+      "references": 1,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 218
+      }
+    },
+    {
+      "name": "cookie_secure",
+      "default": true,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_COOKIE_SECURE",
+      "container_param": "mautic.cookie_secure",
+      "references": 2,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 219
+      }
+    },
+    {
+      "name": "cookie_httponly",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_COOKIE_HTTPONLY",
+      "container_param": "mautic.cookie_httponly",
+      "references": 1,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 220
+      }
+    },
+    {
+      "name": "do_not_track_ips",
+      "default": null,
+      "type": "array",
+      "env_processor": "json:",
+      "env_var": "MAUTIC_DO_NOT_TRACK_IPS",
+      "container_param": "mautic.do_not_track_ips",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 5,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 221
+      }
+    },
+    {
+      "name": "do_not_track_bots",
+      "default": [
+        "MSNBOT",
+        "msnbot-media",
+        "bingbot",
+        "Googlebot",
+        "Google Web Preview",
+        "Mediapartners-Google",
+        "Baiduspider",
+        "Ezooms",
+        "YahooSeeker",
+        "Slurp",
+        "AltaVista",
+        "AVSearch",
+        "Mercator",
+        "Scooter",
+        "InfoSeek",
+        "Ultraseek",
+        "Lycos",
+        "Wget",
+        "YandexBot",
+        "Java/1.4.1_04",
+        "SiteBot",
+        "Exabot",
+        "AhrefsBot",
+        "MJ12bot",
+        "NetSeer crawler",
+        "TurnitinBot",
+        "magpie-crawler",
+        "Nutch Crawler",
+        "CMS Crawler",
+        "rogerbot",
+        "Domnutch",
+        "ssearch_bot",
+        "XoviBot",
+        "digincore",
+        "fr-crawler",
+        "SeznamBot",
+        "Seznam screenshot-generator",
+        "Facebot",
+        "facebookexternalhit",
+        "SimplePie",
+        "Riddler",
+        "007ac9 Crawler",
+        "360Spider",
+        "A6-Indexer",
+        "ADmantX",
+        "AHC",
+        "AISearchBot",
+        "APIs-Google",
+        "Aboundex",
+        "AddThis",
+        "Adidxbot",
+        "AdsBot-Google",
+        "AdsTxtCrawler",
+        "AdvBot",
+        "Ahrefs",
+        "AlphaBot",
+        "Amazon CloudFront",
+        "AndersPinkBot",
+        "Apache-HttpClient",
+        "Apercite",
+        "AppEngine-Google",
+        "Applebot",
+        "ArchiveBot",
+        "BDCbot",
+        "BIGLOTRON",
+        "BLEXBot",
+        "BLP_bbot",
+        "BTWebClient",
+        "BUbiNG",
+        "Baidu-YunGuanCe",
+        "Barkrowler",
+        "BehloolBot",
+        "BingPreview",
+        "BomboraBot",
+        "Bot.AraTurka.com",
+        "BoxcarBot",
+        "BrandVerity",
+        "Buck",
+        "CC Metadata Scaper",
+        "CCBot",
+        "CapsuleChecker",
+        "Cliqzbot",
+        "CloudFlare-AlwaysOnline",
+        "Companybook-Crawler",
+        "ContextAd Bot",
+        "CrunchBot",
+        "CrystalSemanticsBot",
+        "CyberPatrol",
+        "DareBoost",
+        "Datafeedwatch",
+        "Daum",
+        "DeuSu",
+        "developers.google.com",
+        "Diffbot",
+        "Digg Deeper",
+        "Digincore bot",
+        "Discordbot",
+        "Disqus",
+        "DnyzBot",
+        "Domain Re-Animator Bot",
+        "DomainStatsBot",
+        "DuckDuckBot",
+        "DuckDuckGo-Favicons-Bot",
+        "EZID",
+        "Embedly",
+        "EveryoneSocialBot",
+        "ExtLinksBot",
+        "FAST Enterprise Crawler",
+        "FAST-WebCrawler",
+        "Feedfetcher-Google",
+        "Feedly",
+        "Feedspotbot",
+        "FemtosearchBot",
+        "Fetch",
+        "Fever",
+        "Flamingo_SearchEngine",
+        "FlipboardProxy",
+        "Fyrebot",
+        "GarlikCrawler",
+        "Genieo",
+        "Gigablast",
+        "Gigabot",
+        "GingerCrawler",
+        "Gluten Free Crawler",
+        "GnowitNewsbot",
+        "Go-http-client",
+        "Google-Adwords-Instant",
+        "Gowikibot",
+        "GrapeshotCrawler",
+        "Grobbot",
+        "HTTrack",
+        "Hatena",
+        "IAS crawler",
+        "ICC-Crawler",
+        "IndeedBot",
+        "InterfaxScanBot",
+        "IstellaBot",
+        "James BOT",
+        "Jamie's Spider",
+        "Jetslide",
+        "Jetty",
+        "Jugendschutzprogramm-Crawler",
+        "K7MLWCBot",
+        "Kemvibot",
+        "KosmioBot",
+        "Landau-Media-Spider",
+        "Laserlikebot",
+        "Leikibot",
+        "Linguee Bot",
+        "LinkArchiver",
+        "LinkedInBot",
+        "LivelapBot",
+        "Luminator-robots",
+        "Mail.RU_Bot",
+        "Mastodon",
+        "MauiBot",
+        "Mediatoolkitbot",
+        "MegaIndex",
+        "MeltwaterNews",
+        "MetaJobBot",
+        "MetaURI",
+        "Miniflux",
+        "MojeekBot",
+        "Moreover",
+        "MuckRack",
+        "Multiviewbot",
+        "NING",
+        "NerdByNature.Bot",
+        "NetcraftSurveyAgent",
+        "Netvibes",
+        "Nimbostratus-Bot",
+        "Nuzzel",
+        "Ocarinabot",
+        "OpenHoseBot",
+        "OrangeBot",
+        "OutclicksBot",
+        "PR-CY.RU",
+        "PaperLiBot",
+        "Pcore-HTTP",
+        "PhantomJS",
+        "PiplBot",
+        "PocketParser",
+        "Primalbot",
+        "PrivacyAwareBot",
+        "Pulsepoint",
+        "Python-urllib",
+        "Qwantify",
+        "RankActiveLinkBot",
+        "RetrevoPageAnalyzer",
+        "SBL-BOT",
+        "SEMrushBot",
+        "SEOkicks",
+        "SWIMGBot",
+        "SafeDNSBot",
+        "SafeSearch microdata crawler",
+        "ScoutJet",
+        "Scrapy",
+        "Screaming Frog SEO Spider",
+        "SemanticScholarBot",
+        "SimpleCrawler",
+        "Siteimprove.com",
+        "SkypeUriPreview",
+        "Slack-ImgProxy",
+        "Slackbot",
+        "Snacktory",
+        "SocialRankIOBot",
+        "Sogou",
+        "Sonic",
+        "StorygizeBot",
+        "SurveyBot",
+        "Sysomos",
+        "TangibleeBot",
+        "TelegramBot",
+        "Teoma",
+        "Thinklab",
+        "TinEye",
+        "ToutiaoSpider",
+        "Traackr.com",
+        "Trove",
+        "TweetmemeBot",
+        "Twitterbot",
+        "Twurly",
+        "Upflow",
+        "UptimeRobot",
+        "UsineNouvelleCrawler",
+        "Veoozbot",
+        "WeSEE:Search",
+        "WhatsApp",
+        "Xenu Link Sleuth",
+        "Y!J",
+        "YaK",
+        "Yahoo Link Preview",
+        "Yeti",
+        "YisouSpider",
+        "Zabbix",
+        "ZoominfoBot",
+        "ZumBot",
+        "ZuperlistBot",
+        "^LCC ",
+        "acapbot",
+        "acoonbot",
+        "adbeat_bot",
+        "adscanner",
+        "aiHitBot",
+        "antibot",
+        "arabot",
+        "archive.org_bot",
+        "axios",
+        "backlinkcrawler",
+        "betaBot",
+        "bibnum.bnf",
+        "binlar",
+        "bitlybot",
+        "blekkobot",
+        "blogmuraBot",
+        "bnf.fr_bot",
+        "bot-pge.chlooe.com",
+        "botify",
+        "brainobot",
+        "buzzbot",
+        "cXensebot",
+        "careerbot",
+        "centurybot9",
+        "changedetection",
+        "check_http",
+        "citeseerxbot",
+        "coccoc",
+        "collection@infegy.com",
+        "content crawler spider",
+        "contxbot",
+        "convera",
+        "crawler4j",
+        "curl",
+        "datagnionbot",
+        "dcrawl",
+        "deadlinkchecker",
+        "discobot",
+        "domaincrawler",
+        "dotbot",
+        "drupact",
+        "ec2linkfinder",
+        "edisterbot",
+        "electricmonk",
+        "elisabot",
+        "epicbot",
+        "eright",
+        "europarchive.org",
+        "exabot",
+        "ezooms",
+        "filterdb.iss.net",
+        "findlink",
+        "findthatfile",
+        "findxbot",
+        "fluffy",
+        "fuelbot",
+        "g00g1e.net",
+        "g2reader-bot",
+        "gnam gnam spider",
+        "google-xrawler",
+        "grub.org",
+        "gslfbot",
+        "heritrix",
+        "http_get",
+        "httpunit",
+        "ia_archiver",
+        "ichiro",
+        "imrbot",
+        "integromedb",
+        "intelium_bot",
+        "ip-web-crawler.com",
+        "ips-agent",
+        "iskanie",
+        "it2media-domain-crawler",
+        "jyxobot",
+        "lb-spider",
+        "libwww",
+        "linkapediabot",
+        "linkdex",
+        "lipperhey",
+        "lssbot",
+        "lssrocketcrawler",
+        "ltx71",
+        "mappydata",
+        "memorybot",
+        "mindUpBot",
+        "mlbot",
+        "moatbot",
+        "msnbot",
+        "msrbot",
+        "nerdybot",
+        "netEstate NE Crawler",
+        "netresearchserver",
+        "newsharecounts",
+        "newspaper",
+        "niki-bot",
+        "nutch",
+        "okhttp",
+        "omgili",
+        "openindexspider",
+        "page2rss",
+        "panscient",
+        "phpcrawl",
+        "pingdom",
+        "pinterest",
+        "postrank",
+        "proximic",
+        "psbot",
+        "purebot",
+        "python-requests",
+        "redditbot",
+        "scribdbot",
+        "seekbot",
+        "semanticbot",
+        "sentry",
+        "seoscanners",
+        "seznambot",
+        "sistrix crawler",
+        "sitebot",
+        "siteexplorer.info",
+        "smtbot",
+        "spbot",
+        "speedy",
+        "summify",
+        "tagoobot",
+        "toplistbot",
+        "tracemyfile",
+        "trendictionbot",
+        "turnitinbot",
+        "twengabot",
+        "um-LN",
+        "urlappendbot",
+        "vebidoobot",
+        "vkShare",
+        "voilabot",
+        "wbsearchbot",
+        "web-archive-net.com.bot",
+        "webcompanycrawler",
+        "webmon",
+        "wget",
+        "wocbot",
+        "woobot",
+        "woriobot",
+        "wotbox",
+        "xovibot",
+        "yacybot",
+        "yandex.com",
+        "yanga",
+        "yoozBot",
+        "zgrab"
+      ],
+      "type": "array",
+      "env_processor": "json:",
+      "env_var": "MAUTIC_DO_NOT_TRACK_BOTS",
+      "container_param": "mautic.do_not_track_bots",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 5,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 222
+      }
+    },
+    {
+      "name": "do_not_track_internal_ips",
+      "default": null,
+      "type": "array",
+      "env_processor": "json:",
+      "env_var": "MAUTIC_DO_NOT_TRACK_INTERNAL_IPS",
+      "container_param": "mautic.do_not_track_internal_ips",
+      "references": 1,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 613
+      }
+    },
+    {
+      "name": "track_private_ip_ranges",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_TRACK_PRIVATE_IP_RANGES",
+      "container_param": "mautic.track_private_ip_ranges",
+      "references": 1,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 614
+      }
+    },
+    {
+      "name": "link_shortener_url",
+      "default": null,
+      "type": "null",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_LINK_SHORTENER_URL",
+      "container_param": "mautic.link_shortener_url",
+      "references": 0,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 615
+      }
+    },
+    {
+      "name": "shortener_email_enable",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_SHORTENER_EMAIL_ENABLE",
+      "container_param": "mautic.shortener_email_enable",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 6,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 616
+      }
+    },
+    {
+      "name": "shortener_sms_enable",
+      "default": true,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_SHORTENER_SMS_ENABLE",
+      "container_param": "mautic.shortener_sms_enable",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 6,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 617
+      }
+    },
+    {
+      "name": "cached_data_timeout",
+      "default": 10,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_CACHED_DATA_TIMEOUT",
+      "container_param": "mautic.cached_data_timeout",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 9,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 618
+      }
+    },
+    {
+      "name": "batch_sleep_time",
+      "default": 1,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_BATCH_SLEEP_TIME",
+      "container_param": "mautic.batch_sleep_time",
+      "references": 2,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 619
+      }
+    },
+    {
+      "name": "batch_campaign_sleep_time",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_BATCH_CAMPAIGN_SLEEP_TIME",
+      "container_param": "mautic.batch_campaign_sleep_time",
+      "references": 0,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 620
+      }
+    },
+    {
+      "name": "transliterate_page_title",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_TRANSLITERATE_PAGE_TITLE",
+      "container_param": "mautic.transliterate_page_title",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 7,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 621
+      }
+    },
+    {
+      "name": "cors_restrict_domains",
+      "default": true,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_CORS_RESTRICT_DOMAINS",
+      "container_param": "mautic.cors_restrict_domains",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 8,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 622
+      }
+    },
+    {
+      "name": "cors_valid_domains",
+      "default": null,
+      "type": "array",
+      "env_processor": "json:",
+      "env_var": "MAUTIC_CORS_VALID_DOMAINS",
+      "container_param": "mautic.cors_valid_domains",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 6,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 623
+      }
+    },
+    {
+      "name": "headers_sts",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_HEADERS_STS",
+      "container_param": "mautic.headers_sts",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 8,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 624
+      }
+    },
+    {
+      "name": "headers_sts_expire_time",
+      "default": 60,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_HEADERS_STS_EXPIRE_TIME",
+      "container_param": "mautic.headers_sts_expire_time",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 5,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 625
+      }
+    },
+    {
+      "name": "headers_sts_subdomains",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_HEADERS_STS_SUBDOMAINS",
+      "container_param": "mautic.headers_sts_subdomains",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 7,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 626
+      }
+    },
+    {
+      "name": "headers_sts_preload",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_HEADERS_STS_PRELOAD",
+      "container_param": "mautic.headers_sts_preload",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 7,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 627
+      }
+    },
+    {
+      "name": "max_entity_lock_time",
+      "default": 0,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_MAX_ENTITY_LOCK_TIME",
+      "container_param": "mautic.max_entity_lock_time",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 4,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 628
+      }
+    },
+    {
+      "name": "default_daterange_filter",
+      "default": "-1 month",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_DEFAULT_DATERANGE_FILTER",
+      "container_param": "mautic.default_daterange_filter",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 5,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 629
+      }
+    },
+    {
+      "name": "debug",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_DEBUG",
+      "container_param": "mautic.debug",
+      "references": 46,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 630
+      }
+    },
+    {
+      "name": "anonymize_ip_address_in_background",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_ANONYMIZE_IP_ADDRESS_IN_BACKGROUND",
+      "container_param": "mautic.anonymize_ip_address_in_background",
+      "references": 1,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 631
+      }
+    },
+    {
+      "name": "rss_notification_url",
+      "default": "",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_RSS_NOTIFICATION_URL",
+      "container_param": "mautic.rss_notification_url",
+      "references": 1,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 632
+      }
+    },
+    {
+      "name": "motd_url",
+      "default": "https://mautic.github.io/motd/motd.json",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_MOTD_URL",
+      "container_param": "mautic.motd_url",
+      "references": 1,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 633
+      }
+    },
+    {
+      "name": "motd_cache_path",
+      "default": "%mautic.cache_path%/motd.json",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_MOTD_CACHE_PATH",
+      "container_param": "mautic.motd_cache_path",
+      "references": 1,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 634
+      }
+    },
+    {
+      "name": "motd_cache_ttl",
+      "default": 3600,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_MOTD_CACHE_TTL",
+      "container_param": "mautic.motd_cache_ttl",
+      "references": 1,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 635
+      }
+    },
+    {
+      "name": "translations_list_url",
+      "default": "https://language-packs.mautic.com/manifest.json",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_TRANSLATIONS_LIST_URL",
+      "container_param": "mautic.translations_list_url",
+      "references": 1,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 636
+      }
+    },
+    {
+      "name": "translations_fetch_url",
+      "default": "https://language-packs.mautic.com/",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_TRANSLATIONS_FETCH_URL",
+      "container_param": "mautic.translations_fetch_url",
+      "references": 1,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 637
+      }
+    },
+    {
+      "name": "stats_update_url",
+      "default": "https://updates.mautic.org/stats/send",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_STATS_UPDATE_URL",
+      "container_param": "mautic.stats_update_url",
+      "references": 1,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 638
+      }
+    },
+    {
+      "name": "install_source",
+      "default": "Mautic",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_INSTALL_SOURCE",
+      "container_param": "mautic.install_source",
+      "references": 1,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 639
+      }
+    },
+    {
+      "name": "system_update_url",
+      "default": "https://api.github.com/repos/mautic/mautic/releases",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_SYSTEM_UPDATE_URL",
+      "container_param": "mautic.system_update_url",
+      "references": 1,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 640
+      }
+    },
+    {
+      "name": "editor_fonts",
+      "default": [
+        {
+          "name": "Arial",
+          "font": "Arial, Helvetica Neue, Helvetica, sans-serif"
+        },
+        {
+          "name": "Bitter",
+          "font": "Bitter, Georgia, Times, Times New Roman, serif",
+          "url": "https://fonts.googleapis.com/css?family=Bitter"
+        },
+        {
+          "name": "Courier New",
+          "font": "Courier New, Courier, Lucida Sans Typewriter, Lucida Typewriter, monospace"
+        },
+        {
+          "name": "Droid Serif",
+          "font": "Droid Serif, Georgia, Times, Times New Roman, serif",
+          "url": "https://fonts.googleapis.com/css?family=Droid+Serif"
+        },
+        {
+          "name": "Georgia",
+          "font": "Georgia, Times, Times New Roman, serif"
+        },
+        {
+          "name": "Helvetica",
+          "font": "Helvetica Neue, Helvetica, Arial, sans-serif"
+        },
+        {
+          "name": "Lato",
+          "font": "Lato, Tahoma, Verdana, Segoe, sans-serif",
+          "url": "https://fonts.googleapis.com/css?family=Lato"
+        },
+        {
+          "name": "Lucida Sans Unicode",
+          "font": "Lucida Sans Unicode, Lucida Grande, Lucida Sans, Geneva, Verdana, sans-serif"
+        },
+        {
+          "name": "Montserrat",
+          "font": "Montserrat, Trebuchet MS, Lucida Grande, Lucida Sans Unicode, Lucida Sans, Tahoma, sans-serif",
+          "url": "https://fonts.googleapis.com/css?family=Montserrat"
+        },
+        {
+          "name": "Open Sans",
+          "font": "Open Sans, Helvetica Neue, Helvetica, Arial, sans-serif",
+          "url": "https://fonts.googleapis.com/css?family=Open+Sans"
+        },
+        {
+          "name": "Roboto",
+          "font": "Roboto, Tahoma, Verdana, Segoe, sans-serif",
+          "url": "https://fonts.googleapis.com/css?family=Roboto"
+        },
+        {
+          "name": "Source Sans Pro",
+          "font": "Source Sans Pro, Tahoma, Verdana, Segoe, sans-serif",
+          "url": "https://fonts.googleapis.com/css?family=Source+Sans+Pro"
+        },
+        {
+          "name": "Tahoma",
+          "font": "Tahoma, Geneva, Segoe, sans-serif"
+        },
+        {
+          "name": "Times New Roman",
+          "font": "TimesNewRoman, Times New Roman, Times, Beskerville, Georgia, serif"
+        },
+        {
+          "name": "Trebuchet MS",
+          "font": "Trebuchet MS, Lucida Grande, Lucida Sans Unicode, Lucida Sans, Tahoma, sans-serif"
+        },
+        {
+          "name": "Ubuntu",
+          "font": "Ubuntu, Tahoma, Verdana, Segoe, sans-serif",
+          "url": "https://fonts.googleapis.com/css?family=Ubuntu"
+        },
+        {
+          "name": "Verdana",
+          "font": "Verdana, Geneva, sans-serif"
+        },
+        {
+          "name": "ヒラギノ角ゴ Pro W3",
+          "font": "ヒラギノ角ゴ Pro W3, Hiragino Kaku Gothic Pro,Osaka, メイリオ, Meiryo, ＭＳ Ｐゴシック, MS PGothic, sans-serif"
+        },
+        {
+          "name": "メイリオ",
+          "font": "メイリオ, Meiryo, ＭＳ Ｐゴシック, MS PGothic, ヒラギノ角ゴ Pro W3, Hiragino Kaku Gothic Pro,Osaka, sans-serif"
+        }
+      ],
+      "type": "array",
+      "env_processor": "json:",
+      "env_var": "MAUTIC_EDITOR_FONTS",
+      "container_param": "mautic.editor_fonts",
+      "references": 2,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 641
+      }
+    },
+    {
+      "name": "composer_updates",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_COMPOSER_UPDATES",
+      "container_param": "mautic.composer_updates",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 8,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 727
+      }
+    },
+    {
+      "name": "redis_primary_only",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_REDIS_PRIMARY_ONLY",
+      "container_param": "mautic.redis_primary_only",
+      "references": 2,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 728
+      }
+    },
+    {
+      "name": "shortener_service",
+      "default": null,
+      "type": "null",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_SHORTENER_SERVICE",
+      "container_param": "mautic.shortener_service",
+      "config_form": "Mautic\\CoreBundle\\Form\\Type\\ConfigType",
+      "references": 6,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 729
+      }
+    },
+    {
+      "name": "gdpr_user_purge_threshold",
+      "default": 1095,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_GDPR_USER_PURGE_THRESHOLD",
+      "container_param": "mautic.gdpr_user_purge_threshold",
+      "references": 1,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 730
+      }
+    },
+    {
+      "name": "support_mautic_enabled",
+      "default": true,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_SUPPORT_MAUTIC_ENABLED",
+      "container_param": "mautic.support_mautic_enabled",
+      "references": 0,
+      "effective": true,
+      "bundle": "CoreBundle",
+      "source": {
+        "file": "app/bundles/CoreBundle/Config/config.php",
+        "line": 731
+      }
+    },
+    {
+      "name": "dashboard_import_dir",
+      "default": "%mautic.application_dir%/app/assets/dashboards",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_DASHBOARD_IMPORT_DIR",
+      "container_param": "mautic.dashboard_import_dir",
+      "references": 1,
+      "effective": true,
+      "bundle": "DashboardBundle",
+      "source": {
+        "file": "app/bundles/DashboardBundle/Config/config.php",
+        "line": 18
+      }
+    },
+    {
+      "name": "dashboard_import_user_dir",
+      "default": "%mautic.application_dir%/media/dashboards",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_DASHBOARD_IMPORT_USER_DIR",
+      "container_param": "mautic.dashboard_import_user_dir",
+      "references": 1,
+      "effective": true,
+      "bundle": "DashboardBundle",
+      "source": {
+        "file": "app/bundles/DashboardBundle/Config/config.php",
+        "line": 19
+      }
+    },
+    {
+      "name": "mailer_from_name",
+      "default": "Mautic",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_MAILER_FROM_NAME",
+      "container_param": "mautic.mailer_from_name",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 9,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 38
+      }
+    },
+    {
+      "name": "mailer_from_email",
+      "default": "email@yoursite.com",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_MAILER_FROM_EMAIL",
+      "container_param": "mautic.mailer_from_email",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 8,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 39
+      }
+    },
+    {
+      "name": "mailer_reply_to_email",
+      "default": null,
+      "type": "null",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_MAILER_REPLY_TO_EMAIL",
+      "container_param": "mautic.mailer_reply_to_email",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 6,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 40
+      }
+    },
+    {
+      "name": "mailer_return_path",
+      "default": null,
+      "type": "null",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_MAILER_RETURN_PATH",
+      "container_param": "mautic.mailer_return_path",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 4,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 41
+      }
+    },
+    {
+      "name": "mailer_address_length_limit",
+      "default": 320,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_MAILER_ADDRESS_LENGTH_LIMIT",
+      "container_param": "mautic.mailer_address_length_limit",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 3,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 42
+      }
+    },
+    {
+      "name": "mailer_append_tracking_pixel",
+      "default": true,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_MAILER_APPEND_TRACKING_PIXEL",
+      "container_param": "mautic.mailer_append_tracking_pixel",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 4,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 43
+      }
+    },
+    {
+      "name": "mailer_convert_embed_images",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_MAILER_CONVERT_EMBED_IMAGES",
+      "container_param": "mautic.mailer_convert_embed_images",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 4,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 44
+      }
+    },
+    {
+      "name": "mailer_custom_headers",
+      "default": null,
+      "type": "array",
+      "env_processor": "json:",
+      "env_var": "MAUTIC_MAILER_CUSTOM_HEADERS",
+      "container_param": "mautic.mailer_custom_headers",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 4,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 45
+      }
+    },
+    {
+      "name": "mailer_dsn",
+      "default": "smtp://localhost:1025",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_MAILER_DSN",
+      "container_param": "mautic.mailer_dsn",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 5,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 46
+      }
+    },
+    {
+      "name": "unsubscribe_text",
+      "default": null,
+      "type": "null",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_UNSUBSCRIBE_TEXT",
+      "container_param": "mautic.unsubscribe_text",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 8,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 47
+      }
+    },
+    {
+      "name": "webview_text",
+      "default": null,
+      "type": "null",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_WEBVIEW_TEXT",
+      "container_param": "mautic.webview_text",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 7,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 48
+      }
+    },
+    {
+      "name": "unsubscribe_message",
+      "default": null,
+      "type": "null",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_UNSUBSCRIBE_MESSAGE",
+      "container_param": "mautic.unsubscribe_message",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 7,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 49
+      }
+    },
+    {
+      "name": "resubscribe_message",
+      "default": null,
+      "type": "null",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_RESUBSCRIBE_MESSAGE",
+      "container_param": "mautic.resubscribe_message",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 7,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 50
+      }
+    },
+    {
+      "name": "email_default_preference_center_id",
+      "default": null,
+      "type": "null",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_EMAIL_DEFAULT_PREFERENCE_CENTER_ID",
+      "container_param": "mautic.email_default_preference_center_id",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 3,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 51
+      }
+    },
+    {
+      "name": "email_default_utm_source",
+      "default": null,
+      "type": "null",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_EMAIL_DEFAULT_UTM_SOURCE",
+      "container_param": "mautic.email_default_utm_source",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 3,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 52
+      }
+    },
+    {
+      "name": "email_default_utm_medium",
+      "default": null,
+      "type": "null",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_EMAIL_DEFAULT_UTM_MEDIUM",
+      "container_param": "mautic.email_default_utm_medium",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 3,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 53
+      }
+    },
+    {
+      "name": "email_default_utm_campaign",
+      "default": null,
+      "type": "null",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_EMAIL_DEFAULT_UTM_CAMPAIGN",
+      "container_param": "mautic.email_default_utm_campaign",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 3,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 54
+      }
+    },
+    {
+      "name": "email_default_utm_content",
+      "default": null,
+      "type": "null",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_EMAIL_DEFAULT_UTM_CONTENT",
+      "container_param": "mautic.email_default_utm_content",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 3,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 55
+      }
+    },
+    {
+      "name": "monitored_email",
+      "default": {
+        "general": {
+          "address": null,
+          "host": null,
+          "port": "993",
+          "encryption": "/ssl",
+          "user": null,
+          "password": null,
+          "use_attachments": false
+        },
+        "EmailBundle_bounces": {
+          "address": null,
+          "host": null,
+          "port": "993",
+          "encryption": "/ssl",
+          "user": null,
+          "password": null,
+          "override_settings": 0,
+          "folder": null
+        },
+        "EmailBundle_unsubscribes": {
+          "address": null,
+          "host": null,
+          "port": "993",
+          "encryption": "/ssl",
+          "user": null,
+          "password": null,
+          "override_settings": 0,
+          "folder": null
+        },
+        "EmailBundle_replies": {
+          "address": null,
+          "host": null,
+          "port": "993",
+          "encryption": "/ssl",
+          "user": null,
+          "password": null,
+          "override_settings": 0,
+          "folder": null
+        }
+      },
+      "type": "array",
+      "env_processor": "json:",
+      "env_var": "MAUTIC_MONITORED_EMAIL",
+      "container_param": "mautic.monitored_email",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 20,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 56
+      }
+    },
+    {
+      "name": "mailer_is_owner",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_MAILER_IS_OWNER",
+      "container_param": "mautic.mailer_is_owner",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 7,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 97
+      }
+    },
+    {
+      "name": "disable_unsubscribe_link_header",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_DISABLE_UNSUBSCRIBE_LINK_HEADER",
+      "container_param": "mautic.disable_unsubscribe_link_header",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 5,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 98
+      }
+    },
+    {
+      "name": "default_signature_text",
+      "default": null,
+      "type": "null",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_DEFAULT_SIGNATURE_TEXT",
+      "container_param": "mautic.default_signature_text",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 6,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 99
+      }
+    },
+    {
+      "name": "email_frequency_number",
+      "default": 0,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_EMAIL_FREQUENCY_NUMBER",
+      "container_param": "mautic.email_frequency_number",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 2,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 100
+      }
+    },
+    {
+      "name": "email_frequency_time",
+      "default": "DAY",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_EMAIL_FREQUENCY_TIME",
+      "container_param": "mautic.email_frequency_time",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 2,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 101
+      }
+    },
+    {
+      "name": "show_contact_preferences",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_SHOW_CONTACT_PREFERENCES",
+      "container_param": "mautic.show_contact_preferences",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 4,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 102
+      }
+    },
+    {
+      "name": "show_contact_frequency",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_SHOW_CONTACT_FREQUENCY",
+      "container_param": "mautic.show_contact_frequency",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 6,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 103
+      }
+    },
+    {
+      "name": "show_contact_pause_dates",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_SHOW_CONTACT_PAUSE_DATES",
+      "container_param": "mautic.show_contact_pause_dates",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 6,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 104
+      }
+    },
+    {
+      "name": "show_contact_preferred_channels",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_SHOW_CONTACT_PREFERRED_CHANNELS",
+      "container_param": "mautic.show_contact_preferred_channels",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 6,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 105
+      }
+    },
+    {
+      "name": "show_contact_categories",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_SHOW_CONTACT_CATEGORIES",
+      "container_param": "mautic.show_contact_categories",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 6,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 106
+      }
+    },
+    {
+      "name": "show_contact_segments",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_SHOW_CONTACT_SEGMENTS",
+      "container_param": "mautic.show_contact_segments",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 6,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 107
+      }
+    },
+    {
+      "name": "validate_unsubscribe_emails",
+      "default": true,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_VALIDATE_UNSUBSCRIBE_EMAILS",
+      "container_param": "mautic.validate_unsubscribe_emails",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 6,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 108
+      }
+    },
+    {
+      "name": "disable_trackable_urls",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_DISABLE_TRACKABLE_URLS",
+      "container_param": "mautic.disable_trackable_urls",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 5,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 109
+      }
+    },
+    {
+      "name": "email_draft_enabled",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_EMAIL_DRAFT_ENABLED",
+      "container_param": "mautic.email_draft_enabled",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 4,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 110
+      }
+    },
+    {
+      "name": "theme_email_default",
+      "default": "blank",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_THEME_EMAIL_DEFAULT",
+      "container_param": "mautic.theme_email_default",
+      "references": 1,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 111
+      }
+    },
+    {
+      "name": "mailer_memory_msg_limit",
+      "default": 100,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_MAILER_MEMORY_MSG_LIMIT",
+      "container_param": "mautic.mailer_memory_msg_limit",
+      "references": 1,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 112
+      }
+    },
+    {
+      "name": "minify_email_html",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_MINIFY_EMAIL_HTML",
+      "container_param": "mautic.minify_email_html",
+      "config_form": "Mautic\\EmailBundle\\Form\\Type\\ConfigType",
+      "references": 2,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 113
+      }
+    },
+    {
+      "name": "bot_helper_bot_ratio_threshold",
+      "default": 0.6,
+      "type": "float",
+      "env_processor": "float:",
+      "env_var": "MAUTIC_BOT_HELPER_BOT_RATIO_THRESHOLD",
+      "container_param": "mautic.bot_helper_bot_ratio_threshold",
+      "references": 1,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 114
+      }
+    },
+    {
+      "name": "bot_helper_time_email_threshold",
+      "default": 2,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_BOT_HELPER_TIME_EMAIL_THRESHOLD",
+      "container_param": "mautic.bot_helper_time_email_threshold",
+      "references": 1,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 115
+      }
+    },
+    {
+      "name": "bot_helper_blocked_user_agents",
+      "default": [
+        "Googlebot/2.1 (+http://www.google.com/bot.html)",
+        "LinkedInBot/1.0 (compatible; Mozilla/5.0; Jakarta Commons-HttpClient/3.1 +http://www.linkedin.com)"
+      ],
+      "type": "array",
+      "env_processor": "json:",
+      "env_var": "MAUTIC_BOT_HELPER_BLOCKED_USER_AGENTS",
+      "container_param": "mautic.bot_helper_blocked_user_agents",
+      "references": 1,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 116
+      }
+    },
+    {
+      "name": "bot_helper_blocked_ip_addresses",
+      "default": null,
+      "type": "array",
+      "env_processor": "json:",
+      "env_var": "MAUTIC_BOT_HELPER_BLOCKED_IP_ADDRESSES",
+      "container_param": "mautic.bot_helper_blocked_ip_addresses",
+      "references": 1,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 121
+      }
+    },
+    {
+      "name": "smime_signing_enabled",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_SMIME_SIGNING_ENABLED",
+      "container_param": "mautic.smime_signing_enabled",
+      "references": 1,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 122
+      }
+    },
+    {
+      "name": "smime_certificates_path",
+      "default": "%kernel.project_dir%/var/smime_certificates",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_SMIME_CERTIFICATES_PATH",
+      "container_param": "mautic.smime_certificates_path",
+      "references": 1,
+      "effective": true,
+      "bundle": "EmailBundle",
+      "source": {
+        "file": "app/bundles/EmailBundle/Config/config.php",
+        "line": 123
+      }
+    },
+    {
+      "name": "form_upload_dir",
+      "default": "%mautic.application_dir%/media/files/form",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_FORM_UPLOAD_DIR",
+      "container_param": "mautic.form_upload_dir",
+      "references": 1,
+      "effective": true,
+      "bundle": "FormBundle",
+      "source": {
+        "file": "app/bundles/FormBundle/Config/config.php",
+        "line": 41
+      }
+    },
+    {
+      "name": "blacklisted_extensions",
+      "default": [
+        "php",
+        "sh"
+      ],
+      "type": "array",
+      "env_processor": "json:",
+      "env_var": "MAUTIC_BLACKLISTED_EXTENSIONS",
+      "container_param": "mautic.blacklisted_extensions",
+      "references": 1,
+      "effective": true,
+      "bundle": "FormBundle",
+      "source": {
+        "file": "app/bundles/FormBundle/Config/config.php",
+        "line": 42
+      }
+    },
+    {
+      "name": "do_not_submit_emails",
+      "default": null,
+      "type": "array",
+      "env_processor": "json:",
+      "env_var": "MAUTIC_DO_NOT_SUBMIT_EMAILS",
+      "container_param": "mautic.do_not_submit_emails",
+      "config_form": "Mautic\\FormBundle\\Form\\Type\\ConfigFormType",
+      "references": 3,
+      "effective": true,
+      "bundle": "FormBundle",
+      "source": {
+        "file": "app/bundles/FormBundle/Config/config.php",
+        "line": 43
+      }
+    },
+    {
+      "name": "blocked_free_email_providers",
+      "default": {
+        "expr": "BlockedFreeEmailProvidersHelper::load()"
+      },
+      "type": "expr",
+      "env_processor": "(depends on the run-time value)",
+      "env_var": "MAUTIC_BLOCKED_FREE_EMAIL_PROVIDERS",
+      "container_param": "mautic.blocked_free_email_providers",
+      "config_form": "Mautic\\FormBundle\\Form\\Type\\ConfigFormType",
+      "references": 3,
+      "effective": true,
+      "bundle": "FormBundle",
+      "source": {
+        "file": "app/bundles/FormBundle/Config/config.php",
+        "line": 44
+      }
+    },
+    {
+      "name": "form_results_data_sources",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_FORM_RESULTS_DATA_SOURCES",
+      "container_param": "mautic.form_results_data_sources",
+      "config_form": "Mautic\\FormBundle\\Form\\Type\\ConfigFormType",
+      "references": 6,
+      "effective": true,
+      "bundle": "FormBundle",
+      "source": {
+        "file": "app/bundles/FormBundle/Config/config.php",
+        "line": 45
+      }
+    },
+    {
+      "name": "successful_submit_action",
+      "default": "top",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_SUCCESSFUL_SUBMIT_ACTION",
+      "container_param": "mautic.successful_submit_action",
+      "config_form": "Mautic\\FormBundle\\Form\\Type\\ConfigFormType",
+      "references": 2,
+      "effective": true,
+      "bundle": "FormBundle",
+      "source": {
+        "file": "app/bundles/FormBundle/Config/config.php",
+        "line": 46
+      }
+    },
+    {
+      "name": "form_field_autofill",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_FORM_FIELD_AUTOFILL",
+      "container_param": "mautic.form_field_autofill",
+      "config_form": "Mautic\\FormBundle\\Form\\Type\\ConfigFormType",
+      "references": 5,
+      "effective": true,
+      "bundle": "FormBundle",
+      "source": {
+        "file": "app/bundles/FormBundle/Config/config.php",
+        "line": 47
+      }
+    },
+    {
+      "name": "parallel_import_limit",
+      "default": 1,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_PARALLEL_IMPORT_LIMIT",
+      "container_param": "mautic.parallel_import_limit",
+      "references": 1,
+      "effective": true,
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Config/config.php",
+        "line": 108
+      }
+    },
+    {
+      "name": "background_import_if_more_rows_than",
+      "default": 0,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_BACKGROUND_IMPORT_IF_MORE_ROWS_THAN",
+      "container_param": "mautic.background_import_if_more_rows_than",
+      "config_form": "Mautic\\LeadBundle\\Form\\Type\\ConfigType",
+      "references": 4,
+      "effective": true,
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Config/config.php",
+        "line": 109
+      }
+    },
+    {
+      "name": "contact_api_count_cache_ttl",
+      "default": 5,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_CONTACT_API_COUNT_CACHE_TTL",
+      "container_param": "mautic.contact_api_count_cache_ttl",
+      "references": 1,
+      "effective": true,
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Config/config.php",
+        "line": 110
+      }
+    },
+    {
+      "name": "delete_segment_in_background",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_DELETE_SEGMENT_IN_BACKGROUND",
+      "container_param": "mautic.delete_segment_in_background",
+      "references": 1,
+      "effective": true,
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Config/config.php",
+        "line": 111
+      }
+    },
+    {
+      "name": "segment_api_count_cache_ttl",
+      "default": 43200,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_SEGMENT_API_COUNT_CACHE_TTL",
+      "container_param": "mautic.segment_api_count_cache_ttl",
+      "references": 1,
+      "effective": true,
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Config/config.php",
+        "line": 112
+      }
+    },
+    {
+      "name": "contact_columns",
+      "default": [
+        "name",
+        "email",
+        "location",
+        "stage",
+        "points",
+        "last_active",
+        "id"
+      ],
+      "type": "array",
+      "env_processor": "json:",
+      "env_var": "MAUTIC_CONTACT_COLUMNS",
+      "container_param": "mautic.contact_columns",
+      "config_form": "Mautic\\LeadBundle\\Form\\Type\\ConfigType",
+      "references": 6,
+      "effective": true,
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Config/config.php",
+        "line": 113
+      }
+    },
+    {
+      "name": "company_columns",
+      "default": [
+        "companyname",
+        "companyemail",
+        "companywebsite",
+        "score",
+        "leadcount",
+        "id"
+      ],
+      "type": "array",
+      "env_processor": "json:",
+      "env_var": "MAUTIC_COMPANY_COLUMNS",
+      "container_param": "mautic.company_columns",
+      "config_form": "Mautic\\LeadBundle\\Form\\Type\\ConfigCompanyType",
+      "references": 8,
+      "effective": true,
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Config/config.php",
+        "line": 122
+      }
+    },
+    {
+      "name": "create_custom_field_in_background",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_CREATE_CUSTOM_FIELD_IN_BACKGROUND",
+      "container_param": "mautic.create_custom_field_in_background",
+      "references": 1,
+      "effective": true,
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Config/config.php",
+        "line": 130
+      }
+    },
+    {
+      "name": "company_unique_identifiers_operator",
+      "default": "OR",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_COMPANY_UNIQUE_IDENTIFIERS_OPERATOR",
+      "container_param": "mautic.company_unique_identifiers_operator",
+      "config_form": "Mautic\\LeadBundle\\Form\\Type\\ConfigCompanyType",
+      "references": 6,
+      "effective": true,
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Config/config.php",
+        "line": 131
+      }
+    },
+    {
+      "name": "contact_unique_identifiers_operator",
+      "default": "OR",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_CONTACT_UNIQUE_IDENTIFIERS_OPERATOR",
+      "container_param": "mautic.contact_unique_identifiers_operator",
+      "config_form": "Mautic\\LeadBundle\\Form\\Type\\ConfigType",
+      "references": 6,
+      "effective": true,
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Config/config.php",
+        "line": 132
+      }
+    },
+    {
+      "name": "segment_rebuild_time_warning",
+      "default": 30,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_SEGMENT_REBUILD_TIME_WARNING",
+      "container_param": "mautic.segment_rebuild_time_warning",
+      "config_form": "Mautic\\LeadBundle\\Form\\Type\\SegmentConfigType",
+      "references": 2,
+      "effective": true,
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Config/config.php",
+        "line": 133
+      }
+    },
+    {
+      "name": "segment_build_time_warning",
+      "default": 30,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_SEGMENT_BUILD_TIME_WARNING",
+      "container_param": "mautic.segment_build_time_warning",
+      "config_form": "Mautic\\LeadBundle\\Form\\Type\\SegmentConfigType",
+      "references": 2,
+      "effective": true,
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Config/config.php",
+        "line": 134
+      }
+    },
+    {
+      "name": "contact_export_in_background",
+      "default": true,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_CONTACT_EXPORT_IN_BACKGROUND",
+      "container_param": "mautic.contact_export_in_background",
+      "config_form": "Mautic\\LeadBundle\\Form\\Type\\ConfigType",
+      "references": 6,
+      "effective": true,
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Config/config.php",
+        "line": 135
+      }
+    },
+    {
+      "name": "contact_export_notify_admins",
+      "default": true,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_CONTACT_EXPORT_NOTIFY_ADMINS",
+      "container_param": "mautic.contact_export_notify_admins",
+      "config_form": "Mautic\\LeadBundle\\Form\\Type\\ConfigType",
+      "references": 5,
+      "effective": true,
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Config/config.php",
+        "line": 136
+      }
+    },
+    {
+      "name": "contact_export_dir",
+      "default": "%mautic.application_dir%/media/files/temp",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_CONTACT_EXPORT_DIR",
+      "container_param": "mautic.contact_export_dir",
+      "references": 3,
+      "effective": true,
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Config/config.php",
+        "line": 137
+      }
+    },
+    {
+      "name": "contact_export_batch_size",
+      "default": 20000,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_CONTACT_EXPORT_BATCH_SIZE",
+      "container_param": "mautic.contact_export_batch_size",
+      "references": 1,
+      "effective": true,
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Config/config.php",
+        "line": 138
+      }
+    },
+    {
+      "name": "contact_export_limit",
+      "default": 0,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_CONTACT_EXPORT_LIMIT",
+      "container_param": "mautic.contact_export_limit",
+      "config_form": "Mautic\\LeadBundle\\Form\\Type\\ConfigType",
+      "references": 5,
+      "effective": true,
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Config/config.php",
+        "line": 139
+      }
+    },
+    {
+      "name": "contact_allow_multiple_companies",
+      "default": true,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_CONTACT_ALLOW_MULTIPLE_COMPANIES",
+      "container_param": "mautic.contact_allow_multiple_companies",
+      "config_form": "Mautic\\LeadBundle\\Form\\Type\\ConfigType",
+      "references": 8,
+      "effective": true,
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Config/config.php",
+        "line": 140
+      }
+    },
+    {
+      "name": "import_leads_dir",
+      "default": "%kernel.project_dir%/var/import",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_IMPORT_LEADS_DIR",
+      "container_param": "mautic.import_leads_dir",
+      "references": 2,
+      "effective": true,
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Config/config.php",
+        "line": 141
+      }
+    },
+    {
+      "name": "update_segment_contact_count_in_background",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_UPDATE_SEGMENT_CONTACT_COUNT_IN_BACKGROUND",
+      "container_param": "mautic.update_segment_contact_count_in_background",
+      "references": 5,
+      "effective": true,
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Config/config.php",
+        "line": 142
+      }
+    },
+    {
+      "name": "clear_export_files_after_days",
+      "default": 7,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_CLEAR_EXPORT_FILES_AFTER_DAYS",
+      "container_param": "mautic.clear_export_files_after_days",
+      "references": 1,
+      "effective": true,
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Config/config.php",
+        "line": 143
+      }
+    },
+    {
+      "name": "update_company_mapping_data_in_background",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_UPDATE_COMPANY_MAPPING_DATA_IN_BACKGROUND",
+      "container_param": "mautic.update_company_mapping_data_in_background",
+      "references": 2,
+      "effective": true,
+      "bundle": "LeadBundle",
+      "source": {
+        "file": "app/bundles/LeadBundle/Config/config.php",
+        "line": 144
+      }
+    },
+    {
+      "name": "marketplace_enabled",
+      "default": true,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_MARKETPLACE_ENABLED",
+      "container_param": "mautic.marketplace_enabled",
+      "references": 1,
+      "effective": true,
+      "bundle": "MarketplaceBundle",
+      "source": {
+        "file": "app/bundles/MarketplaceBundle/Config/config.php",
+        "line": 10
+      }
+    },
+    {
+      "name": "marketplace_website_url",
+      "default": "https://marketplace.mautic.org",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_MARKETPLACE_WEBSITE_URL",
+      "container_param": "mautic.marketplace_website_url",
+      "references": 2,
+      "effective": true,
+      "bundle": "MarketplaceBundle",
+      "source": {
+        "file": "app/bundles/MarketplaceBundle/Config/config.php",
+        "line": 11
+      }
+    },
+    {
+      "name": "marketplace_registry_url",
+      "default": "https://marketplace.mautic.org",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_MARKETPLACE_REGISTRY_URL",
+      "container_param": "mautic.marketplace_registry_url",
+      "references": 1,
+      "effective": true,
+      "bundle": "MarketplaceBundle",
+      "source": {
+        "file": "app/bundles/MarketplaceBundle/Config/config.php",
+        "line": 12
+      }
+    },
+    {
+      "name": "messenger_dsn_email",
+      "default": "sync://",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_MESSENGER_DSN_EMAIL",
+      "container_param": "mautic.messenger_dsn_email",
+      "config_form": "Mautic\\MessengerBundle\\Form\\Type\\ConfigType",
+      "references": 4,
+      "effective": true,
+      "bundle": "MessengerBundle",
+      "source": {
+        "file": "app/bundles/MessengerBundle/Config/config.php",
+        "line": 7
+      }
+    },
+    {
+      "name": "messenger_dsn_hit",
+      "default": "sync://",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_MESSENGER_DSN_HIT",
+      "container_param": "mautic.messenger_dsn_hit",
+      "config_form": "Mautic\\MessengerBundle\\Form\\Type\\ConfigType",
+      "references": 5,
+      "effective": true,
+      "bundle": "MessengerBundle",
+      "source": {
+        "file": "app/bundles/MessengerBundle/Config/config.php",
+        "line": 8
+      }
+    },
+    {
+      "name": "messenger_dsn_failed",
+      "default": null,
+      "type": "null",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_MESSENGER_DSN_FAILED",
+      "container_param": "mautic.messenger_dsn_failed",
+      "config_form": "Mautic\\MessengerBundle\\Form\\Type\\ConfigType",
+      "references": 4,
+      "effective": true,
+      "bundle": "MessengerBundle",
+      "source": {
+        "file": "app/bundles/MessengerBundle/Config/config.php",
+        "line": 9
+      }
+    },
+    {
+      "name": "messenger_retry_strategy_max_retries",
+      "default": 3,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_MESSENGER_RETRY_STRATEGY_MAX_RETRIES",
+      "container_param": "mautic.messenger_retry_strategy_max_retries",
+      "config_form": "Mautic\\MessengerBundle\\Form\\Type\\ConfigType",
+      "references": 3,
+      "effective": true,
+      "bundle": "MessengerBundle",
+      "source": {
+        "file": "app/bundles/MessengerBundle/Config/config.php",
+        "line": 10
+      }
+    },
+    {
+      "name": "messenger_retry_strategy_delay",
+      "default": 1000,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_MESSENGER_RETRY_STRATEGY_DELAY",
+      "container_param": "mautic.messenger_retry_strategy_delay",
+      "config_form": "Mautic\\MessengerBundle\\Form\\Type\\ConfigType",
+      "references": 3,
+      "effective": true,
+      "bundle": "MessengerBundle",
+      "source": {
+        "file": "app/bundles/MessengerBundle/Config/config.php",
+        "line": 11
+      }
+    },
+    {
+      "name": "messenger_retry_strategy_multiplier",
+      "default": 2,
+      "type": "float",
+      "env_processor": "float:",
+      "env_var": "MAUTIC_MESSENGER_RETRY_STRATEGY_MULTIPLIER",
+      "container_param": "mautic.messenger_retry_strategy_multiplier",
+      "config_form": "Mautic\\MessengerBundle\\Form\\Type\\ConfigType",
+      "references": 3,
+      "effective": true,
+      "bundle": "MessengerBundle",
+      "source": {
+        "file": "app/bundles/MessengerBundle/Config/config.php",
+        "line": 12
+      }
+    },
+    {
+      "name": "messenger_retry_strategy_max_delay",
+      "default": 0,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_MESSENGER_RETRY_STRATEGY_MAX_DELAY",
+      "container_param": "mautic.messenger_retry_strategy_max_delay",
+      "config_form": "Mautic\\MessengerBundle\\Form\\Type\\ConfigType",
+      "references": 3,
+      "effective": true,
+      "bundle": "MessengerBundle",
+      "source": {
+        "file": "app/bundles/MessengerBundle/Config/config.php",
+        "line": 13
+      }
+    },
+    {
+      "name": "notification_enabled",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_NOTIFICATION_ENABLED",
+      "container_param": "mautic.notification_enabled",
+      "references": 0,
+      "effective": true,
+      "bundle": "NotificationBundle",
+      "source": {
+        "file": "app/bundles/NotificationBundle/Config/config.php",
+        "line": 57
+      }
+    },
+    {
+      "name": "notification_landing_page_enabled",
+      "default": true,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_NOTIFICATION_LANDING_PAGE_ENABLED",
+      "container_param": "mautic.notification_landing_page_enabled",
+      "references": 0,
+      "effective": true,
+      "bundle": "NotificationBundle",
+      "source": {
+        "file": "app/bundles/NotificationBundle/Config/config.php",
+        "line": 58
+      }
+    },
+    {
+      "name": "notification_app_id",
+      "default": null,
+      "type": "null",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_NOTIFICATION_APP_ID",
+      "container_param": "mautic.notification_app_id",
+      "references": 0,
+      "effective": true,
+      "bundle": "NotificationBundle",
+      "source": {
+        "file": "app/bundles/NotificationBundle/Config/config.php",
+        "line": 59
+      }
+    },
+    {
+      "name": "notification_rest_api_key",
+      "default": null,
+      "type": "null",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_NOTIFICATION_REST_API_KEY",
+      "container_param": "mautic.notification_rest_api_key",
+      "references": 0,
+      "effective": true,
+      "bundle": "NotificationBundle",
+      "source": {
+        "file": "app/bundles/NotificationBundle/Config/config.php",
+        "line": 60
+      }
+    },
+    {
+      "name": "notification_safari_web_id",
+      "default": null,
+      "type": "null",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_NOTIFICATION_SAFARI_WEB_ID",
+      "container_param": "mautic.notification_safari_web_id",
+      "references": 0,
+      "effective": true,
+      "bundle": "NotificationBundle",
+      "source": {
+        "file": "app/bundles/NotificationBundle/Config/config.php",
+        "line": 61
+      }
+    },
+    {
+      "name": "gcm_sender_id",
+      "default": "482941778795",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_GCM_SENDER_ID",
+      "container_param": "mautic.gcm_sender_id",
+      "references": 3,
+      "effective": true,
+      "bundle": "NotificationBundle",
+      "source": {
+        "file": "app/bundles/NotificationBundle/Config/config.php",
+        "line": 62
+      }
+    },
+    {
+      "name": "notification_subdomain_name",
+      "default": null,
+      "type": "null",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_NOTIFICATION_SUBDOMAIN_NAME",
+      "container_param": "mautic.notification_subdomain_name",
+      "references": 0,
+      "effective": true,
+      "bundle": "NotificationBundle",
+      "source": {
+        "file": "app/bundles/NotificationBundle/Config/config.php",
+        "line": 63
+      }
+    },
+    {
+      "name": "welcomenotification_enabled",
+      "default": true,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_WELCOMENOTIFICATION_ENABLED",
+      "container_param": "mautic.welcomenotification_enabled",
+      "references": 0,
+      "effective": true,
+      "bundle": "NotificationBundle",
+      "source": {
+        "file": "app/bundles/NotificationBundle/Config/config.php",
+        "line": 64
+      }
+    },
+    {
+      "name": "campaign_send_notification_to_author",
+      "default": true,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_CAMPAIGN_SEND_NOTIFICATION_TO_AUTHOR",
+      "container_param": "mautic.campaign_send_notification_to_author",
+      "config_form": "Mautic\\NotificationBundle\\Form\\Type\\NotificationConfigType",
+      "references": 4,
+      "effective": true,
+      "bundle": "NotificationBundle",
+      "source": {
+        "file": "app/bundles/NotificationBundle/Config/config.php",
+        "line": 65
+      }
+    },
+    {
+      "name": "campaign_notification_email_addresses",
+      "default": null,
+      "type": "null",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_CAMPAIGN_NOTIFICATION_EMAIL_ADDRESSES",
+      "container_param": "mautic.campaign_notification_email_addresses",
+      "config_form": "Mautic\\NotificationBundle\\Form\\Type\\NotificationConfigType",
+      "references": 3,
+      "effective": true,
+      "bundle": "NotificationBundle",
+      "source": {
+        "file": "app/bundles/NotificationBundle/Config/config.php",
+        "line": 66
+      }
+    },
+    {
+      "name": "webhook_send_notification_to_author",
+      "default": true,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_WEBHOOK_SEND_NOTIFICATION_TO_AUTHOR",
+      "container_param": "mautic.webhook_send_notification_to_author",
+      "config_form": "Mautic\\NotificationBundle\\Form\\Type\\NotificationConfigType",
+      "references": 4,
+      "effective": true,
+      "bundle": "NotificationBundle",
+      "source": {
+        "file": "app/bundles/NotificationBundle/Config/config.php",
+        "line": 67
+      }
+    },
+    {
+      "name": "webhook_notification_email_addresses",
+      "default": null,
+      "type": "null",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_WEBHOOK_NOTIFICATION_EMAIL_ADDRESSES",
+      "container_param": "mautic.webhook_notification_email_addresses",
+      "config_form": "Mautic\\NotificationBundle\\Form\\Type\\NotificationConfigType",
+      "references": 3,
+      "effective": true,
+      "bundle": "NotificationBundle",
+      "source": {
+        "file": "app/bundles/NotificationBundle/Config/config.php",
+        "line": 68
+      }
+    },
+    {
+      "name": "cat_in_page_url",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_CAT_IN_PAGE_URL",
+      "container_param": "mautic.cat_in_page_url",
+      "config_form": "Mautic\\PageBundle\\Form\\Type\\ConfigType",
+      "references": 4,
+      "effective": true,
+      "bundle": "PageBundle",
+      "source": {
+        "file": "app/bundles/PageBundle/Config/config.php",
+        "line": 40
+      }
+    },
+    {
+      "name": "google_analytics",
+      "default": null,
+      "type": "null",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_GOOGLE_ANALYTICS",
+      "container_param": "mautic.google_analytics",
+      "config_form": "Mautic\\PageBundle\\Form\\Type\\ConfigType",
+      "references": 9,
+      "effective": true,
+      "bundle": "PageBundle",
+      "source": {
+        "file": "app/bundles/PageBundle/Config/config.php",
+        "line": 41
+      }
+    },
+    {
+      "name": "track_contact_by_ip",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_TRACK_CONTACT_BY_IP",
+      "container_param": "mautic.track_contact_by_ip",
+      "config_form": "Mautic\\PageBundle\\Form\\Type\\ConfigTrackingPageType",
+      "references": 6,
+      "effective": true,
+      "bundle": "PageBundle",
+      "source": {
+        "file": "app/bundles/PageBundle/Config/config.php",
+        "line": 42
+      }
+    },
+    {
+      "name": "google_analytics_id",
+      "default": null,
+      "type": "null",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_GOOGLE_ANALYTICS_ID",
+      "container_param": "mautic.google_analytics_id",
+      "config_form": "Mautic\\PageBundle\\Form\\Type\\ConfigTrackingPageType",
+      "references": 3,
+      "effective": true,
+      "bundle": "PageBundle",
+      "source": {
+        "file": "app/bundles/PageBundle/Config/config.php",
+        "line": 43
+      }
+    },
+    {
+      "name": "google_analytics_trackingpage_enabled",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_GOOGLE_ANALYTICS_TRACKINGPAGE_ENABLED",
+      "container_param": "mautic.google_analytics_trackingpage_enabled",
+      "config_form": "Mautic\\PageBundle\\Form\\Type\\ConfigTrackingPageType",
+      "references": 5,
+      "effective": true,
+      "bundle": "PageBundle",
+      "source": {
+        "file": "app/bundles/PageBundle/Config/config.php",
+        "line": 44
+      }
+    },
+    {
+      "name": "google_analytics_landingpage_enabled",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_GOOGLE_ANALYTICS_LANDINGPAGE_ENABLED",
+      "container_param": "mautic.google_analytics_landingpage_enabled",
+      "config_form": "Mautic\\PageBundle\\Form\\Type\\ConfigTrackingPageType",
+      "references": 5,
+      "effective": true,
+      "bundle": "PageBundle",
+      "source": {
+        "file": "app/bundles/PageBundle/Config/config.php",
+        "line": 45
+      }
+    },
+    {
+      "name": "google_analytics_anonymize_ip",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_GOOGLE_ANALYTICS_ANONYMIZE_IP",
+      "container_param": "mautic.google_analytics_anonymize_ip",
+      "config_form": "Mautic\\PageBundle\\Form\\Type\\ConfigTrackingPageType",
+      "references": 6,
+      "effective": true,
+      "bundle": "PageBundle",
+      "source": {
+        "file": "app/bundles/PageBundle/Config/config.php",
+        "line": 46
+      }
+    },
+    {
+      "name": "facebook_pixel_id",
+      "default": null,
+      "type": "null",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_FACEBOOK_PIXEL_ID",
+      "container_param": "mautic.facebook_pixel_id",
+      "config_form": "Mautic\\PageBundle\\Form\\Type\\ConfigTrackingPageType",
+      "references": 3,
+      "effective": true,
+      "bundle": "PageBundle",
+      "source": {
+        "file": "app/bundles/PageBundle/Config/config.php",
+        "line": 47
+      }
+    },
+    {
+      "name": "facebook_pixel_trackingpage_enabled",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_FACEBOOK_PIXEL_TRACKINGPAGE_ENABLED",
+      "container_param": "mautic.facebook_pixel_trackingpage_enabled",
+      "config_form": "Mautic\\PageBundle\\Form\\Type\\ConfigTrackingPageType",
+      "references": 5,
+      "effective": true,
+      "bundle": "PageBundle",
+      "source": {
+        "file": "app/bundles/PageBundle/Config/config.php",
+        "line": 48
+      }
+    },
+    {
+      "name": "facebook_pixel_landingpage_enabled",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_FACEBOOK_PIXEL_LANDINGPAGE_ENABLED",
+      "container_param": "mautic.facebook_pixel_landingpage_enabled",
+      "config_form": "Mautic\\PageBundle\\Form\\Type\\ConfigTrackingPageType",
+      "references": 5,
+      "effective": true,
+      "bundle": "PageBundle",
+      "source": {
+        "file": "app/bundles/PageBundle/Config/config.php",
+        "line": 49
+      }
+    },
+    {
+      "name": "do_not_track_404_anonymous",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_DO_NOT_TRACK_404_ANONYMOUS",
+      "container_param": "mautic.do_not_track_404_anonymous",
+      "config_form": "Mautic\\PageBundle\\Form\\Type\\ConfigTrackingPageType",
+      "references": 6,
+      "effective": true,
+      "bundle": "PageBundle",
+      "source": {
+        "file": "app/bundles/PageBundle/Config/config.php",
+        "line": 50
+      }
+    },
+    {
+      "name": "append_segment_id_tracking_url",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_APPEND_SEGMENT_ID_TRACKING_URL",
+      "container_param": "mautic.append_segment_id_tracking_url",
+      "config_form": "Mautic\\PageBundle\\Form\\Type\\ConfigTrackingPageType",
+      "references": 6,
+      "effective": true,
+      "bundle": "PageBundle",
+      "source": {
+        "file": "app/bundles/PageBundle/Config/config.php",
+        "line": 51
+      }
+    },
+    {
+      "name": "aggregate_analytics",
+      "default": true,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_AGGREGATE_ANALYTICS",
+      "container_param": "mautic.aggregate_analytics",
+      "config_form": "Mautic\\PageBundle\\Form\\Type\\ConfigTrackingPageType",
+      "references": 4,
+      "effective": true,
+      "bundle": "PageBundle",
+      "source": {
+        "file": "app/bundles/PageBundle/Config/config.php",
+        "line": 52
+      }
+    },
+    {
+      "name": "validate_page_hit_required_data",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_VALIDATE_PAGE_HIT_REQUIRED_DATA",
+      "container_param": "mautic.validate_page_hit_required_data",
+      "references": 1,
+      "effective": true,
+      "bundle": "PageBundle",
+      "source": {
+        "file": "app/bundles/PageBundle/Config/config.php",
+        "line": 53
+      }
+    },
+    {
+      "name": "report_temp_dir",
+      "default": "%mautic.application_dir%/media/files/temp",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_REPORT_TEMP_DIR",
+      "container_param": "mautic.report_temp_dir",
+      "references": 2,
+      "effective": true,
+      "bundle": "ReportBundle",
+      "source": {
+        "file": "app/bundles/ReportBundle/Config/config.php",
+        "line": 34
+      }
+    },
+    {
+      "name": "report_export_batch_size",
+      "default": 1000,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_REPORT_EXPORT_BATCH_SIZE",
+      "container_param": "mautic.report_export_batch_size",
+      "references": 2,
+      "effective": true,
+      "bundle": "ReportBundle",
+      "source": {
+        "file": "app/bundles/ReportBundle/Config/config.php",
+        "line": 35
+      }
+    },
+    {
+      "name": "report_export_max_filesize_in_bytes",
+      "default": 5000000,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_REPORT_EXPORT_MAX_FILESIZE_IN_BYTES",
+      "container_param": "mautic.report_export_max_filesize_in_bytes",
+      "references": 1,
+      "effective": true,
+      "bundle": "ReportBundle",
+      "source": {
+        "file": "app/bundles/ReportBundle/Config/config.php",
+        "line": 36
+      }
+    },
+    {
+      "name": "csv_always_enclose",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_CSV_ALWAYS_ENCLOSE",
+      "container_param": "mautic.csv_always_enclose",
+      "config_form": "Mautic\\ReportBundle\\Form\\Type\\ConfigType",
+      "references": 4,
+      "effective": true,
+      "bundle": "ReportBundle",
+      "source": {
+        "file": "app/bundles/ReportBundle/Config/config.php",
+        "line": 37
+      }
+    },
+    {
+      "name": "sms_enabled",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_SMS_ENABLED",
+      "container_param": "mautic.sms_enabled",
+      "references": 0,
+      "effective": true,
+      "bundle": "SmsBundle",
+      "source": {
+        "file": "app/bundles/SmsBundle/Config/config.php",
+        "line": 42
+      }
+    },
+    {
+      "name": "sms_username",
+      "default": null,
+      "type": "null",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_SMS_USERNAME",
+      "container_param": "mautic.sms_username",
+      "references": 0,
+      "effective": true,
+      "bundle": "SmsBundle",
+      "source": {
+        "file": "app/bundles/SmsBundle/Config/config.php",
+        "line": 43
+      }
+    },
+    {
+      "name": "sms_password",
+      "default": null,
+      "type": "null",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_SMS_PASSWORD",
+      "container_param": "mautic.sms_password",
+      "references": 0,
+      "effective": true,
+      "bundle": "SmsBundle",
+      "source": {
+        "file": "app/bundles/SmsBundle/Config/config.php",
+        "line": 44
+      }
+    },
+    {
+      "name": "sms_messaging_service_sid",
+      "default": null,
+      "type": "null",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_SMS_MESSAGING_SERVICE_SID",
+      "container_param": "mautic.sms_messaging_service_sid",
+      "references": 0,
+      "effective": true,
+      "bundle": "SmsBundle",
+      "source": {
+        "file": "app/bundles/SmsBundle/Config/config.php",
+        "line": 45
+      }
+    },
+    {
+      "name": "sms_frequency_number",
+      "default": 0,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_SMS_FREQUENCY_NUMBER",
+      "container_param": "mautic.sms_frequency_number",
+      "references": 0,
+      "effective": true,
+      "bundle": "SmsBundle",
+      "source": {
+        "file": "app/bundles/SmsBundle/Config/config.php",
+        "line": 46
+      }
+    },
+    {
+      "name": "sms_frequency_time",
+      "default": "DAY",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_SMS_FREQUENCY_TIME",
+      "container_param": "mautic.sms_frequency_time",
+      "references": 0,
+      "effective": true,
+      "bundle": "SmsBundle",
+      "source": {
+        "file": "app/bundles/SmsBundle/Config/config.php",
+        "line": 47
+      }
+    },
+    {
+      "name": "sms_transport",
+      "default": "mautic.sms.twilio.transport",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_SMS_TRANSPORT",
+      "container_param": "mautic.sms_transport",
+      "config_form": "Mautic\\SmsBundle\\Form\\Type\\ConfigType",
+      "references": 6,
+      "effective": true,
+      "bundle": "SmsBundle",
+      "source": {
+        "file": "app/bundles/SmsBundle/Config/config.php",
+        "line": 48
+      }
+    },
+    {
+      "name": "sms_disable_trackable_urls",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_SMS_DISABLE_TRACKABLE_URLS",
+      "container_param": "mautic.sms_disable_trackable_urls",
+      "config_form": "Mautic\\SmsBundle\\Form\\Type\\ConfigType",
+      "references": 2,
+      "effective": true,
+      "bundle": "SmsBundle",
+      "source": {
+        "file": "app/bundles/SmsBundle/Config/config.php",
+        "line": 49
+      }
+    },
+    {
+      "name": "saml_idp_metadata",
+      "default": "",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_SAML_IDP_METADATA",
+      "container_param": "mautic.saml_idp_metadata",
+      "config_form": "Mautic\\UserBundle\\Form\\Type\\ConfigType",
+      "references": 12,
+      "effective": true,
+      "bundle": "UserBundle",
+      "source": {
+        "file": "app/bundles/UserBundle/Config/config.php",
+        "line": 76
+      }
+    },
+    {
+      "name": "saml_idp_entity_id",
+      "default": "",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_SAML_IDP_ENTITY_ID",
+      "container_param": "mautic.saml_idp_entity_id",
+      "config_form": "Mautic\\UserBundle\\Form\\Type\\ConfigType",
+      "references": 9,
+      "effective": true,
+      "bundle": "UserBundle",
+      "source": {
+        "file": "app/bundles/UserBundle/Config/config.php",
+        "line": 77
+      }
+    },
+    {
+      "name": "saml_idp_own_certificate",
+      "default": "",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_SAML_IDP_OWN_CERTIFICATE",
+      "container_param": "mautic.saml_idp_own_certificate",
+      "config_form": "Mautic\\UserBundle\\Form\\Type\\ConfigType",
+      "references": 9,
+      "effective": true,
+      "bundle": "UserBundle",
+      "source": {
+        "file": "app/bundles/UserBundle/Config/config.php",
+        "line": 78
+      }
+    },
+    {
+      "name": "saml_idp_own_private_key",
+      "default": "",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_SAML_IDP_OWN_PRIVATE_KEY",
+      "container_param": "mautic.saml_idp_own_private_key",
+      "config_form": "Mautic\\UserBundle\\Form\\Type\\ConfigType",
+      "references": 7,
+      "effective": true,
+      "bundle": "UserBundle",
+      "source": {
+        "file": "app/bundles/UserBundle/Config/config.php",
+        "line": 79
+      }
+    },
+    {
+      "name": "saml_idp_own_password",
+      "default": "",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_SAML_IDP_OWN_PASSWORD",
+      "container_param": "mautic.saml_idp_own_password",
+      "config_form": "Mautic\\UserBundle\\Form\\Type\\ConfigType",
+      "references": 10,
+      "effective": true,
+      "bundle": "UserBundle",
+      "source": {
+        "file": "app/bundles/UserBundle/Config/config.php",
+        "line": 80
+      }
+    },
+    {
+      "name": "saml_idp_email_attribute",
+      "default": "",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_SAML_IDP_EMAIL_ATTRIBUTE",
+      "container_param": "mautic.saml_idp_email_attribute",
+      "config_form": "Mautic\\UserBundle\\Form\\Type\\ConfigType",
+      "references": 3,
+      "effective": true,
+      "bundle": "UserBundle",
+      "source": {
+        "file": "app/bundles/UserBundle/Config/config.php",
+        "line": 81
+      }
+    },
+    {
+      "name": "saml_idp_username_attribute",
+      "default": "",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_SAML_IDP_USERNAME_ATTRIBUTE",
+      "container_param": "mautic.saml_idp_username_attribute",
+      "config_form": "Mautic\\UserBundle\\Form\\Type\\ConfigType",
+      "references": 3,
+      "effective": true,
+      "bundle": "UserBundle",
+      "source": {
+        "file": "app/bundles/UserBundle/Config/config.php",
+        "line": 82
+      }
+    },
+    {
+      "name": "saml_idp_firstname_attribute",
+      "default": "",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_SAML_IDP_FIRSTNAME_ATTRIBUTE",
+      "container_param": "mautic.saml_idp_firstname_attribute",
+      "config_form": "Mautic\\UserBundle\\Form\\Type\\ConfigType",
+      "references": 3,
+      "effective": true,
+      "bundle": "UserBundle",
+      "source": {
+        "file": "app/bundles/UserBundle/Config/config.php",
+        "line": 83
+      }
+    },
+    {
+      "name": "saml_idp_lastname_attribute",
+      "default": "",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_SAML_IDP_LASTNAME_ATTRIBUTE",
+      "container_param": "mautic.saml_idp_lastname_attribute",
+      "config_form": "Mautic\\UserBundle\\Form\\Type\\ConfigType",
+      "references": 3,
+      "effective": true,
+      "bundle": "UserBundle",
+      "source": {
+        "file": "app/bundles/UserBundle/Config/config.php",
+        "line": 84
+      }
+    },
+    {
+      "name": "saml_idp_default_role",
+      "default": "",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_SAML_IDP_DEFAULT_ROLE",
+      "container_param": "mautic.saml_idp_default_role",
+      "config_form": "Mautic\\UserBundle\\Form\\Type\\ConfigType",
+      "references": 3,
+      "effective": true,
+      "bundle": "UserBundle",
+      "source": {
+        "file": "app/bundles/UserBundle/Config/config.php",
+        "line": 85
+      }
+    },
+    {
+      "name": "open_id_is_enabled",
+      "default": 0,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_OPEN_ID_IS_ENABLED",
+      "container_param": "mautic.open_id_is_enabled",
+      "config_form": "Mautic\\UserBundle\\Form\\Type\\ConfigType",
+      "references": 8,
+      "effective": true,
+      "bundle": "UserBundle",
+      "source": {
+        "file": "app/bundles/UserBundle/Config/config.php",
+        "line": 88
+      }
+    },
+    {
+      "name": "open_id_is_required",
+      "default": 0,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_OPEN_ID_IS_REQUIRED",
+      "container_param": "mautic.open_id_is_required",
+      "config_form": "Mautic\\UserBundle\\Form\\Type\\ConfigType",
+      "references": 4,
+      "effective": true,
+      "bundle": "UserBundle",
+      "source": {
+        "file": "app/bundles/UserBundle/Config/config.php",
+        "line": 89
+      }
+    },
+    {
+      "name": "open_id_is_user_registration_allowed",
+      "default": 0,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_OPEN_ID_IS_USER_REGISTRATION_ALLOWED",
+      "container_param": "mautic.open_id_is_user_registration_allowed",
+      "config_form": "Mautic\\UserBundle\\Form\\Type\\ConfigType",
+      "references": 5,
+      "effective": true,
+      "bundle": "UserBundle",
+      "source": {
+        "file": "app/bundles/UserBundle/Config/config.php",
+        "line": 90
+      }
+    },
+    {
+      "name": "open_id_registered_user_role",
+      "default": 2,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_OPEN_ID_REGISTERED_USER_ROLE",
+      "container_param": "mautic.open_id_registered_user_role",
+      "config_form": "Mautic\\UserBundle\\Form\\Type\\ConfigType",
+      "references": 5,
+      "effective": true,
+      "bundle": "UserBundle",
+      "source": {
+        "file": "app/bundles/UserBundle/Config/config.php",
+        "line": 91
+      }
+    },
+    {
+      "name": "open_id_client_id",
+      "default": "",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_OPEN_ID_CLIENT_ID",
+      "container_param": "mautic.open_id_client_id",
+      "config_form": "Mautic\\UserBundle\\Form\\Type\\ConfigType",
+      "references": 6,
+      "effective": true,
+      "bundle": "UserBundle",
+      "source": {
+        "file": "app/bundles/UserBundle/Config/config.php",
+        "line": 92
+      }
+    },
+    {
+      "name": "open_id_client_secret",
+      "default": "",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_OPEN_ID_CLIENT_SECRET",
+      "container_param": "mautic.open_id_client_secret",
+      "config_form": "Mautic\\UserBundle\\Form\\Type\\ConfigType",
+      "references": 7,
+      "effective": true,
+      "bundle": "UserBundle",
+      "source": {
+        "file": "app/bundles/UserBundle/Config/config.php",
+        "line": 93
+      }
+    },
+    {
+      "name": "open_id_client_url",
+      "default": "",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_OPEN_ID_CLIENT_URL",
+      "container_param": "mautic.open_id_client_url",
+      "config_form": "Mautic\\UserBundle\\Form\\Type\\ConfigType",
+      "references": 8,
+      "effective": true,
+      "bundle": "UserBundle",
+      "source": {
+        "file": "app/bundles/UserBundle/Config/config.php",
+        "line": 94
+      }
+    },
+    {
+      "name": "open_id_mapping_field",
+      "default": "sub",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_OPEN_ID_MAPPING_FIELD",
+      "container_param": "mautic.open_id_mapping_field",
+      "config_form": "Mautic\\UserBundle\\Form\\Type\\ConfigType",
+      "references": 8,
+      "effective": true,
+      "bundle": "UserBundle",
+      "source": {
+        "file": "app/bundles/UserBundle/Config/config.php",
+        "line": 95
+      }
+    },
+    {
+      "name": "webhook_limit",
+      "default": 10,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_WEBHOOK_LIMIT",
+      "container_param": "mautic.webhook_limit",
+      "references": 1,
+      "effective": true,
+      "bundle": "WebhookBundle",
+      "source": {
+        "file": "app/bundles/WebhookBundle/Config/config.php",
+        "line": 36
+      }
+    },
+    {
+      "name": "webhook_time_limit",
+      "default": 600,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_WEBHOOK_TIME_LIMIT",
+      "container_param": "mautic.webhook_time_limit",
+      "references": 1,
+      "effective": true,
+      "bundle": "WebhookBundle",
+      "source": {
+        "file": "app/bundles/WebhookBundle/Config/config.php",
+        "line": 37
+      }
+    },
+    {
+      "name": "webhook_log_max",
+      "default": 1000,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_WEBHOOK_LOG_MAX",
+      "container_param": "mautic.webhook_log_max",
+      "references": 2,
+      "effective": true,
+      "bundle": "WebhookBundle",
+      "source": {
+        "file": "app/bundles/WebhookBundle/Config/config.php",
+        "line": 38
+      }
+    },
+    {
+      "name": "webhook_health_check_time",
+      "default": 300,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_WEBHOOK_HEALTH_CHECK_TIME",
+      "container_param": "mautic.webhook_health_check_time",
+      "references": 1,
+      "effective": true,
+      "bundle": "WebhookBundle",
+      "source": {
+        "file": "app/bundles/WebhookBundle/Config/config.php",
+        "line": 39
+      }
+    },
+    {
+      "name": "webhook_retry_delay",
+      "default": 3600,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_WEBHOOK_RETRY_DELAY",
+      "container_param": "mautic.webhook_retry_delay",
+      "references": 1,
+      "effective": true,
+      "bundle": "WebhookBundle",
+      "source": {
+        "file": "app/bundles/WebhookBundle/Config/config.php",
+        "line": 40
+      }
+    },
+    {
+      "name": "clean_webhook_logs_in_background",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_CLEAN_WEBHOOK_LOGS_IN_BACKGROUND",
+      "container_param": "mautic.clean_webhook_logs_in_background",
+      "references": 1,
+      "effective": true,
+      "bundle": "WebhookBundle",
+      "source": {
+        "file": "app/bundles/WebhookBundle/Config/config.php",
+        "line": 41
+      }
+    },
+    {
+      "name": "webhook_disable_limit",
+      "default": 100,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_WEBHOOK_DISABLE_LIMIT",
+      "container_param": "mautic.webhook_disable_limit",
+      "references": 1,
+      "effective": true,
+      "bundle": "WebhookBundle",
+      "source": {
+        "file": "app/bundles/WebhookBundle/Config/config.php",
+        "line": 42
+      }
+    },
+    {
+      "name": "webhook_timeout",
+      "default": 15,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_WEBHOOK_TIMEOUT",
+      "container_param": "mautic.webhook_timeout",
+      "references": 0,
+      "effective": true,
+      "bundle": "WebhookBundle",
+      "source": {
+        "file": "app/bundles/WebhookBundle/Config/config.php",
+        "line": 43
+      }
+    },
+    {
+      "name": "queue_mode",
+      "default": "immediate_process",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_QUEUE_MODE",
+      "container_param": "mautic.queue_mode",
+      "config_form": "Mautic\\WebhookBundle\\Form\\Type\\ConfigType",
+      "references": 3,
+      "effective": true,
+      "bundle": "WebhookBundle",
+      "source": {
+        "file": "app/bundles/WebhookBundle/Config/config.php",
+        "line": 44
+      }
+    },
+    {
+      "name": "events_orderby_dir",
+      "default": "ASC",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_EVENTS_ORDERBY_DIR",
+      "container_param": "mautic.events_orderby_dir",
+      "config_form": "Mautic\\WebhookBundle\\Form\\Type\\ConfigType",
+      "references": 3,
+      "effective": true,
+      "bundle": "WebhookBundle",
+      "source": {
+        "file": "app/bundles/WebhookBundle/Config/config.php",
+        "line": 45
+      }
+    },
+    {
+      "name": "webhook_email_details",
+      "default": true,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_WEBHOOK_EMAIL_DETAILS",
+      "container_param": "mautic.webhook_email_details",
+      "config_form": "Mautic\\WebhookBundle\\Form\\Type\\ConfigType",
+      "references": 3,
+      "effective": true,
+      "bundle": "WebhookBundle",
+      "source": {
+        "file": "app/bundles/WebhookBundle/Config/config.php",
+        "line": 46
+      }
+    },
+    {
+      "name": "disable_auto_unpublish",
+      "default": false,
+      "type": "bool",
+      "env_processor": "bool:",
+      "env_var": "MAUTIC_DISABLE_AUTO_UNPUBLISH",
+      "container_param": "mautic.disable_auto_unpublish",
+      "references": 1,
+      "effective": true,
+      "bundle": "WebhookBundle",
+      "source": {
+        "file": "app/bundles/WebhookBundle/Config/config.php",
+        "line": 47
+      }
+    },
+    {
+      "name": "first_webhook_failure_notification_time",
+      "default": 3600,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_FIRST_WEBHOOK_FAILURE_NOTIFICATION_TIME",
+      "container_param": "mautic.first_webhook_failure_notification_time",
+      "references": 1,
+      "effective": true,
+      "bundle": "WebhookBundle",
+      "source": {
+        "file": "app/bundles/WebhookBundle/Config/config.php",
+        "line": 48
+      }
+    },
+    {
+      "name": "webhook_failure_notification_interval",
+      "default": 86400,
+      "type": "int",
+      "env_processor": "intNullable:",
+      "env_var": "MAUTIC_WEBHOOK_FAILURE_NOTIFICATION_INTERVAL",
+      "container_param": "mautic.webhook_failure_notification_interval",
+      "references": 1,
+      "effective": true,
+      "bundle": "WebhookBundle",
+      "source": {
+        "file": "app/bundles/WebhookBundle/Config/config.php",
+        "line": 49
+      }
+    },
+    {
+      "name": "webhook_allowed_private_addresses",
+      "default": null,
+      "type": "array",
+      "env_processor": "json:",
+      "env_var": "MAUTIC_WEBHOOK_ALLOWED_PRIVATE_ADDRESSES",
+      "container_param": "mautic.webhook_allowed_private_addresses",
+      "config_form": "Mautic\\WebhookBundle\\Form\\Type\\ConfigType",
+      "references": 2,
+      "effective": true,
+      "bundle": "WebhookBundle",
+      "source": {
+        "file": "app/bundles/WebhookBundle/Config/config.php",
+        "line": 50
+      }
+    },
+    {
+      "name": "image_path_exclude",
+      "default": [
+        "flags",
+        "mejs"
+      ],
+      "type": "array",
+      "env_processor": "json:",
+      "env_var": "MAUTIC_IMAGE_PATH_EXCLUDE",
+      "container_param": "mautic.image_path_exclude",
+      "references": 1,
+      "effective": true,
+      "bundle": "GrapesJsBuilderBundle",
+      "source": {
+        "file": "plugins/GrapesJsBuilderBundle/Config/config.php",
+        "line": 42
+      }
+    },
+    {
+      "name": "static_url",
+      "default": "",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_STATIC_URL",
+      "container_param": "mautic.static_url",
+      "references": 1,
+      "effective": true,
+      "bundle": "GrapesJsBuilderBundle",
+      "source": {
+        "file": "plugins/GrapesJsBuilderBundle/Config/config.php",
+        "line": 43
+      }
+    },
+    {
+      "name": "website_snapshot_url",
+      "default": "https://mautic.net/api/snapshot",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_WEBSITE_SNAPSHOT_URL",
+      "container_param": "mautic.website_snapshot_url",
+      "references": 0,
+      "effective": true,
+      "bundle": "MauticFocusBundle",
+      "source": {
+        "file": "plugins/MauticFocusBundle/Config/config.php",
+        "line": 71
+      }
+    },
+    {
+      "name": "website_snapshot_key",
+      "default": "",
+      "type": "string",
+      "env_processor": "nullable:",
+      "env_var": "MAUTIC_WEBSITE_SNAPSHOT_KEY",
+      "container_param": "mautic.website_snapshot_key",
+      "references": 0,
+      "effective": true,
+      "bundle": "MauticFocusBundle",
+      "source": {
+        "file": "plugins/MauticFocusBundle/Config/config.php",
+        "line": 72
+      }
+    }
+  ],
+  "kind": "parameters",
+  "per_bundle": {
+    "ApiBundle": 5,
+    "AssetBundle": 4,
+    "CacheBundle": 6,
+    "CampaignBundle": 18,
+    "ConfigBundle": 1,
+    "CoreBundle": 87,
+    "DashboardBundle": 2,
+    "EmailBundle": 42,
+    "FormBundle": 7,
+    "GrapesJsBuilderBundle": 2,
+    "LeadBundle": 22,
+    "MarketplaceBundle": 3,
+    "MauticFocusBundle": 2,
+    "MessengerBundle": 7,
+    "NotificationBundle": 12,
+    "PageBundle": 14,
+    "ReportBundle": 4,
+    "SmsBundle": 8,
+    "UserBundle": 18,
+    "WebhookBundle": 15
+  },
+  "types": {
+    "array": 27,
+    "bool": 70,
+    "expr": 1,
+    "float": 2,
+    "int": 55,
+    "null": 28,
+    "string": 96
+  },
+  "unreferenced_effective": [
+    "peak_interaction_timer_max_optimal_days",
+    "media_path",
+    "link_shortener_url",
+    "batch_campaign_sleep_time",
+    "support_mautic_enabled",
+    "notification_enabled",
+    "notification_landing_page_enabled",
+    "notification_app_id",
+    "notification_rest_api_key",
+    "notification_safari_web_id",
+    "notification_subdomain_name",
+    "welcomenotification_enabled",
+    "sms_enabled",
+    "sms_username",
+    "sms_password",
+    "sms_messaging_service_sid",
+    "sms_frequency_number",
+    "sms_frequency_time",
+    "webhook_timeout",
+    "website_snapshot_url",
+    "website_snapshot_key"
+  ],
+  "without_config_form": 118
+}

@@ -1,0 +1,1296 @@
+{
+  "count": 100,
+  "cross_bundle_duplicate_keys": [
+    {
+      "locale": "en_US",
+      "domain": "flashes",
+      "key": "mautic.company.batch_companies_affected",
+      "bundles": [
+        "LeadBundle",
+        "MauticFullContactBundle"
+      ]
+    },
+    {
+      "locale": "en_US",
+      "domain": "messages",
+      "key": "mautic.form.form.viewresults",
+      "bundles": [
+        "FormBundle",
+        "MauticCrmBundle"
+      ]
+    },
+    {
+      "locale": "en_US",
+      "domain": "messages",
+      "key": "mautic.integration.integration",
+      "bundles": [
+        "IntegrationsBundle",
+        "PluginBundle"
+      ]
+    },
+    {
+      "locale": "en_US",
+      "domain": "messages",
+      "key": "mautic.keyboard.section.emails",
+      "bundles": [
+        "CoreBundle",
+        "EmailBundle"
+      ]
+    },
+    {
+      "locale": "en_US",
+      "domain": "messages",
+      "key": "mautic.lead.lead.searchcommand.isunowned.description",
+      "bundles": [
+        "CoreBundle",
+        "LeadBundle"
+      ]
+    },
+    {
+      "locale": "en_US",
+      "domain": "messages",
+      "key": "mautic.page.searchcommand.isprefcenter.description",
+      "bundles": [
+        "CoreBundle",
+        "PageBundle"
+      ]
+    },
+    {
+      "locale": "en_US",
+      "domain": "messages",
+      "key": "mautic.plugin.actions.tooltip",
+      "bundles": [
+        "LeadBundle",
+        "PluginBundle"
+      ]
+    }
+  ],
+  "description": "Translation INI files and key counts",
+  "en_us_keys_without_literal_use": {
+    "by_key_prefix": {
+      "marketplace.beta": 1,
+      "marketplace.composer": 1,
+      "marketplace.latest": 1,
+      "marketplace.package": 20,
+      "mautic.api": 18,
+      "mautic.asset": 34,
+      "mautic.audit_log": 1,
+      "mautic.campaign": 112,
+      "mautic.campaignconfig": 3,
+      "mautic.category": 4,
+      "mautic.channel": 9,
+      "mautic.company": 15,
+      "mautic.config": 15,
+      "mautic.connectwise": 2,
+      "mautic.constantcontact": 31,
+      "mautic.core": 177,
+      "mautic.dashboard": 12,
+      "mautic.dwc": 1,
+      "mautic.dynamicContent": 26,
+      "mautic.dynamiccontent": 3,
+      "mautic.email": 121,
+      "mautic.focus": 33,
+      "mautic.form": 71,
+      "mautic.form_results": 1,
+      "mautic.global": 1,
+      "mautic.hubspot": 1,
+      "mautic.icontact": 13,
+      "mautic.install": 22,
+      "mautic.installer": 2,
+      "mautic.integration": 39,
+      "mautic.keyboard": 5,
+      "mautic.lead": 219,
+      "mautic.lead_list": 4,
+      "mautic.maintenance": 5,
+      "mautic.marketplace": 2,
+      "mautic.message": 4,
+      "mautic.messages": 2,
+      "mautic.messenger": 4,
+      "mautic.mobile_notification": 5,
+      "mautic.notification": 43,
+      "mautic.open_id": 1,
+      "mautic.page": 41,
+      "mautic.plugin": 11,
+      "mautic.plugins": 1,
+      "mautic.point": 23,
+      "mautic.project": 26,
+      "mautic.queued": 6,
+      "mautic.report": 72,
+      "mautic.salesforce": 4,
+      "mautic.segment": 1,
+      "mautic.sms": 44,
+      "mautic.stage": 14,
+      "mautic.stages": 1,
+      "mautic.sugarcrm": 6,
+      "mautic.tagManager": 2,
+      "mautic.tagmanager": 3,
+      "mautic.user": 31,
+      "mautic.video": 1,
+      "mautic.webhook": 16,
+      "mautic.widget": 39,
+      "mautic.zoho": 1,
+      "searchcommand.group": 3
+    },
+    "count": 1461,
+    "literal_keys_hit": 6550,
+    "note": "keys not found as a literal string in PHP, Twig or JS; see gaps"
+  },
+  "files_total": 100,
+  "gaps": [
+    {
+      "kind": "translations",
+      "source": {
+        "file": "app/bundles/CoreBundle/Loader/TranslationLoader.php"
+      },
+      "note": "the run-time order is: bundle Translations, the current theme translations, the translations/ dir (language packs), then translations/overrides; only the files in the repo are counted, language packs that are installed at run time are not"
+    },
+    {
+      "kind": "translations",
+      "source": {
+        "file": "app/bundles"
+      },
+      "note": "keys without literal use is a hint only: many keys are built at run time (for example 'mautic.lead.field.'.$type), so it is not a dead-key list"
+    },
+    {
+      "kind": "translations",
+      "source": {
+        "file": "app/bundles"
+      },
+      "note": "the INI parser is a small reimplementation of parse_ini_string for the key = \"value\" form; INI sections and the special values (true, null, constants) are not decoded"
+    }
+  ],
+  "items": [
+    {
+      "path": "app/bundles/ApiBundle/Translations/en_US/flashes.ini",
+      "bundle": "ApiBundle",
+      "locale": "en_US",
+      "domain": "flashes",
+      "keys": 4,
+      "values_with_placeholders": 3,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/ApiBundle/Translations/en_US/messages.ini",
+      "bundle": "ApiBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 62,
+      "values_with_placeholders": 6,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/ApiBundle/Translations/en_US/validators.ini",
+      "bundle": "ApiBundle",
+      "locale": "en_US",
+      "domain": "validators",
+      "keys": 4,
+      "values_with_placeholders": 2,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/AssetBundle/Translations/en_US/flashes.ini",
+      "bundle": "AssetBundle",
+      "locale": "en_US",
+      "domain": "flashes",
+      "keys": 11,
+      "values_with_placeholders": 2,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/AssetBundle/Translations/en_US/javascript.ini",
+      "bundle": "AssetBundle",
+      "locale": "en_US",
+      "domain": "javascript",
+      "keys": 1,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/AssetBundle/Translations/en_US/messages.ini",
+      "bundle": "AssetBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 130,
+      "values_with_placeholders": 8,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/AssetBundle/Translations/en_US/validators.ini",
+      "bundle": "AssetBundle",
+      "locale": "en_US",
+      "domain": "validators",
+      "keys": 11,
+      "values_with_placeholders": 6,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/CampaignBundle/Translations/en_US/flashes.ini",
+      "bundle": "CampaignBundle",
+      "locale": "en_US",
+      "domain": "flashes",
+      "keys": 15,
+      "values_with_placeholders": 10,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/CampaignBundle/Translations/en_US/javascript.ini",
+      "bundle": "CampaignBundle",
+      "locale": "en_US",
+      "domain": "javascript",
+      "keys": 19,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/CampaignBundle/Translations/en_US/messages.ini",
+      "bundle": "CampaignBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 349,
+      "values_with_placeholders": 44,
+      "plural_values": 8
+    },
+    {
+      "path": "app/bundles/CampaignBundle/Translations/en_US/validators.ini",
+      "bundle": "CampaignBundle",
+      "locale": "en_US",
+      "domain": "validators",
+      "keys": 10,
+      "values_with_placeholders": 2,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/CategoryBundle/Translations/en_US/flashes.ini",
+      "bundle": "CategoryBundle",
+      "locale": "en_US",
+      "domain": "flashes",
+      "keys": 4,
+      "values_with_placeholders": 4,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/CategoryBundle/Translations/en_US/messages.ini",
+      "bundle": "CategoryBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 17,
+      "values_with_placeholders": 3,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/CategoryBundle/Translations/en_US/validators.ini",
+      "bundle": "CategoryBundle",
+      "locale": "en_US",
+      "domain": "validators",
+      "keys": 2,
+      "values_with_placeholders": 1,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/ChannelBundle/Translations/en_US/javascript.ini",
+      "bundle": "ChannelBundle",
+      "locale": "en_US",
+      "domain": "javascript",
+      "keys": 4,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/ChannelBundle/Translations/en_US/messages.ini",
+      "bundle": "ChannelBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 51,
+      "duplicate_keys": [
+        "mautic.message.queue"
+      ],
+      "values_with_placeholders": 1,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/ChannelBundle/Translations/en_US/validators.ini",
+      "bundle": "ChannelBundle",
+      "locale": "en_US",
+      "domain": "validators",
+      "keys": 1,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/ConfigBundle/Translations/en_US/flashes.ini",
+      "bundle": "ConfigBundle",
+      "locale": "en_US",
+      "domain": "flashes",
+      "keys": 2,
+      "values_with_placeholders": 1,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/ConfigBundle/Translations/en_US/javascript.ini",
+      "bundle": "ConfigBundle",
+      "locale": "en_US",
+      "domain": "javascript",
+      "keys": 1,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/ConfigBundle/Translations/en_US/messages.ini",
+      "bundle": "ConfigBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 38,
+      "values_with_placeholders": 1,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/CoreBundle/Translations/en_US/flashes.ini",
+      "bundle": "CoreBundle",
+      "locale": "en_US",
+      "domain": "flashes",
+      "keys": 35,
+      "values_with_placeholders": 22,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/CoreBundle/Translations/en_US/javascript.ini",
+      "bundle": "CoreBundle",
+      "locale": "en_US",
+      "domain": "javascript",
+      "keys": 25,
+      "values_with_placeholders": 3,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/CoreBundle/Translations/en_US/messages.ini",
+      "bundle": "CoreBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 846,
+      "duplicate_keys": [
+        "mautic.core.close",
+        "mautic.core.form.sending",
+        "mautic.core.wait"
+      ],
+      "values_with_placeholders": 93,
+      "plural_values": 22
+    },
+    {
+      "path": "app/bundles/CoreBundle/Translations/en_US/validators.ini",
+      "bundle": "CoreBundle",
+      "locale": "en_US",
+      "domain": "validators",
+      "keys": 28,
+      "values_with_placeholders": 3,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/DashboardBundle/Translations/en_US/flashes.ini",
+      "bundle": "DashboardBundle",
+      "locale": "en_US",
+      "domain": "flashes",
+      "keys": 3,
+      "values_with_placeholders": 2,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/DashboardBundle/Translations/en_US/messages.ini",
+      "bundle": "DashboardBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 72,
+      "values_with_placeholders": 3,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/DashboardBundle/Translations/en_US/validators.ini",
+      "bundle": "DashboardBundle",
+      "locale": "en_US",
+      "domain": "validators",
+      "keys": 1,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/DynamicContentBundle/Translations/en_US/flashes.ini",
+      "bundle": "DynamicContentBundle",
+      "locale": "en_US",
+      "domain": "flashes",
+      "keys": 2,
+      "values_with_placeholders": 2,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/DynamicContentBundle/Translations/en_US/messages.ini",
+      "bundle": "DynamicContentBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 97,
+      "values_with_placeholders": 9,
+      "plural_values": 1
+    },
+    {
+      "path": "app/bundles/DynamicContentBundle/Translations/en_US/validators.ini",
+      "bundle": "DynamicContentBundle",
+      "locale": "en_US",
+      "domain": "validators",
+      "keys": 5,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/EmailBundle/Translations/en_US/flashes.ini",
+      "bundle": "EmailBundle",
+      "locale": "en_US",
+      "domain": "flashes",
+      "keys": 13,
+      "values_with_placeholders": 5,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/EmailBundle/Translations/en_US/javascript.ini",
+      "bundle": "EmailBundle",
+      "locale": "en_US",
+      "domain": "javascript",
+      "keys": 6,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/EmailBundle/Translations/en_US/messages.ini",
+      "bundle": "EmailBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 568,
+      "duplicate_keys": [
+        "mautic.email.preheader_text",
+        "mautic.email.preheader_text.tooltip"
+      ],
+      "values_with_placeholders": 41,
+      "plural_values": 4
+    },
+    {
+      "path": "app/bundles/EmailBundle/Translations/en_US/validators.ini",
+      "bundle": "EmailBundle",
+      "locale": "en_US",
+      "domain": "validators",
+      "keys": 15,
+      "values_with_placeholders": 4,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/FormBundle/Translations/en_US/flashes.ini",
+      "bundle": "FormBundle",
+      "locale": "en_US",
+      "domain": "flashes",
+      "keys": 8,
+      "values_with_placeholders": 7,
+      "plural_values": 1
+    },
+    {
+      "path": "app/bundles/FormBundle/Translations/en_US/messages.ini",
+      "bundle": "FormBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 378,
+      "values_with_placeholders": 24,
+      "plural_values": 2
+    },
+    {
+      "path": "app/bundles/FormBundle/Translations/en_US/validators.ini",
+      "bundle": "FormBundle",
+      "locale": "en_US",
+      "domain": "validators",
+      "keys": 27,
+      "values_with_placeholders": 7,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/InstallBundle/Translations/en_US/fixtures.ini",
+      "bundle": "InstallBundle",
+      "locale": "en_US",
+      "domain": "fixtures",
+      "keys": 45,
+      "duplicate_keys": [
+        "mautic.lead.field.timezone"
+      ],
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/InstallBundle/Translations/en_US/flashes.ini",
+      "bundle": "InstallBundle",
+      "locale": "en_US",
+      "domain": "flashes",
+      "keys": 11,
+      "values_with_placeholders": 8,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/InstallBundle/Translations/en_US/messages.ini",
+      "bundle": "InstallBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 89,
+      "values_with_placeholders": 7,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/InstallBundle/Translations/en_US/validators.ini",
+      "bundle": "InstallBundle",
+      "locale": "en_US",
+      "domain": "validators",
+      "keys": 5,
+      "values_with_placeholders": 2,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/IntegrationsBundle/Translations/en_US/messages.ini",
+      "bundle": "IntegrationsBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 34,
+      "values_with_placeholders": 7,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/IntegrationsBundle/Translations/en_US/validators.ini",
+      "bundle": "IntegrationsBundle",
+      "locale": "en_US",
+      "domain": "validators",
+      "keys": 1,
+      "values_with_placeholders": 1,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/LeadBundle/Translations/en_US/flashes.ini",
+      "bundle": "LeadBundle",
+      "locale": "en_US",
+      "domain": "flashes",
+      "keys": 28,
+      "duplicate_keys": [
+        "mautic.company.batch_companies_affected"
+      ],
+      "values_with_placeholders": 22,
+      "plural_values": 5
+    },
+    {
+      "path": "app/bundles/LeadBundle/Translations/en_US/javascript.ini",
+      "bundle": "LeadBundle",
+      "locale": "en_US",
+      "domain": "javascript",
+      "keys": 1,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/LeadBundle/Translations/en_US/messages.ini",
+      "bundle": "LeadBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 1263,
+      "duplicate_keys": [
+        "mautic.lead.field.timezone",
+        "mautic.lead.field.timezone",
+        "mautic.lead.field.companyemail",
+        "mautic.lead.field.companyname",
+        "mautic.lead.field.companyaddress1",
+        "mautic.lead.field.companyaddress2",
+        "mautic.lead.field.companycity",
+        "mautic.lead.field.companystate",
+        "mautic.lead.field.companycountry",
+        "mautic.lead.field.companyzipcode",
+        "mautic.lead.field.companyindustry",
+        "mautic.lead.field.companyphone",
+        "mautic.lead.field.companydescription",
+        "mautic.lead.field.companywebsite",
+        "mautic.lead.field.companynumber_of_employees",
+        "mautic.lead.field.companyfax",
+        "mautic.lead.field.companyannual_revenue"
+      ],
+      "values_with_placeholders": 86,
+      "plural_values": 7
+    },
+    {
+      "path": "app/bundles/LeadBundle/Translations/en_US/validators.ini",
+      "bundle": "LeadBundle",
+      "locale": "en_US",
+      "domain": "validators",
+      "keys": 48,
+      "values_with_placeholders": 17,
+      "plural_values": 4
+    },
+    {
+      "path": "app/bundles/MarketplaceBundle/Translations/en_US/messages.ini",
+      "bundle": "MarketplaceBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 81,
+      "values_with_placeholders": 9,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/MessengerBundle/Translations/en_US/messages.ini",
+      "bundle": "MessengerBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 19,
+      "values_with_placeholders": 5,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/MessengerBundle/Translations/en_US/validators.ini",
+      "bundle": "MessengerBundle",
+      "locale": "en_US",
+      "domain": "validators",
+      "keys": 2,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/NotificationBundle/Translations/en_US/flashes.ini",
+      "bundle": "NotificationBundle",
+      "locale": "en_US",
+      "domain": "flashes",
+      "keys": 2,
+      "values_with_placeholders": 2,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/NotificationBundle/Translations/en_US/messages.ini",
+      "bundle": "NotificationBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 185,
+      "values_with_placeholders": 5,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/NotificationBundle/Translations/en_US/validators.ini",
+      "bundle": "NotificationBundle",
+      "locale": "en_US",
+      "domain": "validators",
+      "keys": 1,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/PageBundle/Translations/en_US/flashes.ini",
+      "bundle": "PageBundle",
+      "locale": "en_US",
+      "domain": "flashes",
+      "keys": 3,
+      "values_with_placeholders": 3,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/PageBundle/Translations/en_US/messages.ini",
+      "bundle": "PageBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 270,
+      "values_with_placeholders": 8,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/PageBundle/Translations/en_US/validators.ini",
+      "bundle": "PageBundle",
+      "locale": "en_US",
+      "domain": "validators",
+      "keys": 1,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/PluginBundle/Translations/en_US/flashes.ini",
+      "bundle": "PluginBundle",
+      "locale": "en_US",
+      "domain": "flashes",
+      "keys": 12,
+      "values_with_placeholders": 4,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/PluginBundle/Translations/en_US/messages.ini",
+      "bundle": "PluginBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 92,
+      "values_with_placeholders": 12,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/PluginBundle/Translations/en_US/validators.ini",
+      "bundle": "PluginBundle",
+      "locale": "en_US",
+      "domain": "validators",
+      "keys": 2,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/PointBundle/Translations/en_US/flashes.ini",
+      "bundle": "PointBundle",
+      "locale": "en_US",
+      "domain": "flashes",
+      "keys": 6,
+      "values_with_placeholders": 5,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/PointBundle/Translations/en_US/messages.ini",
+      "bundle": "PointBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 124,
+      "values_with_placeholders": 4,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/PointBundle/Translations/en_US/validators.ini",
+      "bundle": "PointBundle",
+      "locale": "en_US",
+      "domain": "validators",
+      "keys": 5,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/ProjectBundle/Translations/en_US/flashes.ini",
+      "bundle": "ProjectBundle",
+      "locale": "en_US",
+      "domain": "flashes",
+      "keys": 8,
+      "values_with_placeholders": 6,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/ProjectBundle/Translations/en_US/messages.ini",
+      "bundle": "ProjectBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 41,
+      "values_with_placeholders": 8,
+      "plural_values": 1
+    },
+    {
+      "path": "app/bundles/ProjectBundle/Translations/en_US/validators.ini",
+      "bundle": "ProjectBundle",
+      "locale": "en_US",
+      "domain": "validators",
+      "keys": 1,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/ReportBundle/Translations/en_US/flashes.ini",
+      "bundle": "ReportBundle",
+      "locale": "en_US",
+      "domain": "flashes",
+      "keys": 5,
+      "values_with_placeholders": 5,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/ReportBundle/Translations/en_US/javascript.ini",
+      "bundle": "ReportBundle",
+      "locale": "en_US",
+      "domain": "javascript",
+      "keys": 2,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/ReportBundle/Translations/en_US/messages.ini",
+      "bundle": "ReportBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 144,
+      "values_with_placeholders": 12,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/ReportBundle/Translations/en_US/validators.ini",
+      "bundle": "ReportBundle",
+      "locale": "en_US",
+      "domain": "validators",
+      "keys": 4,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/SmsBundle/Translations/en_US/flashes.ini",
+      "bundle": "SmsBundle",
+      "locale": "en_US",
+      "domain": "flashes",
+      "keys": 2,
+      "values_with_placeholders": 2,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/SmsBundle/Translations/en_US/javascript.ini",
+      "bundle": "SmsBundle",
+      "locale": "en_US",
+      "domain": "javascript",
+      "keys": 2,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/SmsBundle/Translations/en_US/messages.ini",
+      "bundle": "SmsBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 136,
+      "values_with_placeholders": 7,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/SmsBundle/Translations/en_US/validators.ini",
+      "bundle": "SmsBundle",
+      "locale": "en_US",
+      "domain": "validators",
+      "keys": 3,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/StageBundle/Translations/en_US/flashes.ini",
+      "bundle": "StageBundle",
+      "locale": "en_US",
+      "domain": "flashes",
+      "keys": 3,
+      "values_with_placeholders": 3,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/StageBundle/Translations/en_US/javascript.ini",
+      "bundle": "StageBundle",
+      "locale": "en_US",
+      "domain": "javascript",
+      "keys": 1,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/StageBundle/Translations/en_US/messages.ini",
+      "bundle": "StageBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 55,
+      "values_with_placeholders": 3,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/StageBundle/Translations/en_US/validators.ini",
+      "bundle": "StageBundle",
+      "locale": "en_US",
+      "domain": "validators",
+      "keys": 3,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/UserBundle/Translations/en_US/flashes.ini",
+      "bundle": "UserBundle",
+      "locale": "en_US",
+      "domain": "flashes",
+      "keys": 24,
+      "values_with_placeholders": 7,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/UserBundle/Translations/en_US/messages.ini",
+      "bundle": "UserBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 229,
+      "values_with_placeholders": 27,
+      "plural_values": 3
+    },
+    {
+      "path": "app/bundles/UserBundle/Translations/en_US/validators.ini",
+      "bundle": "UserBundle",
+      "locale": "en_US",
+      "domain": "validators",
+      "keys": 23,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/WebhookBundle/Translations/en_US/flashes.ini",
+      "bundle": "WebhookBundle",
+      "locale": "en_US",
+      "domain": "flashes",
+      "keys": 1,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "app/bundles/WebhookBundle/Translations/en_US/messages.ini",
+      "bundle": "WebhookBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 65,
+      "values_with_placeholders": 5,
+      "plural_values": 0
+    },
+    {
+      "path": "plugins/GrapesJsBuilderBundle/Translations/cs/javascript.ini",
+      "bundle": "GrapesJsBuilderBundle",
+      "locale": "cs",
+      "domain": "javascript",
+      "keys": 15,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "plugins/GrapesJsBuilderBundle/Translations/de/javascript.ini",
+      "bundle": "GrapesJsBuilderBundle",
+      "locale": "de",
+      "domain": "javascript",
+      "keys": 16,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "plugins/GrapesJsBuilderBundle/Translations/en_US/javascript.ini",
+      "bundle": "GrapesJsBuilderBundle",
+      "locale": "en_US",
+      "domain": "javascript",
+      "keys": 32,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "plugins/GrapesJsBuilderBundle/Translations/fr/javascript.ini",
+      "bundle": "GrapesJsBuilderBundle",
+      "locale": "fr",
+      "domain": "javascript",
+      "keys": 15,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "plugins/GrapesJsBuilderBundle/Translations/pt_BR/javascript.ini",
+      "bundle": "GrapesJsBuilderBundle",
+      "locale": "pt_BR",
+      "domain": "javascript",
+      "keys": 15,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "plugins/MauticCloudStorageBundle/Translations/en_US/messages.ini",
+      "bundle": "MauticCloudStorageBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 6,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "plugins/MauticCrmBundle/Translations/en_US/messages.ini",
+      "bundle": "MauticCrmBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 89,
+      "values_with_placeholders": 4,
+      "plural_values": 1
+    },
+    {
+      "path": "plugins/MauticEmailMarketingBundle/Translations/en_US/messages.ini",
+      "bundle": "MauticEmailMarketingBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 54,
+      "values_with_placeholders": 2,
+      "plural_values": 0
+    },
+    {
+      "path": "plugins/MauticFocusBundle/Translations/en_US/flashes.ini",
+      "bundle": "MauticFocusBundle",
+      "locale": "en_US",
+      "domain": "flashes",
+      "keys": 2,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "plugins/MauticFocusBundle/Translations/en_US/messages.ini",
+      "bundle": "MauticFocusBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 173,
+      "values_with_placeholders": 2,
+      "plural_values": 0
+    },
+    {
+      "path": "plugins/MauticFocusBundle/Translations/en_US/validators.ini",
+      "bundle": "MauticFocusBundle",
+      "locale": "en_US",
+      "domain": "validators",
+      "keys": 3,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "plugins/MauticFullContactBundle/Translations/en_US/flashes.ini",
+      "bundle": "MauticFullContactBundle",
+      "locale": "en_US",
+      "domain": "flashes",
+      "keys": 1,
+      "values_with_placeholders": 1,
+      "plural_values": 1
+    },
+    {
+      "path": "plugins/MauticFullContactBundle/Translations/en_US/messages.ini",
+      "bundle": "MauticFullContactBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 21,
+      "values_with_placeholders": 1,
+      "plural_values": 0
+    },
+    {
+      "path": "plugins/MauticGmailBundle/Translations/en_US/messages.ini",
+      "bundle": "MauticGmailBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 1,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "plugins/MauticOutlookBundle/Translations/en_US/messages.ini",
+      "bundle": "MauticOutlookBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 3,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    },
+    {
+      "path": "plugins/MauticTagManagerBundle/Translations/en_US/flashes.ini",
+      "bundle": "MauticTagManagerBundle",
+      "locale": "en_US",
+      "domain": "flashes",
+      "keys": 5,
+      "values_with_placeholders": 4,
+      "plural_values": 0
+    },
+    {
+      "path": "plugins/MauticTagManagerBundle/Translations/en_US/messages.ini",
+      "bundle": "MauticTagManagerBundle",
+      "locale": "en_US",
+      "domain": "messages",
+      "keys": 22,
+      "values_with_placeholders": 2,
+      "plural_values": 0
+    },
+    {
+      "path": "plugins/MauticTagManagerBundle/Translations/en_US/validators.ini",
+      "bundle": "MauticTagManagerBundle",
+      "locale": "en_US",
+      "domain": "validators",
+      "keys": 1,
+      "values_with_placeholders": 0,
+      "plural_values": 0
+    }
+  ],
+  "keys_en_us": 6360,
+  "keys_total": 6421,
+  "kind": "translations",
+  "locale_coverage": [
+    {
+      "file": "plugins/GrapesJsBuilderBundle/Translations/cs/javascript.ini",
+      "keys": 15,
+      "en_us_keys": 32,
+      "missing_vs_en_us": 17,
+      "not_in_en_us": 0
+    },
+    {
+      "file": "plugins/GrapesJsBuilderBundle/Translations/de/javascript.ini",
+      "keys": 16,
+      "en_us_keys": 32,
+      "missing_vs_en_us": 16,
+      "not_in_en_us": 0
+    },
+    {
+      "file": "plugins/GrapesJsBuilderBundle/Translations/fr/javascript.ini",
+      "keys": 15,
+      "en_us_keys": 32,
+      "missing_vs_en_us": 17,
+      "not_in_en_us": 0
+    },
+    {
+      "file": "plugins/GrapesJsBuilderBundle/Translations/pt_BR/javascript.ini",
+      "keys": 15,
+      "en_us_keys": 32,
+      "missing_vs_en_us": 17,
+      "not_in_en_us": 0
+    }
+  ],
+  "per_bundle": {
+    "ApiBundle": 70,
+    "AssetBundle": 153,
+    "CampaignBundle": 393,
+    "CategoryBundle": 23,
+    "ChannelBundle": 56,
+    "ConfigBundle": 41,
+    "CoreBundle": 934,
+    "DashboardBundle": 76,
+    "DynamicContentBundle": 104,
+    "EmailBundle": 602,
+    "FormBundle": 413,
+    "GrapesJsBuilderBundle": 32,
+    "InstallBundle": 150,
+    "IntegrationsBundle": 35,
+    "LeadBundle": 1340,
+    "MarketplaceBundle": 81,
+    "MauticCloudStorageBundle": 6,
+    "MauticCrmBundle": 89,
+    "MauticEmailMarketingBundle": 54,
+    "MauticFocusBundle": 178,
+    "MauticFullContactBundle": 22,
+    "MauticGmailBundle": 1,
+    "MauticOutlookBundle": 3,
+    "MauticTagManagerBundle": 28,
+    "MessengerBundle": 21,
+    "NotificationBundle": 188,
+    "PageBundle": 274,
+    "PluginBundle": 106,
+    "PointBundle": 135,
+    "ProjectBundle": 50,
+    "ReportBundle": 155,
+    "SmsBundle": 143,
+    "StageBundle": 62,
+    "UserBundle": 276,
+    "WebhookBundle": 66
+  },
+  "per_bundle_locale_keys": {
+    "ApiBundle": {
+      "en_US": 70
+    },
+    "AssetBundle": {
+      "en_US": 153
+    },
+    "CampaignBundle": {
+      "en_US": 393
+    },
+    "CategoryBundle": {
+      "en_US": 23
+    },
+    "ChannelBundle": {
+      "en_US": 56
+    },
+    "ConfigBundle": {
+      "en_US": 41
+    },
+    "CoreBundle": {
+      "en_US": 934
+    },
+    "DashboardBundle": {
+      "en_US": 76
+    },
+    "DynamicContentBundle": {
+      "en_US": 104
+    },
+    "EmailBundle": {
+      "en_US": 602
+    },
+    "FormBundle": {
+      "en_US": 413
+    },
+    "GrapesJsBuilderBundle": {
+      "cs": 15,
+      "de": 16,
+      "en_US": 32,
+      "fr": 15,
+      "pt_BR": 15
+    },
+    "InstallBundle": {
+      "en_US": 150
+    },
+    "IntegrationsBundle": {
+      "en_US": 35
+    },
+    "LeadBundle": {
+      "en_US": 1340
+    },
+    "MarketplaceBundle": {
+      "en_US": 81
+    },
+    "MauticCloudStorageBundle": {
+      "en_US": 6
+    },
+    "MauticCrmBundle": {
+      "en_US": 89
+    },
+    "MauticEmailMarketingBundle": {
+      "en_US": 54
+    },
+    "MauticFocusBundle": {
+      "en_US": 178
+    },
+    "MauticFullContactBundle": {
+      "en_US": 22
+    },
+    "MauticGmailBundle": {
+      "en_US": 1
+    },
+    "MauticOutlookBundle": {
+      "en_US": 3
+    },
+    "MauticTagManagerBundle": {
+      "en_US": 28
+    },
+    "MessengerBundle": {
+      "en_US": 21
+    },
+    "NotificationBundle": {
+      "en_US": 188
+    },
+    "PageBundle": {
+      "en_US": 274
+    },
+    "PluginBundle": {
+      "en_US": 106
+    },
+    "PointBundle": {
+      "en_US": 135
+    },
+    "ProjectBundle": {
+      "en_US": 50
+    },
+    "ReportBundle": {
+      "en_US": 155
+    },
+    "SmsBundle": {
+      "en_US": 143
+    },
+    "StageBundle": {
+      "en_US": 62
+    },
+    "UserBundle": {
+      "en_US": 276
+    },
+    "WebhookBundle": {
+      "en_US": 66
+    }
+  },
+  "per_domain_keys": {
+    "fixtures": 45,
+    "flashes": 210,
+    "javascript": 155,
+    "messages": 5804,
+    "validators": 207
+  },
+  "per_locale_keys": {
+    "cs": 15,
+    "de": 16,
+    "en_US": 6360,
+    "fr": 15,
+    "pt_BR": 15
+  }
+}
