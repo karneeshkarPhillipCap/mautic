@@ -502,8 +502,10 @@ func TestConfigFormatHidesSecrets(t *testing.T) {
 	c := &Config{Paths: Paths{LocalConfig: "/x/local.php"}, files: NewArray()}
 	c.files.SetStr("secret_key", "s3cr3t")
 	for _, f := range []string{"%v", "%+v", "%#v", "%s"} {
-		if got := fmt.Sprintf(f, c); strings.Contains(got, "s3cr3t") {
-			t.Errorf("%s prints the secret: %s", f, got)
+		for _, v := range []any{c, *c} {
+			if got := fmt.Sprintf(f, v); strings.Contains(got, "s3cr3t") {
+				t.Errorf("%s of %T prints the secret: %s", f, v, got)
+			}
 		}
 	}
 }

@@ -10,6 +10,8 @@ name="${1:-}"
 in="${SNAPSHOT_DIR}/${name}.sql.gz"
 [[ -f "${in}" ]] || die "snapshot not found: ${in}"
 gzip -t "${in}"
+media_in="${SNAPSHOT_DIR}/${name}.media.tar.gz"
+[[ ! -f "${media_in}" ]] || tar -tzf "${media_in}" >/dev/null
 
 dc up -d --wait db
 
@@ -19,8 +21,6 @@ db_root -e "DROP DATABASE IF EXISTS \`${DB_NAME}\`; CREATE DATABASE \`${DB_NAME}
 log "Load ${in}"
 gunzip -c "${in}" | db_root
 
-media_in="${SNAPSHOT_DIR}/${name}.media.tar.gz"
-[[ ! -f "${media_in}" ]] || tar -tzf "${media_in}" >/dev/null
 log "Clear media/files"
 find "${REPO_DIR}/media/files" -mindepth 1 ! -name .htaccess -delete
 if [[ -f "${media_in}" ]]; then
